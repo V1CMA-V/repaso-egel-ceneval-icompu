@@ -5,6 +5,7 @@ import { lastLesson, lessonPath, RESUME_FLAG } from '@/lib/resume';
 import { dueCards, nextStep, pendingErrors } from '@/lib/today';
 import { dayKey, dayMs, formatDuration, streak } from '@/lib/pomodoro';
 import { pomoSettings } from '@/lib/pomodoro-store';
+import { goalFor, lessonsByDay } from '@/lib/lessonlog';
 import type { SidebarArea } from './Sidebar';
 
 const dateFmt = new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -63,6 +64,8 @@ export default function TodayCard({
   const pomos = p.study[today]?.pomodoros ?? 0;
   const studied = dayMs(p.study[today]);
   const days = streak(p.study, pomo.goal, today);
+  const lessonsToday = lessonsByDay(p.lessonDone)[today] ?? 0;
+  const lessonGoal = goalFor(p.lessonGoals, today);
 
   const cards = dueCards(cardIds, p.cards);
   const errors = pendingErrors(questionIds, p.errors);
@@ -149,6 +152,23 @@ export default function TodayCard({
           <Task href="/errores" icon="❌" label="Errores" value="Limpio ✓" sub="Sin errores pendientes" done />
         )}
       </div>
+
+      <a
+        href="/progreso#daily-lessons"
+        className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-[color:var(--line)] px-4 py-2.5 text-sm hover:border-accent"
+      >
+        <span>
+          📖 Hoy:{' '}
+          <b className={lessonsToday >= lessonGoal ? 'text-emerald-600 dark:text-emerald-400' : 'text-accent'}>
+            {lessonsToday}/{lessonGoal}
+          </b>{' '}
+          lecciones
+        </span>
+        <span className="text-[color:var(--muted)]">
+          {lessonsToday >= lessonGoal ? 'Meta cumplida ✓' : `te faltan ${lessonGoal - lessonsToday}`}
+        </span>
+        <span className="ml-auto text-xs font-bold text-accent">Ver por día →</span>
+      </a>
 
       <a
         href="/enfoque"
