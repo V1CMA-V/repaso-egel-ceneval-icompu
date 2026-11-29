@@ -248,7 +248,7 @@ export function totalsByArea(log: StudyLog) {
   return out;
 }
 
-function shiftDay(key: string, delta: number) {
+export function shiftDay(key: string, delta: number) {
   const [y, m, d] = key.split('-').map(Number);
   return dayKey(new Date(y!, m! - 1, d! + delta).getTime());
 }

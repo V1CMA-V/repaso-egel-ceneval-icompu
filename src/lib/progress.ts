@@ -1,7 +1,7 @@
 import { persistentAtom } from '@nanostores/persistent';
 import { newCard, review, type CardState, type Grade } from './sm2';
 import type { AreaScore, SimMode, SimState } from './simulacro';
-import { addEntry, type StudyEntry, type StudyLog } from './pomodoro';
+import { addEntry, dayKey, type StudyEntry, type StudyLog } from './pomodoro';
 
 export interface ExamRecord {
   best: number;
@@ -24,6 +24,10 @@ export interface SimRecord {
 
 export interface Progress {
   lessons: string[];
+  /** cuándo se completó cada lección (id → timestamp); las marcadas antes de existir esto no tienen fecha */
+  lessonDone: Record<string, number>;
+  /** meta de lecciones por día, por fecha en que se fijó (YYYY-MM-DD → lecciones) */
+  lessonGoals: Record<string, number>;
   exams: Record<string, ExamRecord>;
   errors: Record<string, ErrorRecord>;
   cards: Record<string, CardState>;
@@ -36,7 +40,7 @@ export interface Progress {
   studyBlock: number;
 }
 
-const empty = (): Progress => ({ lessons: [], exams: {}, errors: {}, cards: {}, practice: {}, sims: [], study: {}, studyBlock: 0 });
+const empty = (): Progress => ({ lessons: [], lessonDone: {}, lessonGoals: {}, exams: {}, errors: {}, cards: {}, practice: {}, sims: [], study: {}, studyBlock: 0 });
 
 export const progress = persistentAtom<Progress>('ceneval:progress', empty(), {
   encode: JSON.stringify,
@@ -79,7 +83,17 @@ export const openAreas = persistentAtom<string[]>('ceneval:open-areas', [], {
 export function toggleLesson(id: string) {
   const p = progress.get();
   const done = p.lessons.includes(id);
-  progress.set({ ...p, lessons: done ? p.lessons.filter((l) => l !== id) : [...p.lessons, id] });
+  const lessonDone = { ...p.lessonDone };
+  if (done) delete lessonDone[id];
+  else lessonDone[id] = Date.now();
+  progress.set({ ...p, lessons: done ? p.lessons.filter((l) => l !== id) : [...p.lessons, id], lessonDone });
+}
+
+/** Sets the daily lesson goal from today on; past days keep the goal they had. */
+export function setLessonGoal(goal: number) {
+  const p = progress.get();
+  const n = Math.min(20, Math.max(1, Math.round(goal) || 1));
+  progress.set({ ...p, lessonGoals: { ...p.lessonGoals, [dayKey(Date.now())]: n } });
 }
 
 /** Wrong answers add to the Tabla de errores; a correct answer on a tracked error counts it down. */
