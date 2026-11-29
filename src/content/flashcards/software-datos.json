@@ -26,6 +26,9 @@
     { "id": "fc-sw-dat-24", "front": "Zero-shot, few-shot y fine-tuning", "back": "Zero-shot: sin ejemplos. Few-shot: ejemplos en el prompt sin cambiar los pesos. Fine-tuning: reentrena y modifica los pesos del modelo." },
     { "id": "fc-sw-dat-25", "front": "Encadenamiento hacia adelante vs. hacia atrás", "back": "Adelante: de los hechos a las conclusiones. Atrás: parte de la meta y busca los hechos que la prueban. Sistema experto = base de conocimiento + motor de inferencia." },
     { "id": "fc-sw-dat-26", "front": "Redes semánticas y ontologías", "back": "Red semántica: nodos y arcos etiquetados (es-un) con herencia de propiedades. Ontología: vocabulario formal de conceptos y relaciones de un dominio." },
-    { "id": "fc-sw-dat-27", "front": "A*: f = g + h", "back": "g: costo real desde el inicio. h: estimación del costo restante a la meta. Es óptimo si h no sobreestima (heurística admisible)." }
+    { "id": "fc-sw-dat-27", "front": "A*: f = g + h", "back": "g: costo real desde el inicio. h: estimación del costo restante a la meta. Es óptimo si h no sobreestima (heurística admisible)." },
+    { "id": "fc-sw-dat-28", "front": "Tipos de atributos en el modelo E-R", "back": "Simple; compuesto (formado por otros: domicilio); multivaluado (varios valores: teléfonos → tabla aparte, doble óvalo); derivado (se calcula: edad, óvalo punteado)." },
+    { "id": "fc-sw-dat-29", "front": "Superclave, candidata, primaria y alterna", "back": "Superclave: identifica de forma única. Candidata: superclave mínima. Primaria: la candidata elegida. Alterna: candidata no elegida (se declara UNIQUE)." },
+    { "id": "fc-sw-dat-30", "front": "Relación recursiva, entidad débil y supertipo/subtipo", "back": "Recursiva: une instancias de la misma entidad (Empleado supervisa a Empleado → FK a la misma tabla). Débil: depende de una fuerte para identificarse (doble rectángulo). Subtipo: hereda los atributos comunes del supertipo." }
   ]
 }

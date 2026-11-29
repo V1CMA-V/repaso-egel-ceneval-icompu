@@ -1,8 +1,8 @@
 ---
 title: 'Normalización, modelo E-R, transacciones ACID, NoSQL y OLAP'
-summary: 'Cómo detectar qué forma normal viola una tabla, diseñar relaciones 1:N y N:M, entender ACID y problemas de concurrencia, y distinguir SQL de NoSQL y OLTP de OLAP.'
+summary: 'Cómo detectar qué forma normal viola una tabla, modelo E-R extendido (atributos compuestos, multivaluados y derivados, claves candidatas y alternas, relaciones recursivas, entidades débiles, supertipos y subtipos), ACID y concurrencia, y SQL vs NoSQL y OLTP vs OLAP.'
 order: 5
-readMinutes: 14
+readMinutes: 18
 examWeight: 'Software 3.3 · Manejo de datos y algoritmos (21 reactivos)'
 ---
 
@@ -40,6 +40,38 @@ Truco: **¿la clave es compuesta?** Si un atributo depende de **solo una parte**
 - Una relación **N:M** **no existe directamente** en el modelo relacional: se resuelve con una **tabla intermedia (asociativa)** que contiene las **dos claves foráneas** (ej. `Inscripcion(id_estudiante, id_materia)`).
 - En 1:N, la **clave foránea** va en el lado **"muchos"** (`Pedido.id_cliente`).
 
+**Categorías de entidades**: **personas** (Cliente, Empleado), **lugares** (Sucursal), **objetos** (Producto, Vehículo), **eventos** (Pedido, Pago, Inscripción) y **conceptos** (Cuenta, Curso). Un **atributo**, un **valor** o un **proceso** no es una entidad.
+
+### Tipos de atributos
+
+| Tipo | Qué es | Ejemplo | Notación (Chen) | En el modelo relacional |
+| --- | --- | --- | --- | --- |
+| **Simple (atómico)** | No se divide | `rfc` | Óvalo | Una columna |
+| **Compuesto** | Formado por **otros atributos** | `nombre` = nombre + apellido paterno + apellido materno; `domicilio` | Óvalo con óvalos hijos | **Una columna por cada parte** |
+| **Multivaluado** | Puede tener **varios valores** para la misma entidad | `telefonos` de un cliente | **Doble óvalo** | **Tabla aparte** con la clave de la entidad |
+| **Derivado (calculado)** | Su valor **se calcula** a partir de otros | `edad` a partir de `fecha_nacimiento`; `total` de un pedido | **Óvalo punteado** | Normalmente **no se guarda**: se calcula en la consulta |
+
+### Claves
+
+- **Superclave**: cualquier conjunto de atributos que identifica de forma única.
+- **Clave candidata**: una superclave **mínima** (no le sobra ningún atributo). Puede haber varias: `id_alumno`, `curp`, `correo`.
+- **Clave primaria**: la candidata **elegida** como identificador.
+- **Clave alterna (secundaria)**: **cualquier candidata que no se eligió** como primaria (en el ejemplo, `curp` y `correo`). Se declaran **UNIQUE**.
+- **Clave sustituta (*surrogate*)**: un identificador artificial sin significado de negocio (un autoincremental).
+
+### Relaciones y entidades especiales
+
+- **Grado** de una relación: **unaria (recursiva)**, **binaria** o **ternaria**. Una **relación recursiva** une instancias de **la misma entidad**: *Empleado* **supervisa a** *Empleado*; *Materia* **es prerrequisito de** *Materia*. En el modelo relacional se resuelve con una **FK hacia la misma tabla** (`Empleado.id_jefe`).
+- **Cardinalidad mínima (opcionalidad)**: además del máximo (1 o N) se indica si la participación es **obligatoria (1)** u **opcional (0)**. Ej. *"cada facultad tiene **una o más** oficinas"* → mínimo 1, máximo N. La participación **total** se dibuja con **doble línea**.
+- **Entidad débil**: **no se identifica por sí misma**; depende de una **entidad fuerte** (dueña) y su clave incluye la de ella. Ej. *Dependiente* de un *Empleado*, *Línea de pedido* de un *Pedido*. Se dibuja con **doble rectángulo**.
+- **Supertipo y subtipo (generalización/especialización)**: el **supertipo** guarda los **atributos comunes** y cada **subtipo** los **hereda** y agrega los propios. Ej. *Persona* → *Alumno* (matrícula, promedio) y *Profesor* (cédula, salario).
+  - **Disjunta** (una instancia pertenece a **un solo** subtipo) vs **traslapada** (puede ser **varios**: un profesor que también es alumno).
+  - **Total** (toda instancia del supertipo pertenece a algún subtipo) vs **parcial**.
+
+<Callout type="tip">
+"**Atributo que consiste en otros atributos**" → **compuesto**. "**Se calcula a partir de otros**" → **derivado**. "**Candidata no elegida como primaria**" → **alterna**. "**Relación entre instancias de la misma entidad**" → **recursiva (unaria)**. "**Hereda los atributos comunes de otra entidad**" → **subtipo**.
+</Callout>
+
 ## Transacciones y ACID
 
 Una **transacción** es un conjunto de operaciones que se ejecutan **como una unidad**. **ACID**:
@@ -69,6 +101,8 @@ Pregunta típica: **"se resta de una cuenta y el sistema cae antes de sumar a la
 <Callout type="importante">
 - **2FN**: dependencia **parcial** (clave compuesta). **3FN**: dependencia **transitiva**.
 - **N:M** → **tabla intermedia**. **FK** en el lado "muchos".
+- Atributo **compuesto** (de otros), **multivaluado** (tabla aparte), **derivado** (se calcula). **Clave alterna** = candidata no elegida.
+- **Recursiva** = la misma entidad consigo misma. **Subtipo** hereda del **supertipo**. **Entidad débil** depende de una fuerte.
 - **ACID**: Atomicidad (todo o nada), Consistencia, Aislamiento, Durabilidad.
 - **Lectura sucia** = datos no confirmados.
 - **CAP**: solo **2 de 3**. **OLTP** operación diaria; **OLAP** análisis; **ETL** carga el almacén.
@@ -79,6 +113,8 @@ Pregunta típica: **"se resta de una cuenta y el sistema cae antes de sumar a la
 <Callout type="error">
 - Confundir **2FN** con **3FN**.
 - Intentar representar una relación **N:M** con una sola clave foránea.
+- Guardar un atributo **multivaluado** como lista en una columna (viola 1FN: va en otra tabla).
+- Confundir **clave alterna** con **clave foránea**.
 - Creer que **NoSQL** "no tiene esquema ni consistencia" en absoluto (cambia el **equilibrio**, no es mejor siempre).
 - Confundir **OLTP** (transaccional) con **OLAP** (analítico).
 </Callout>

@@ -570,6 +570,97 @@
       "answer": 1,
       "explanation": "Primero se identifican las entidades y cómo se relacionan; después sus atributos y claves; con eso se traza el diagrama E-R y, al final, se verifica con los usuarios. Verificar al principio no tiene sentido porque aún no hay modelo.",
       "difficulty": "media"
+    },
+    {
+      "id": "sw-dat-0510",
+      "lesson": "software/datos/05-normalizacion-er-acid",
+      "text": "En el modelo E-R de una tienda en línea, el atributo domicilio del cliente se forma con calle, número, colonia, municipio y código postal, y cada parte se puede consultar por separado. ¿Qué tipo de atributo es domicilio?",
+      "options": [
+        "Compuesto",
+        "Multivaluado",
+        "Derivado"
+      ],
+      "answer": 0,
+      "explanation": "Un atributo compuesto está formado por otros atributos; en el modelo relacional se guarda una columna por cada parte. Sería multivaluado si el cliente pudiera tener varios domicilios en el mismo atributo, y derivado si se calculara a partir de otros datos.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-dat-0511",
+      "lesson": "software/datos/05-normalizacion-er-acid",
+      "text": "El sistema escolar muestra la edad de cada alumno, pero no la almacena: la calcula en cada consulta a partir de la fecha de nacimiento. En el modelo E-R, ¿cómo se clasifica el atributo edad?",
+      "options": [
+        "Multivaluado",
+        "Derivado",
+        "Compuesto"
+      ],
+      "answer": 1,
+      "explanation": "Un atributo derivado se calcula a partir de otros atributos (en notación de Chen, óvalo punteado) y normalmente no se almacena para evitar inconsistencias. No es multivaluado porque tiene un solo valor, ni compuesto porque no está formado por partes.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-dat-0512",
+      "lesson": "software/datos/05-normalizacion-er-acid",
+      "text": "Cada alumno se puede identificar de forma única por su matrícula, por su CURP o por su correo institucional. El diseñador elige la matrícula como clave primaria. ¿Qué son la CURP y el correo en este diseño?",
+      "options": [
+        "Claves foráneas",
+        "Superclaves no mínimas",
+        "Claves alternas"
+      ],
+      "answer": 2,
+      "explanation": "Las claves alternas son las claves candidatas que no se eligieron como primaria; se declaran como UNIQUE. No son foráneas porque no hacen referencia a otra tabla, y no son superclaves no mínimas porque cada una identifica por sí sola, sin atributos de sobra.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-dat-0513",
+      "lesson": "software/datos/05-normalizacion-er-acid",
+      "text": "En una empresa, cada empleado puede supervisar a varios empleados y cada uno tiene a lo sumo un jefe, que también es empleado. ¿Cómo se modela esta situación?",
+      "options": [
+        "Con una relación ternaria entre tres entidades",
+        "Con una relación recursiva (unaria) y una FK id_jefe hacia la misma tabla",
+        "Con una entidad débil Jefe que depende de Empleado"
+      ],
+      "answer": 1,
+      "explanation": "Una relación recursiva o unaria une instancias de la misma entidad; en el modelo relacional se resuelve con una clave foránea que apunta a la misma tabla (Empleado.id_jefe). Una ternaria involucra tres entidades, y no hace falta una entidad débil porque el jefe ya es un empleado.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-dat-0514",
+      "lesson": "software/datos/05-normalizacion-er-acid",
+      "text": "En el modelo de una universidad, la entidad Persona guarda nombre, CURP y correo. Las entidades Alumno y Profesor heredan esos atributos y agregan los propios (matrícula y promedio; cédula y salario). ¿Qué representan Alumno y Profesor?",
+      "options": [
+        "Subtipos de un supertipo",
+        "Entidades débiles",
+        "Atributos multivaluados de Persona"
+      ],
+      "answer": 0,
+      "explanation": "En la generalización/especialización, el supertipo guarda los atributos comunes y cada subtipo los hereda y agrega los suyos. No son entidades débiles porque se identifican con la clave de Persona por herencia, no por depender de otra entidad dueña, y tampoco son atributos.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-dat-0515",
+      "lesson": "software/datos/05-normalizacion-er-acid",
+      "text": "Un cliente puede registrar varios números de teléfono y no hay un límite fijo. ¿Cuál es la forma correcta de implementar este atributo multivaluado en una base de datos relacional?",
+      "options": [
+        "Una columna telefonos con los números separados por comas",
+        "Las columnas tel1, tel2 y tel3 en la tabla Cliente",
+        "Una tabla Telefono(id_cliente, telefono) con clave foránea hacia Cliente"
+      ],
+      "answer": 2,
+      "explanation": "Un atributo multivaluado se lleva a una tabla aparte con la clave de la entidad como clave foránea. Guardar una lista en una celda viola la 1FN, y las columnas tel1, tel2 y tel3 son un grupo repetido que además limita la cantidad de teléfonos.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-dat-0516",
+      "lesson": "software/datos/05-normalizacion-er-acid",
+      "text": "En un sistema de ventas, cada línea de pedido se identifica por el número de pedido al que pertenece más su número de renglón (1, 2, 3...). Sin el pedido, el renglón 2 no identifica nada. ¿Qué tipo de entidad es Línea de pedido?",
+      "options": [
+        "Un supertipo",
+        "Una relación recursiva",
+        "Una entidad débil"
+      ],
+      "answer": 2,
+      "explanation": "Una entidad débil no se identifica por sí misma: depende de una entidad fuerte (Pedido) y su clave incluye la clave de esta más una clave parcial (el renglón). Se dibuja con doble rectángulo. No es supertipo porque no generaliza a otras, ni recursiva porque no se relaciona consigo misma.",
+      "difficulty": "media"
     }
   ]
 }
