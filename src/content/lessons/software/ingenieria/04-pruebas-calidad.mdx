@@ -1,8 +1,8 @@
 ---
-title: 'Pruebas de software y calidad: verificación, validación, ISO 25010 y CMMI'
-summary: 'Niveles y tipos de prueba, caja blanca vs caja negra, complejidad ciclomática, verificación vs validación y modelos de calidad.'
+title: 'Pruebas, calidad (ISO 25010, CMMI, SQA, Six Sigma) y gestión de la configuración'
+summary: 'Niveles y tipos de prueba, caja blanca vs caja negra, complejidad ciclomática, verificación vs validación, modelos de calidad, plan de SQA y revisiones técnicas, Six Sigma (DMAIC) y control de cambios con líneas base.'
 order: 4
-readMinutes: 13
+readMinutes: 19
 examWeight: 'Software 3.1 · Ingeniería de software (16 reactivos)'
 ---
 
@@ -72,6 +72,79 @@ con $E$ = aristas y $N$ = nodos del grafo de flujo (o **número de decisiones + 
 - **QA previene (proceso)**; **QC detecta (producto)**.
 </Callout>
 
+## Aseguramiento de la calidad (SQA) y revisiones
+
+El **SQA** es un conjunto de actividades **planificadas y sistemáticas** que dan confianza en que el software cumplirá los requisitos. Lo realiza un **grupo independiente** del equipo de desarrollo.
+
+**Plan de SQA** (estructura tipo IEEE 730): **propósito y alcance**, documentos de referencia, **gestión** (organización y responsabilidades), **documentación** que se exige, **estándares, prácticas y métricas**, **revisiones y auditorías**, **pruebas**, **reporte de problemas y acciones correctivas**, herramientas, control de proveedores, **gestión de registros** y capacitación.
+
+**Revisiones técnicas** (de menos a más formal):
+
+| Tipo | Cómo es | Para qué |
+| --- | --- | --- |
+| **Recorrido (*walkthrough*)** | El **autor guía** al grupo por el producto; poco formal | Detectar errores y **compartir conocimiento** |
+| **Inspección** | **Muy formal**: **moderador**, roles definidos (autor, lector, registrador), **preparación previa**, **listas de verificación** y métricas | **Encontrar el máximo de defectos**; es la más rigurosa |
+| **Auditoría** | La hace alguien **independiente** | Verificar la **conformidad con estándares, planes y procedimientos** |
+
+Reglas de una **revisión técnica formal**: de **3 a 5 personas**, preparación previa (no más de unas 2 horas), reunión de **menos de 2 horas**, se **revisa el producto, no al productor**, se **señalan** los errores pero **no se resuelven** en la reunión, y se registra todo.
+
+**Costo de la calidad**: **prevención** (planeación, capacitación), **evaluación** (revisiones, pruebas) y **fallas** internas (antes de entregar) y externas (en manos del cliente). Un defecto es **más caro mientras más tarde se detecta**: corregirlo en producción cuesta muchas veces más que en requisitos.
+
+**SQA estadístico**:
+
+1. **Recopilar y clasificar** la información de los defectos.
+2. **Rastrear la causa** de cada defecto (especificación incompleta, error de diseño, mala comunicación...).
+3. Aplicar **Pareto**: alrededor del **80 % de los defectos** proviene del **20 % de las causas**. Identificar esos **pocos vitales**.
+4. **Corregir** esas causas.
+
+## Six Sigma
+
+Metodología **estadística** de mejora de procesos (Motorola, años 80). **Seis sigma** significa como máximo **3.4 defectos por millón de oportunidades (DPMO)**.
+
+| Ciclo | Cuándo se usa | Pasos |
+| --- | --- | --- |
+| **DMAIC** | **Mejorar un proceso existente** | **D**efinir → **M**edir → **A**nalizar → me**I**orar (*Improve*) → **C**ontrolar |
+| **DMADV** | **Diseñar** un proceso o producto **nuevo** | Definir → Medir → Analizar → **D**iseñar → **V**erificar |
+
+- **Definir**: el problema, el cliente y sus requisitos (la **voz del cliente**).
+- **Medir**: cómo se comporta hoy el proceso (línea base).
+- **Analizar**: encontrar la **causa raíz** de los defectos.
+- **Mejorar**: implantar y probar soluciones que **eliminen la causa**.
+- **Controlar**: **mantener** la mejora (gráficas de control, estandarización).
+
+Roles: **Champion** (patrocinador directivo), **Black Belt** (líder de proyecto de tiempo completo), **Green Belt** (participa parcialmente).
+
+<Callout type="tip">
+**DMAIC** = proceso que **ya existe** y tiene defectos. **DMADV** = algo que **aún no existe**. El orden siempre empieza con **Definir y Medir**: no se puede mejorar lo que no se ha medido.
+</Callout>
+
+## Gestión de la configuración y control de cambios
+
+La **gestión de la configuración del software (SCM)** controla los **cambios** a lo largo de todo el ciclo de vida. El control de versiones (Git) es **una herramienta** de la SCM, no toda la disciplina.
+
+- **Elemento de configuración del software (ECS)**: cada artefacto que se controla: **especificación de requisitos, diseño, código fuente, planes y casos de prueba, manuales**, incluso las herramientas.
+- **Línea base** (*baseline*): un ECS (o conjunto) **revisado y aprobado formalmente**. Desde ese momento **solo puede cambiar mediante el procedimiento formal de control de cambios**.
+- **Tareas de la SCM**: **identificación** de los ECS, **control de versiones**, **control de cambios**, **auditoría de la configuración** (¿el cambio se hizo bien y completo?) e **informe de estado** (quién cambió qué, cuándo y por qué).
+
+**Proceso de control de cambios** (Pressman):
+
+1. Se **reconoce la necesidad del cambio**.
+2. El usuario **presenta una solicitud de cambio**.
+3. El desarrollador **evalúa** la solicitud (impacto técnico, costo, efectos colaterales) y genera un **informe de cambio**.
+4. La **autoridad de control de cambios (ACC o CCB, *Change Control Board*)** **decide**. Si se **rechaza**, se informa al usuario.
+5. Si se aprueba, se genera la **orden de cambio de ingeniería (OCI)** y se pone en **cola**.
+6. Se **extraen (*check-out*)** los ECS afectados.
+7. Se **realiza el cambio**.
+8. Se **revisa (audita)** el cambio.
+9. Se **registran (*check-in*)** los ECS que han cambiado.
+10. Se establece una **línea base para la prueba**.
+11. Se realizan las **actividades de SQA y de prueba**.
+12. Se **promueven** los cambios para la siguiente versión, se **reconstruye** la versión, se **audita** y se **distribuye**.
+
+<Callout type="tip">
+La **decisión** de aprobar un cambio la toma la **ACC/CCB**, no el programador. Y **ningún ECS se modifica sin antes extraerlo** (*check-out*) y sin una **orden de cambio** aprobada: eso evita que dos personas cambien lo mismo a la vez y garantiza la trazabilidad.
+</Callout>
+
 ## Errores comunes
 
 <Callout type="error">
@@ -79,6 +152,9 @@ con $E$ = aristas y $N$ = nodos del grafo de flujo (o **número de decisiones + 
 - Pensar que **cobertura del 100 % de líneas** garantiza que no hay errores.
 - Usar **caja negra** para medir **cobertura de ramas** (eso es caja blanca).
 - Confundir **QA** (proceso) con **QC** (producto).
+- Confundir **inspección** (formal, con moderador y listas de verificación) con **recorrido** (lo guía el autor, menos formal).
+- Usar **DMAIC** para algo que aún no existe (para diseñar algo nuevo es **DMADV**).
+- Creer que un elemento en **línea base** se puede editar directamente: requiere **solicitud, aprobación de la ACC y orden de cambio**.
 </Callout>
 
 ## Ejemplo resuelto

@@ -1,8 +1,8 @@
 ---
-title: 'Requerimientos, historias de usuario y UML'
-summary: 'Tipos de requerimientos, cómo obtenerlos y validarlos, redacción de historias de usuario y los diagramas y relaciones UML que se preguntan.'
+title: 'Requerimientos, casos de uso, UML y diseño estructurado'
+summary: 'Tipos de requerimientos, historias de usuario, casos de uso a detalle (actores, precondiciones, esencial vs real), diagramas UML, DFD y herramientas del diseño estructurado (HIPO, Warnier-Orr, Nassi-Shneiderman, tablas de decisión).'
 order: 2
-readMinutes: 13
+readMinutes: 20
 examWeight: 'Software 3.1 · Ingeniería de software (16 reactivos)'
 ---
 
@@ -54,8 +54,52 @@ Si el requerimiento habla de **tiempo, rendimiento, seguridad, facilidad de uso 
 - **Líneas verticales punteadas (líneas de vida)** con **flechas horizontales numeradas** entre objetos → **secuencia**.
 - **Rectángulos redondeados** con **círculo negro** de inicio y círculo con anillo de fin, flechas con **eventos** ("login correcto", "timeout") que cambian de un estado a otro → **estados**.
 - **Acciones** con **rombos de decisión** y **barras de bifurcación/unión** (paralelismo), a veces en **carriles** → **actividades**.
+- **Cajas con el ícono de componente** unidas por **interfaces** (círculo y semicírculo) y **flechas de dependencia** → **componentes**: las piezas **ejecutables** del software (bibliotecas, servicios, ejecutables).
+- **Cubos 3D (nodos)** con **artefactos** dentro (archivos, bibliotecas, tablas) unidos por **vías de comunicación** → **despliegue**: cómo se **distribuye el software en el hardware** físico.
 
-### Análisis estructurado: diagramas de flujo de datos (DFD)
+**Símbolos del diagrama de estados**: el **estado inicial** es un **círculo sólido (relleno)** con una **flecha que sale**; el **estado final** es un **círculo relleno dentro de otro círculo** (ojo de buey) al que **llega** una flecha. Las transiciones se rotulan `evento [condición] / acción`.
+
+## Casos de uso a detalle
+
+**Tipos de actor** (Whitten y Bentley):
+
+| Actor | Quién es | Ejemplo |
+| --- | --- | --- |
+| **Primario del sistema** | **Interactúa directamente** con el sistema para iniciar el caso | El cliente que usa el **cajero automático**; el **cajero humano** que captura un depósito en ventanilla |
+| **Primario de negocio** | El que **recibe el beneficio** del caso, aunque **no toque** el sistema | El **cliente del banco** que pide el depósito en ventanilla |
+| **Externo de servicio** | Otro sistema que **presta un servicio** al caso | Pasarela de pagos, servicio de correo |
+| **Externo receptor** | **Recibe información** del sistema, sin iniciar el caso | El SAT que recibe la factura electrónica |
+| **Temporal (tiempo)** | Un caso que **se dispara por el paso del tiempo** | "**Fin de mes**" que genera los estados de cuenta |
+
+En el **cajero automático**, el cliente es a la vez **actor primario del sistema y primario de negocio**: él opera la máquina y él recibe el dinero.
+
+**Plantilla (narrativa) de un caso de uso**:
+
+- **Nombre**: **verbo + objeto**, desde el punto de vista del actor: *Retirar efectivo*, *Registrar pedido* (no *Sistema de retiros* ni *Pantalla de pedidos*).
+- **Actores**, **descripción** y **disparador (*trigger*)**: el evento que inicia el caso.
+- **Precondición**: **restricción sobre el estado del sistema que debe cumplirse antes** de ejecutar el caso (ej. "el cliente inició sesión").
+- **Poscondición**: el estado en que queda el sistema **al terminar** con éxito.
+- **Curso típico de eventos** (flujo principal) y **cursos alternos o excepciones**.
+
+**Niveles de detalle**:
+
+- **Caso de uso esencial (de requisitos de negocio)**: describe la interacción **sin tecnología ni detalles de implementación** ("el cliente se identifica", no "desliza la tarjeta y teclea el NIP"). Se usa en el **análisis**.
+- **Caso de uso real (del sistema)**: incluye **cómo** se hará con la tecnología elegida: pantallas, botones, dispositivos. Se usa en el **diseño**.
+
+**Relaciones del diagrama de casos de uso**:
+
+- **Asociación** (línea sólida): **entre un actor y un caso de uso**; indica que participa en él.
+- **`include`**: comportamiento **común que siempre se ejecuta** (varios casos incluyen *Validar usuario*).
+- **`extend`**: comportamiento **opcional o condicional** que amplía un caso.
+- **Generalización**: herencia entre **actores** (un *Gerente* es un *Empleado* con más casos) o entre casos.
+
+**Del caso de uso a las clases** (análisis orientado a objetos): los **sustantivos** de las narrativas son **candidatos a clases** o atributos y los **verbos**, a operaciones. Con los casos se dibujan los **diagramas de secuencia del sistema**, donde el actor envía **mensajes** al sistema tratado como **caja negra**; cada objeto tiene una **línea de vida** (**línea vertical punteada**) y las **barras de activación** muestran cuándo está ejecutando.
+
+<Callout type="tip">
+"**Restricción que debe cumplirse antes de ejecutar el caso**" → **precondición**. "**Sin tecnología ni detalles de implementación**" → caso de uso **esencial**. "**Línea entre actor y caso**" → **asociación** (no include ni extend).
+</Callout>
+
+## Análisis estructurado: diagramas de flujo de datos (DFD)
 
 Antes de UML, el **análisis y diseño estructurado** modelaba los sistemas con **DFD**: una representación gráfica del **flujo de la información** y de las **transformaciones** que sufren los datos al pasar de la **entrada** a la **salida**. También se les llama **diagramas de burbujas**.
 
@@ -69,6 +113,33 @@ Antes de UML, el **análisis y diseño estructurado** modelaba los sistemas con 
 - Se construyen por **niveles**: el **nivel 0 o diagrama de contexto** muestra el sistema como **una sola burbuja** con sus entidades externas; cada nivel siguiente **descompone** los procesos.
 - **Complementos del modelo estructurado**: el **diccionario de datos** (define cada dato), el **diagrama entidad-relación** (datos almacenados) y el **diagrama de transición de estados** (comportamiento ante eventos, parte del **modelo de control**).
 - **UML no tiene DFD**: si el reactivo pide modelar **flujo de datos con diseño estructurado**, la notación es **Yourdon/DeMarco** (o Gane-Sarson), no UML ni ANSI (ANSI normaliza los símbolos del **diagrama de flujo** de algoritmos).
+- Los procesos del **nivel más detallado**, que ya no se descomponen, se llaman **primitivas funcionales** y se describen con **especificaciones de proceso** (lenguaje estructurado, tablas o árboles de decisión).
+
+## Diseño estructurado
+
+El **diseño estructurado** (Yourdon y Constantine) **factoriza** el programa en una **jerarquía descendente de módulos** (*top-down*), cada uno con **una sola entrada y una sola salida**, **alta cohesión** y **bajo acoplamiento**. El **diagrama de estructura** se obtiene del DFD mediante el **análisis de transformación** (flujo entrada → proceso → salida) o el **análisis de transacción** (un módulo despacha a varios según el tipo de transacción).
+
+**Herramientas y notaciones** (todas aparecen como opciones en el examen):
+
+| Herramienta | Qué representa | Cómo se reconoce |
+| --- | --- | --- |
+| **Diagrama (cuadro) de estructura** | La **jerarquía de módulos** y quién llama a quién | Rectángulos en árbol; flechitas con **círculo vacío** (datos) o **relleno** (banderas de control) |
+| **HIPO** (*Hierarchy plus Input-Process-Output*, IBM) | Jerarquía de funciones **+** un diagrama **entrada-proceso-salida** por cada módulo | Una **tabla visual de contenido** y hojas IPO |
+| **Warnier-Orr** | Estructura **jerárquica de datos o de programas** | **Llaves** (corchetes) anidadas de izquierda a derecha, **como un cuadro sinóptico**; indica repeticiones (1, n) y alternativas |
+| **Nassi-Shneiderman** (diagramas de Chapin) | La **lógica de un algoritmo** con las estructuras de la programación estructurada | **Cajas anidadas sin flechas**: secuencia, decisión (triángulos), repetición. No permite saltos (GOTO) |
+| **Pseudocódigo / lenguaje estructurado** | Lógica de un proceso en texto | Español restringido con SI, MIENTRAS, PARA |
+| **Tabla de decisión** | **Condiciones × acciones**; cada columna es una **regla** | Con $n$ condiciones de sí/no hay **$2^n$ reglas** |
+| **Árbol de decisión** | Las mismas condiciones como **ramas** | Gráfico de izquierda a derecha |
+
+**Tabla vs árbol de decisión**: la **tabla** es mejor cuando hay **muchas combinaciones** de condiciones y para **verificar que no falte ningún caso** (es compacta y completa); el **árbol** es más **fácil de leer** cuando **importa el orden** en que se evalúan las condiciones y hay pocas ramas.
+
+**Tipos de cohesión** (de **peor a mejor**): coincidental → lógica → temporal → procedimental → comunicacional → secuencial → **funcional** (el módulo hace **una sola función** bien definida).
+
+**Tipos de acoplamiento** (de **mejor a peor**): **de datos** (solo pasa parámetros simples) → de estampado (pasa estructuras completas) → de control (pasa banderas que deciden la lógica del otro) → externo → común (variables **globales**) → **de contenido** (un módulo **modifica el interior** de otro).
+
+<Callout type="tip">
+"**Cuadro sinóptico con llaves**" → **Warnier-Orr**. "**Cajas anidadas sin flechas**" → **Nassi-Shneiderman**. "**Jerarquía + entrada-proceso-salida**" → **HIPO**. "**Combinaciones de condiciones y acciones**" → **tabla de decisión**. La meta del diseño estructurado es cohesión **funcional** y acoplamiento **de datos**.
+</Callout>
 
 ## Relaciones en el diagrama de clases
 
@@ -96,6 +167,10 @@ Antes de UML, el **análisis y diseño estructurado** modelaba los sistemas con 
 - **Composición** (rombo lleno) ≠ **agregación** (rombo vacío). **Herencia** = "es un".
 - **include** = siempre; **extend** = opcional.
 - **Secuencia** = mensajes en el tiempo; **estados** = ciclo de vida de un objeto.
+- **Precondición** = lo que debe cumplirse antes del caso. **Esencial** = sin tecnología; **real** = con pantallas y dispositivos.
+- **Componentes** = piezas ejecutables; **despliegue** = software repartido en nodos de hardware.
+- **Warnier-Orr** = llaves (cuadro sinóptico); **Nassi-Shneiderman** = cajas anidadas; **HIPO** = jerarquía + IPO.
+- Cohesión ideal: **funcional**; acoplamiento ideal: **de datos**.
 </Callout>
 
 ## Errores comunes
@@ -105,6 +180,9 @@ Antes de UML, el **análisis y diseño estructurado** modelaba los sistemas con 
 - Confundir **agregación** y **composición**.
 - Usar un diagrama de **clases** para mostrar **el orden de mensajes** en el tiempo (corresponde al de **secuencia**).
 - Considerar que la **validación** de requerimientos es lo mismo que la **verificación** del código.
+- Confundir el **actor primario del sistema** (opera el sistema) con el **primario de negocio** (recibe el beneficio).
+- Confundir el **estado inicial** (círculo relleno) con el **final** (círculo relleno con anillo).
+- Asociar **Warnier-Orr** o **Nassi-Shneiderman** con UML: son del **diseño estructurado**.
 </Callout>
 
 ## Ejemplo resuelto

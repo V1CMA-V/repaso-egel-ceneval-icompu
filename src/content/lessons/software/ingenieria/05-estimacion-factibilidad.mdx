@@ -1,8 +1,8 @@
 ---
-title: 'Estimación, ruta crítica, factibilidad y sistemas empresariales (ERP/CRM)'
-summary: 'PERT, ruta crítica, COCOMO y puntos de función, ley de Brooks, triple restricción, tipos de factibilidad (ROI y periodo de recuperación) y sistemas de información empresariales.'
+title: 'Estimación, factibilidad, adquisición e implantación de sistemas'
+summary: 'PERT, ruta crítica, COCOMO y puntos de función, ley de Brooks, factibilidad y análisis costo-beneficio (beneficios tangibles e intangibles, valor presente, recuperación), decisión hacer o comprar (RFP, benchmarking, criterios de evaluación), estrategias de conversión y sistemas empresariales.'
 order: 5
-readMinutes: 13
+readMinutes: 20
 examWeight: 'Software 3.1 · Ingeniería de software (16 reactivos)'
 ---
 
@@ -70,6 +70,94 @@ Ejemplo: costo $200\,000$, beneficio $260\,000$ → $ROI = 60\,000/200\,000 = 30
 - **VPN (valor presente neto)**: beneficios y costos **traídos a valor presente**; si **VPN > 0**, el proyecto **conviene**.
 - **Relación beneficio/costo** > 1 → conviene.
 
+## Análisis costo-beneficio
+
+El **estudio de factibilidad económica** se apoya en un **análisis costo-beneficio**: listar lo que costará el sistema y lo que aportará, y compararlo **en el tiempo**.
+
+**Costos**
+
+| Tipo | Cuándo ocurren | Ejemplos |
+| --- | --- | --- |
+| **De desarrollo (únicos)** | **Una sola vez**, antes de operar | Desarrollo o compra del software, hardware inicial, **capacitación**, **conversión de datos**, instalación |
+| **De operación (recurrentes)** | **Durante toda la vida** del sistema | Mantenimiento, soporte, energía, personal de operación |
+| ↳ **Fijos** | A intervalos regulares y con **monto estable** | **Pagos de licencias** de software, renta o arrendamiento de equipo, salarios |
+| ↳ **Variables** | **Proporcionales al uso** | Papel, consumibles, cómputo en la nube cobrado por consumo |
+
+**Beneficios**
+
+- **Tangibles**: se pueden **medir en dinero**. Reducción de costos de operación, menos errores de captura, menos inventario, aumento de ventas, menos horas extra.
+- **Intangibles**: son reales pero **difíciles o imposibles de cuantificar**. Mejor **imagen** de la empresa, **satisfacción** del cliente, mejores **decisiones**, mejor **moral** del personal, ventaja competitiva.
+
+**Valor del dinero en el tiempo**: un peso que se recibirá en el futuro **vale menos hoy**, porque podría invertirse. El **valor presente** de una cantidad futura $F$ dentro de $n$ periodos con tasa $i$ es:
+
+$$VP = \frac{F}{(1 + i)^n}$$
+
+Ejemplo: $F = 110\,000$ en 1 año con $i = 10\,\%$ → $VP = 110\,000/1.1 = 100\,000$. El **VPN** suma los beneficios netos de cada año **traídos a valor presente** y resta la inversión inicial.
+
+**Periodo de recuperación** (flujos iguales): $\dfrac{\text{inversión}}{\text{beneficio neto anual}}$. Ejemplo: inversión $300\,000$, ahorro neto $120\,000$ al año → **2.5 años**. Es simple, pero **ignora** lo que ocurre después de recuperar la inversión y el valor del dinero en el tiempo.
+
+<Callout type="tip">
+"**Mejorar la imagen**", "**clientes más satisfechos**", "**decisiones más oportunas**" → beneficios **intangibles**. "**Reducir 20 % el costo de papelería**" → **tangible**. La **licencia anual** del software es un costo de operación **fijo**.
+</Callout>
+
+El análisis lo presenta el analista en el **informe de factibilidad**, y un **comité directivo** (*steering committee*), con representantes de las áreas usuarias, **decide si el proyecto sigue adelante**. Los representantes actúan como **tomadores de decisiones** de sus áreas, no como desarrolladores.
+
+## Adquisición de sistemas: hacer o comprar
+
+**Decisión hacer o comprar** (*make or buy*), en la etapa de **diseño o adquisición** del ciclo de vida:
+
+| Opción | Ventajas | Desventajas |
+| --- | --- | --- |
+| **Desarrollo interno (a la medida)** | Se **ajusta exactamente** a los procesos; control total; puede ser **ventaja competitiva** | **Más caro y lento**; mayor **riesgo**; depende del equipo interno |
+| **Paquete comercial (COTS)** | **Rápido** de implantar; **probado** por otros clientes; costo menor y conocido | Puede **no cubrir todos los requisitos**: hay que **personalizarlo** o **adaptar los procesos**; dependencia del proveedor |
+| **Outsourcing / SaaS** | Sin infraestructura propia; pago por uso | Menos control de los datos y del ritmo de cambios |
+
+**Proceso de adquisición** (hardware o software):
+
+1. **Definir los requisitos** del sistema (qué debe hacer y con qué capacidad). Es **la primera tarea**: sin requisitos no hay con qué comparar.
+2. **Investigar alternativas técnicas**: catálogos y sitios de proveedores, revistas y reportes especializados, **consultores**, **otros usuarios** del producto (referencias), ferias.
+3. **Solicitar propuestas o cotizaciones**:
+   - **RFP (solicitud de propuesta)**: describe el **problema y los requisitos**; cada proveedor **propone su solución** y su precio. Sirve cuando **aún no se sabe qué producto** conviene.
+   - **RFQ (solicitud de cotización)**: ya se sabe **qué producto o configuración** se quiere; solo se piden **precios y condiciones**.
+4. **Evaluar las propuestas** con una **matriz de criterios ponderados** y con **benchmarking**.
+5. **Seleccionar, negociar el contrato** (licencias, garantía, soporte, penalizaciones) e **instalar**.
+
+**Benchmarking**: ejecutar en cada alternativa **la misma carga de trabajo representativa**, en las mismas condiciones, para **comparar el rendimiento real** (tiempo de respuesta, transacciones por segundo) en lugar de confiar en las especificaciones del folleto.
+
+**Criterios para evaluar software** (Senn):
+
+| Criterio | Qué se revisa |
+| --- | --- |
+| **Efectividad del desempeño** | ¿Puede realizar **todas las tareas requeridas**? ¿Tiene la **capacidad** adecuada? |
+| **Eficiencia del desempeño** | ¿Qué tan **bien** las hace? Tiempo de respuesta, uso de recursos |
+| **Facilidad de uso** | Interfaz, ayuda, curva de aprendizaje |
+| **Flexibilidad** | ¿Se puede **adaptar** o ampliar? |
+| **Calidad de la documentación** | Manuales claros y completos |
+| **Soporte del fabricante** | Capacitación, actualizaciones, asistencia técnica |
+
+Para el hardware se agregan **compatibilidad**, **capacidad de crecimiento**, la forma de adquisición (**compra, renta o arrendamiento financiero**) y el **costo total de propiedad (TCO)**: precio inicial **más** operación, mantenimiento, energía y soporte durante su vida útil.
+
+<Callout type="examen">
+El ejemplo oficial de CENEVAL: *"una empresa analiza si el sistema que va a adquirir es capaz de realizar todas las tareas deseadas"* → **valorar la efectividad del desempeño**. Si pregunta **qué tan rápido o con cuántos recursos** las hace → **eficiencia**.
+</Callout>
+
+## Implantación y conversión
+
+La **implantación** pone el sistema nuevo en operación: **instalación**, **capacitación** de usuarios, **conversión (migración) de datos**, **documentación** y la **estrategia de conversión** del sistema viejo al nuevo.
+
+| Estrategia | Cómo funciona | Riesgo / costo |
+| --- | --- | --- |
+| **Directa (corte inmediato, *big bang*)** | Se **apaga el viejo** y se **enciende el nuevo** en una fecha | **Riesgo máximo**, costo mínimo. Si falla no hay respaldo |
+| **Paralela** | **Ambos sistemas operan a la vez** y se **comparan los resultados** | **Riesgo mínimo**, **costo máximo** (doble trabajo) |
+| **Piloto** | Se implanta completo en **una sola ubicación o departamento**; si funciona, se extiende al resto | Riesgo acotado a un sitio |
+| **Por fases (gradual)** | Se implanta **por módulos o subsistemas** (primero inventarios, luego compras...) | Riesgo repartido; implantación más larga |
+
+Al final se hace una **revisión posterior a la implantación** (auditoría postimplantación): ¿se alcanzaron los objetivos y beneficios del estudio de factibilidad?
+
+<Callout type="tip">
+Palabras clave: "**los dos sistemas funcionan al mismo tiempo**" → **paralela**. "**Primero en la sucursal de Puebla**" → **piloto**. "**Primero el módulo de nómina, después el de compras**" → **por fases**. "**El lunes se deja de usar el sistema anterior**" → **directa**.
+</Callout>
+
 ## Sistemas de información empresariales
 
 - **ERP (Enterprise Resource Planning)**: **integra** los procesos del negocio (finanzas, inventarios, compras, manufactura, recursos humanos) en **un solo sistema con una base de datos común**. Ej.: SAP, Odoo.
@@ -99,6 +187,11 @@ Ejemplo: costo $200\,000$, beneficio $260\,000$ → $ROI = 60\,000/200\,000 = 30
 - **Ley de Brooks**: más gente a un proyecto tardío lo retrasa más.
 - **Triple restricción**: alcance, tiempo y costo.
 - **ROI** = (beneficio − costo)/costo. **VPN > 0** = conviene.
+- **Beneficio intangible** = difícil de cuantificar (imagen, satisfacción). **Licencia anual** = costo de operación fijo.
+- **Valor presente**: $VP = F/(1+i)^n$; un peso futuro vale menos hoy.
+- **Adquisición**: requisitos → investigar → **RFP** (propuesta de solución) o **RFQ** (precio) → evaluar y **benchmarking** → contrato.
+- **¿Hace todas las tareas?** = efectividad del desempeño; **¿qué tan bien?** = eficiencia.
+- **Conversión**: directa (más riesgo), **paralela** (más segura y cara), piloto (un sitio), por fases (por módulos).
 - **ERP** integra procesos; **CRM** gestiona clientes.
 </Callout>
 
@@ -109,6 +202,9 @@ Ejemplo: costo $200\,000$, beneficio $260\,000$ → $ROI = 60\,000/200\,000 = 30
 - Confundir la **ruta crítica** con la ruta **más corta**.
 - Sumar **O + M + P** y dividir entre 3 (PERT pondera **M** × 4).
 - Confundir **factibilidad técnica** (¿se puede?) con **económica** (¿conviene?).
+- Confundir **RFP** (pide una propuesta de solución) con **RFQ** (solo pide precio de algo ya definido).
+- Creer que la conversión **piloto** es correr los dos sistemas a la vez (eso es **paralela**).
+- Clasificar "mejor imagen ante los clientes" como beneficio **tangible**.
 </Callout>
 
 ## Ejemplo resuelto

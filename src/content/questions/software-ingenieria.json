@@ -504,6 +504,556 @@
       "answer": 2,
       "explanation": "Primero se autoriza el proyecto (inicio, acta de constitución), luego se planifica, se ejecuta, se monitorea y controla (en paralelo a la ejecución) y se cierra. No puede empezar por la planificación porque el proyecto aún no está autorizado.",
       "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0211",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "Un analista documenta la estructura del reporte mensual de ventas (encabezado, una sección por sucursal que se repite n veces y un total general) usando llaves anidadas que se leen de izquierda a derecha, como un cuadro sinóptico. ¿Qué notación del diseño estructurado utiliza?",
+      "options": [
+        "Warnier-Orr",
+        "Nassi-Shneiderman",
+        "HIPO"
+      ],
+      "answer": 0,
+      "explanation": "Los diagramas de Warnier-Orr representan jerarquías de datos o de programas con llaves anidadas, al estilo de un cuadro sinóptico, e indican repeticiones y alternativas. Nassi-Shneiderman usa cajas anidadas para la lógica de un algoritmo y HIPO combina una jerarquía de funciones con diagramas de entrada-proceso-salida.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0212",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "Para documentar la lógica de validación de un formulario, un equipo dibuja el algoritmo con cajas rectangulares anidadas, sin ninguna flecha, usando solo bloques de secuencia, decisión y repetición, de modo que no es posible representar saltos incondicionales. ¿Qué herramienta emplea?",
+      "options": [
+        "Diagrama de actividades de UML",
+        "Diagrama de Nassi-Shneiderman",
+        "Diagrama de Warnier-Orr"
+      ],
+      "answer": 1,
+      "explanation": "Los diagramas de Nassi-Shneiderman (o de Chapin) representan algoritmos con cajas anidadas y sin flechas, limitados a las estructuras de la programación estructurada, por lo que no admiten GOTO. El diagrama de actividades sí usa flechas y rombos de decisión, y Warnier-Orr usa llaves jerárquicas.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0213",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "El descuento de una tienda en línea depende de tres condiciones de sí o no: el cliente es frecuente, la compra supera 5 000 pesos y el pago es con transferencia. El analista modela la regla con una tabla de decisión completa. ¿Cuántas reglas (columnas) tendrá?",
+      "options": [
+        "6",
+        "3",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "Con n condiciones binarias hay 2^n combinaciones posibles: 2^3 = 8 reglas. La tabla de decisión es útil precisamente para comprobar que ninguna combinación quede sin acción. 6 sería contar dos valores por condición y 3 es solo el número de condiciones.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0214",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "Un módulo llamado inicializar() abre los archivos de datos, pone en cero los contadores y muestra la pantalla de bienvenida. Estas tareas no se relacionan entre sí; están juntas solo porque ocurren al arrancar el programa. ¿Qué tipo de cohesión tiene el módulo?",
+      "options": [
+        "Funcional",
+        "Temporal",
+        "Coincidental"
+      ],
+      "answer": 1,
+      "explanation": "La cohesión temporal agrupa tareas que se ejecutan en el mismo momento (inicio, cierre) aunque no se relacionen. No es funcional porque no realiza una sola función bien definida, y no es coincidental porque sí existe un criterio de agrupación: el momento de ejecución.",
+      "difficulty": "dificil"
+    },
+    {
+      "id": "sw-ing-0215",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "El módulo Facturar llama al módulo Calcular y le envía una bandera modo con valores 1, 2 o 3; según esa bandera, Calcular decide qué parte de su lógica ejecuta. ¿Qué tipo de acoplamiento existe entre ambos módulos?",
+      "options": [
+        "Acoplamiento de control",
+        "Acoplamiento de datos",
+        "Acoplamiento común"
+      ],
+      "answer": 0,
+      "explanation": "Hay acoplamiento de control cuando un módulo pasa banderas que dirigen la lógica interna del otro. El de datos, que es el deseable, solo pasa los parámetros necesarios para el cálculo. El común se da cuando varios módulos comparten variables globales.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0216",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "La documentación de diseño de un sistema de nómina incluye una tabla visual de contenido con la jerarquía de funciones y, para cada módulo, un diagrama que muestra sus entradas, el proceso que realiza y sus salidas. ¿Qué técnica se utilizó?",
+      "options": [
+        "Diagrama de estructura",
+        "DFD de nivel 0 (diagrama de contexto)",
+        "HIPO"
+      ],
+      "answer": 2,
+      "explanation": "HIPO (Hierarchy plus Input-Process-Output), creada por IBM, combina una jerarquía de funciones con diagramas entrada-proceso-salida por módulo. El diagrama de estructura muestra la jerarquía de llamadas sin los diagramas IPO, y el diagrama de contexto muestra el sistema como un solo proceso con sus entidades externas.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0217",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "En la ventanilla de un banco, un cliente solicita un depósito y el cajero lo captura en el sistema. Al modelar el caso de uso Registrar depósito, ¿quién es el actor primario del sistema y quién el actor primario de negocio?",
+      "options": [
+        "Sistema: el cajero; negocio: el cliente",
+        "Sistema: el cliente; negocio: el cajero",
+        "El cliente cumple ambos roles"
+      ],
+      "answer": 0,
+      "explanation": "El actor primario del sistema es quien interactúa directamente con él para iniciar el caso: el cajero. El actor primario de negocio es quien recibe el beneficio aunque no toque el sistema: el cliente. Solo en un cajero automático el cliente cumple ambos roles.",
+      "difficulty": "dificil"
+    },
+    {
+      "id": "sw-ing-0218",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "Todos los días a las 23:00 el sistema de una cadena de tiendas genera automáticamente el corte de caja, sin que ninguna persona lo solicite. Al dibujar el diagrama de casos de uso, ¿qué tipo de actor inicia este caso?",
+      "options": [
+        "Un actor externo receptor",
+        "Un actor temporal",
+        "Un actor primario de negocio"
+      ],
+      "answer": 1,
+      "explanation": "Cuando el caso de uso se dispara por el paso del tiempo (una hora, el fin de mes) se modela un actor temporal, a menudo llamado Tiempo. Un actor externo receptor solo recibe información del sistema, y el primario de negocio es quien obtiene el beneficio.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0219",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "En la narrativa del caso de uso Retirar efectivo se escribe: el cliente se autenticó con una tarjeta y un NIP válidos. Esta restricción describe el estado en que debe estar el sistema antes de que el caso pueda ejecutarse. ¿Cómo se llama esta sección?",
+      "options": [
+        "Poscondición",
+        "Disparador",
+        "Precondición"
+      ],
+      "answer": 2,
+      "explanation": "La precondición es la restricción sobre el estado del sistema que debe cumplirse antes de ejecutar el caso de uso. La poscondición describe el estado al terminar, y el disparador es el evento que inicia el caso (por ejemplo, el cliente selecciona Retiro).",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0220",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "Durante el análisis, un caso de uso se redacta así: el cliente se identifica, indica el monto que desea retirar y el sistema entrega el dinero. No se mencionan la tarjeta, las pantallas ni el teclado. ¿Qué tipo de caso de uso es?",
+      "options": [
+        "Caso de uso esencial (de requisitos de negocio)",
+        "Caso de uso real (del sistema)",
+        "Caso de uso de extensión (extend)"
+      ],
+      "answer": 0,
+      "explanation": "El caso de uso esencial describe la interacción sin tecnología ni detalles de implementación, y se usa en el análisis. El caso real incluye pantallas, dispositivos y botones, y corresponde al diseño. Extend es una relación entre casos, no un nivel de detalle.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0221",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "Un arquitecto entrega un diagrama UML con cubos que representan un servidor web, un servidor de aplicaciones y un servidor de base de datos. Dentro de cada cubo aparecen los archivos, bibliotecas y tablas que se instalan en él. ¿Qué diagrama es?",
+      "options": [
+        "Diagrama de componentes",
+        "Diagrama de despliegue",
+        "Diagrama de paquetes"
+      ],
+      "answer": 1,
+      "explanation": "El diagrama de despliegue muestra los nodos de hardware (cubos) y los artefactos distribuidos en esa topología física. El de componentes muestra las piezas ejecutables del software, sus interfaces y dependencias, sin el hardware, y el de paquetes agrupa elementos del modelo.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0222",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "En el diagrama de estados de un pedido aparece un círculo relleno rodeado por otro círculo, al que llega una flecha desde el estado Entregado. ¿Qué representa ese símbolo?",
+      "options": [
+        "El estado final",
+        "El estado inicial",
+        "Un punto de decisión"
+      ],
+      "answer": 0,
+      "explanation": "El estado final se dibuja como un círculo relleno dentro de otro (ojo de buey) y recibe flechas. El estado inicial es un círculo sólido del que sale una flecha, y las decisiones se dibujan con un rombo.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0310",
+      "lesson": "software/ingenieria/03-arquitectura-patrones-solid",
+      "text": "La autoridad fiscal cambia la forma de calcular la retención del ISR y una empresa modifica su sistema de nómina para cumplir con la nueva disposición. El sistema no tenía errores y los usuarios no pidieron mejoras. ¿Qué tipo de mantenimiento se realizó?",
+      "options": [
+        "Correctivo",
+        "Adaptativo",
+        "Perfectivo"
+      ],
+      "answer": 1,
+      "explanation": "El mantenimiento adaptativo ajusta el software a cambios de su entorno: leyes, sistema operativo, hardware o servicios externos. No es correctivo porque no había una falla, ni perfectivo porque no responde a una petición de mejora de los usuarios.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0311",
+      "lesson": "software/ingenieria/03-arquitectura-patrones-solid",
+      "text": "Después de diez años de parches sin refactorizar, cada cambio en el sistema de facturación de una empresa tarda más y provoca fallas en módulos que nadie tocó. ¿Qué ley de Lehman describe este fenómeno?",
+      "options": [
+        "Complejidad creciente",
+        "Cambio continuo",
+        "Conservación de la familiaridad"
+      ],
+      "answer": 0,
+      "explanation": "La ley de la complejidad creciente dice que, a medida que un sistema cambia, su estructura se degrada y su complejidad aumenta, a menos que se invierta trabajo en reducirla. El cambio continuo dice que el sistema debe cambiar para seguir siendo útil, y la conservación de la familiaridad habla del volumen de cambios por versión.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0312",
+      "lesson": "software/ingenieria/03-arquitectura-patrones-solid",
+      "text": "De un sistema de inventarios escrito en COBOL solo se conserva el código fuente; no existe documentación. Antes de modificarlo, el equipo usa una herramienta que analiza el código y genera el modelo de datos y los diagramas de estructura, sin cambiar el programa. ¿Qué actividad realiza?",
+      "options": [
+        "Reestructuración del código",
+        "Ingeniería directa",
+        "Ingeniería inversa"
+      ],
+      "answer": 2,
+      "explanation": "La ingeniería inversa analiza un sistema existente para recuperar su diseño y especificación en un nivel de abstracción más alto, sin modificarlo. La reestructuración cambia la estructura interna sin alterar la funcionalidad, y la ingeniería directa reconstruye el sistema con la información recuperada.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0313",
+      "lesson": "software/ingenieria/03-arquitectura-patrones-solid",
+      "text": "Una aseguradora tiene un sistema heredado que calcula todas sus pólizas y es crítico para el negocio, pero su código está muy deteriorado, no tiene documentación y cada cambio es costoso y riesgoso. ¿Qué estrategia conviene?",
+      "options": [
+        "Desecharlo, porque su calidad técnica es baja",
+        "Aplicar reingeniería para modernizarlo conservando sus reglas de negocio",
+        "Seguir aplicando parches correctivos como hasta ahora"
+      ],
+      "answer": 1,
+      "explanation": "Un sistema con alto valor de negocio y baja calidad técnica es candidato a reingeniería (o a reemplazo). Desecharlo solo conviene cuando su valor de negocio es bajo, y seguir con parches acelera la degradación que describe la ley de complejidad creciente.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0314",
+      "lesson": "software/ingenieria/03-arquitectura-patrones-solid",
+      "text": "Una dependencia de gobierno aplicará el modelo de reingeniería del software a sus sistemas heredados. Ordene las actividades.",
+      "passage": "1. Ingeniería inversa\n2. Análisis de inventario\n3. Reestructuración del código\n4. Ingeniería directa\n5. Reestructuración de documentos\n6. Reestructuración de los datos",
+      "options": [
+        "2, 1, 5, 3, 6, 4",
+        "5, 2, 1, 6, 3, 4",
+        "2, 5, 1, 3, 6, 4"
+      ],
+      "answer": 2,
+      "explanation": "Primero se hace el inventario de aplicaciones para elegir candidatas; después se reestructuran los documentos, se aplica ingeniería inversa para recuperar el diseño, se reestructuran el código y los datos, y al final la ingeniería directa reconstruye el sistema. No se puede empezar por los documentos sin saber qué sistemas se van a tratar.",
+      "difficulty": "dificil"
+    },
+    {
+      "id": "sw-ing-0408",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "La especificación de requisitos de un proyecto fue revisada y aprobada formalmente por el cliente. A partir de ese momento, cualquier modificación al documento requiere una solicitud de cambio y la aprobación de un comité. ¿En qué se convirtió la especificación?",
+      "options": [
+        "En una línea base",
+        "En una rama de desarrollo",
+        "En un elemento obsoleto"
+      ],
+      "answer": 0,
+      "explanation": "Una línea base es un elemento de configuración revisado y aprobado formalmente que solo puede cambiar mediante el procedimiento formal de control de cambios. Una rama es un concepto de control de versiones para trabajo paralelo, y nada indica que el documento haya dejado de usarse.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0409",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "Un usuario solicita agregar el RFC del cliente al reporte de ventas. El desarrollador ya evaluó el impacto técnico y el costo y elaboró el informe de cambio. Según el proceso de control de cambios, ¿quién decide si el cambio se aprueba?",
+      "options": [
+        "El programador que hará el cambio",
+        "La autoridad de control de cambios (CCB)",
+        "El usuario que lo solicitó"
+      ],
+      "answer": 1,
+      "explanation": "La autoridad de control de cambios (ACC o CCB) decide con base en el informe de cambio, y si aprueba emite la orden de cambio de ingeniería. El programador evalúa e implementa, pero no autoriza, y el usuario solo presenta la solicitud.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0410",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "Un equipo documenta su proceso de control de cambios. Ordene las actividades.",
+      "passage": "1. Realizar el cambio\n2. Evaluar la solicitud y generar el informe de cambio\n3. Extraer (check-out) los elementos de configuración afectados\n4. La autoridad de control de cambios aprueba y emite la orden de cambio\n5. Registrar (check-in) los elementos modificados\n6. Presentar la solicitud de cambio",
+      "options": [
+        "6, 4, 2, 3, 1, 5",
+        "2, 6, 4, 1, 3, 5",
+        "6, 2, 4, 3, 1, 5"
+      ],
+      "answer": 2,
+      "explanation": "Primero el usuario presenta la solicitud, el desarrollador la evalúa y genera el informe, la autoridad de control de cambios decide y emite la orden, se extraen los elementos afectados, se hace el cambio y se registran de nuevo. No se puede aprobar antes de evaluar ni modificar un elemento sin extraerlo.",
+      "difficulty": "dificil"
+    },
+    {
+      "id": "sw-ing-0411",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "Al elaborar el plan de gestión de la configuración de un proyecto, el líder debe decidir qué artefactos se controlarán como elementos de configuración del software (ECS). ¿Qué conjunto corresponde a ECS?",
+      "options": [
+        "La especificación de requisitos, el código fuente y el plan de pruebas",
+        "Los correos del equipo, las minutas informales y las notas personales",
+        "Solo el ejecutable final que se entrega al cliente"
+      ],
+      "answer": 0,
+      "explanation": "Los ECS son los artefactos que se producen y controlan durante el ciclo de vida: especificaciones, diseños, código, planes y casos de prueba y manuales. La comunicación informal no se controla como ECS, y limitarse al ejecutable impide rastrear de qué fuentes y requisitos proviene.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0412",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "Después de implementar un cambio aprobado, un revisor independiente comprueba que se modificaron todos los elementos indicados en la orden de cambio, que se actualizó la documentación y que se siguieron los procedimientos. ¿Qué tarea de la gestión de la configuración realiza?",
+      "options": [
+        "Informe de estado",
+        "Auditoría de la configuración",
+        "Identificación de la configuración"
+      ],
+      "answer": 1,
+      "explanation": "La auditoría de la configuración verifica que el cambio se hizo de forma correcta y completa, conforme a la orden y a los procedimientos. El informe de estado registra quién cambió qué y cuándo, y la identificación define y nombra los elementos que se controlarán.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0413",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "Una empresa de software tiene demasiados defectos en su proceso de liberación de versiones y decide aplicar Six Sigma con el ciclo DMAIC. Ordene las fases.",
+      "passage": "1. Analizar\n2. Controlar\n3. Definir\n4. Mejorar\n5. Medir",
+      "options": [
+        "3, 1, 5, 4, 2",
+        "3, 5, 1, 4, 2",
+        "5, 3, 1, 2, 4"
+      ],
+      "answer": 1,
+      "explanation": "DMAIC significa Definir, Medir, Analizar, Mejorar (Improve) y Controlar. Primero se define el problema, luego se mide el comportamiento actual, se analiza la causa raíz, se implantan mejoras y se controla que se mantengan. No se puede analizar la causa antes de medir.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0414",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "Una empresa lanzará un servicio de soporte para un producto que aún no existe y quiere diseñar el proceso de atención desde cero con la metodología Six Sigma. ¿Qué ciclo debe usar?",
+      "options": [
+        "DMAIC, porque mejora procesos que ya existen",
+        "DMADV, porque diseña y verifica un proceso nuevo",
+        "El nivel 5 de CMMI, porque optimiza procesos"
+      ],
+      "answer": 1,
+      "explanation": "DMADV (Definir, Medir, Analizar, Diseñar, Verificar) se usa para diseñar procesos o productos nuevos. DMAIC sirve para mejorar procesos existentes, que aquí no hay, y CMMI es un modelo de madurez de procesos, no un ciclo de Six Sigma.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0415",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "Para revisar el diseño de un módulo crítico, se reúne a cuatro personas con un moderador y roles de lector y registrador. Cada participante se preparó antes con una lista de verificación y al final se registran métricas de los defectos encontrados. ¿Qué tipo de revisión es?",
+      "options": [
+        "Inspección",
+        "Recorrido (walkthrough)",
+        "Auditoría"
+      ],
+      "answer": 0,
+      "explanation": "La inspección es la revisión más formal: tiene moderador, roles definidos, preparación previa, listas de verificación y métricas. En el recorrido el autor guía al grupo de manera menos formal, y la auditoría la hace alguien independiente para verificar la conformidad con estándares y procedimientos.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0416",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "Al clasificar 500 defectos del último año, el grupo de SQA encuentra que el 78 % proviene de solo dos causas: especificaciones incompletas y errores en las interfaces entre módulos. ¿Qué principio aplica y qué conviene hacer?",
+      "options": [
+        "Ley de Brooks: agregar más probadores al equipo",
+        "Six Sigma DMADV: rediseñar todo el producto desde cero",
+        "Pareto: concentrar las acciones correctivas en esas pocas causas"
+      ],
+      "answer": 2,
+      "explanation": "El SQA estadístico aplica el principio de Pareto: alrededor del 80 % de los defectos proviene del 20 % de las causas, así que conviene atacar esas causas vitales. La ley de Brooks se refiere a agregar personal a un proyecto atrasado, y DMADV es para diseñar procesos nuevos.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0417",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "En una revisión técnica formal, un revisor señala un error en el diseño de la base de datos y el grupo empieza a discutir durante veinte minutos cómo corregirlo. Según las reglas de las revisiones técnicas formales, ¿qué debe hacerse?",
+      "options": [
+        "Resolverlo en la reunión para no dejar pendientes",
+        "Registrar el error y resolverlo después, fuera de la reunión",
+        "Evaluar en la reunión el desempeño del autor del diseño"
+      ],
+      "answer": 1,
+      "explanation": "En una revisión formal los errores se señalan y registran, pero no se resuelven durante la reunión, que debe durar menos de dos horas. Además se revisa el producto, no al productor, por lo que evaluar al autor contradice las reglas.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0510",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Un hospital compara dos paquetes de expediente clínico. Antes de revisar precios, el comité comprueba que cada uno pueda registrar consultas, recetas y estudios de laboratorio, y que soporte 300 usuarios simultáneos. ¿Qué criterio de evaluación de software está aplicando?",
+      "options": [
+        "Eficiencia del desempeño",
+        "Efectividad del desempeño",
+        "Soporte del fabricante"
+      ],
+      "answer": 1,
+      "explanation": "La efectividad del desempeño evalúa si el software puede realizar todas las tareas requeridas y si tiene la capacidad adecuada. La eficiencia evalúa qué tan bien las hace (tiempo de respuesta, uso de recursos), y el soporte se refiere a capacitación, actualizaciones y asistencia del proveedor.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0511",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Una universidad necesita un sistema de control escolar, pero no sabe si le conviene un paquete comercial o un desarrollo. Redacta un documento que describe sus procesos y requisitos, y lo envía a varios proveedores para que cada uno proponga una solución con su costo. ¿Qué documento envió?",
+      "options": [
+        "Una solicitud de propuesta (RFP)",
+        "Una solicitud de cotización (RFQ)",
+        "Un acuerdo de nivel de servicio (SLA)"
+      ],
+      "answer": 0,
+      "explanation": "La RFP describe el problema y los requisitos para que los proveedores propongan su solución; se usa cuando aún no se sabe qué producto conviene. La RFQ solo pide precio y condiciones de un producto ya definido, y el SLA fija niveles de servicio en un contrato ya firmado.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0512",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Para elegir entre tres servidores de base de datos, el equipo de TI ejecuta en cada uno el mismo lote de 50 000 transacciones reales de la empresa, en las mismas condiciones, y mide el tiempo de respuesta y las transacciones por segundo. ¿Cómo se llama esta técnica?",
+      "options": [
+        "Prueba de aceptación",
+        "Análisis de punto de equilibrio",
+        "Benchmarking"
+      ],
+      "answer": 2,
+      "explanation": "El benchmarking ejecuta una carga de trabajo representativa en cada alternativa para comparar su rendimiento real. La prueba de aceptación la hace el cliente para confirmar que un sistema ya desarrollado le sirve, y el punto de equilibrio es un análisis económico de ingresos y costos.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0513",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Una cadena de farmacias necesita un sistema de inventarios funcionando en tres meses. Sus procesos son los habituales del sector y en el mercado existen varios paquetes probados por otras cadenas. ¿Qué opción conviene en la decisión de hacer o comprar?",
+      "options": [
+        "Desarrollo a la medida, porque se ajusta exactamente a sus procesos",
+        "Paquete comercial (COTS), porque se implanta rápido y sus procesos son estándar",
+        "Ingeniería inversa de su sistema actual para reconstruirlo"
+      ],
+      "answer": 1,
+      "explanation": "Con plazo corto, procesos estándar y productos probados en el mercado, conviene comprar un paquete comercial: se implanta rápido y su costo es menor y conocido. El desarrollo a la medida se justifica cuando los procesos son únicos o dan ventaja competitiva, y la ingeniería inversa no es una opción de adquisición.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0514",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Una empresa va a adquirir un sistema de punto de venta. Ordene las actividades del proceso de adquisición.",
+      "passage": "1. Evaluar las propuestas y hacer benchmarking\n2. Definir los requisitos del sistema\n3. Negociar el contrato\n4. Enviar la solicitud de propuesta (RFP)\n5. Investigar las alternativas técnicas",
+      "options": [
+        "2, 5, 4, 1, 3",
+        "5, 2, 4, 1, 3",
+        "2, 4, 5, 3, 1"
+      ],
+      "answer": 0,
+      "explanation": "La primera tarea es definir los requisitos, porque sin ellos no hay con qué comparar. Después se investigan alternativas, se envía la RFP a los proveedores, se evalúan las propuestas (incluido el benchmarking) y al final se negocia el contrato con el elegido.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0515",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "En el estudio de factibilidad de un nuevo CRM, el analista lista los beneficios esperados. ¿Cuál de ellos es un beneficio intangible?",
+      "options": [
+        "Reducir 15 % el gasto en papelería",
+        "Mayor satisfacción de los clientes con la atención",
+        "Eliminar dos horas extra diarias del personal de ventas"
+      ],
+      "answer": 1,
+      "explanation": "Un beneficio intangible es real pero difícil o imposible de cuantificar en dinero, como la satisfacción del cliente, la imagen o una mejor toma de decisiones. Reducir el gasto en papelería y eliminar horas extra se pueden medir en pesos, así que son tangibles.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0516",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Una empresa pagará cada año 80 000 pesos por la licencia de su sistema ERP, sin importar cuántas transacciones procese. En el análisis costo-beneficio, ¿cómo se clasifica este costo?",
+      "options": [
+        "Costo de desarrollo único",
+        "Costo de operación variable",
+        "Costo de operación fijo"
+      ],
+      "answer": 2,
+      "explanation": "Es un costo de operación porque se paga durante la vida del sistema, y es fijo porque ocurre a intervalos regulares con un monto estable que no depende del uso. Sería variable si dependiera del volumen (por ejemplo, cómputo cobrado por consumo), y no es único porque se repite cada año.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0517",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Un sistema nuevo generará un ahorro de 121 000 pesos dentro de dos años. Si la tasa de descuento es del 10 % anual, ¿cuál es el valor presente de ese ahorro?",
+      "options": [
+        "100 000",
+        "110 000",
+        "96 800"
+      ],
+      "answer": 0,
+      "explanation": "VP = F / (1 + i)^n = 121 000 / 1.1^2 = 121 000 / 1.21 = 100 000. Un peso futuro vale menos hoy. 110 000 resulta de descontar un solo año, y 96 800 de restar un 10 % simple por cada año (121 000 − 24 200), que no es como funciona el descuento compuesto.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0518",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "La implantación de un sistema de logística requiere una inversión de 450 000 pesos y producirá ahorros netos de 180 000 pesos al año. ¿Cuál es su periodo de recuperación?",
+      "options": [
+        "2 años",
+        "2.5 años",
+        "0.4 años"
+      ],
+      "answer": 1,
+      "explanation": "Con flujos iguales, periodo de recuperación = inversión / beneficio neto anual = 450 000 / 180 000 = 2.5 años. 0.4 resulta de invertir la división, y en 2 años solo se recuperan 360 000 de los 450 000.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0519",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "El analista terminó el informe de factibilidad de un nuevo sistema de compras, con su análisis costo-beneficio. ¿Quién decide normalmente, con base en ese informe, si el proyecto sigue adelante?",
+      "options": [
+        "El analista de sistemas que elaboró el informe",
+        "El proveedor que venderá el software",
+        "El comité directivo, con representantes de las áreas usuarias"
+      ],
+      "answer": 2,
+      "explanation": "El comité directivo (steering committee), integrado por representantes de las áreas involucradas, toma la decisión de continuar, modificar o cancelar el proyecto. El analista prepara y presenta el informe, pero no decide, y el proveedor es una parte interesada externa.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0520",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Un banco migra su sistema de nómina. Durante tres quincenas, el sistema anterior y el nuevo calculan la nómina al mismo tiempo y se comparan los resultados; solo cuando coinciden se deja de usar el anterior. ¿Qué estrategia de conversión aplicó?",
+      "options": [
+        "Piloto",
+        "Paralela",
+        "Por fases"
+      ],
+      "answer": 1,
+      "explanation": "En la conversión paralela ambos sistemas operan a la vez y se comparan los resultados: es la más segura, pero también la más cara por el doble trabajo. La piloto implanta el sistema completo en un solo sitio, y la de fases lo implanta por módulos.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0521",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Una cadena con 40 tiendas instala su nuevo sistema de punto de venta completo solo en la tienda de Cholula. Si funciona bien durante un mes, lo llevará a las demás. ¿Qué estrategia de conversión utiliza?",
+      "options": [
+        "Piloto",
+        "Directa",
+        "Paralela"
+      ],
+      "answer": 0,
+      "explanation": "La conversión piloto implanta el sistema completo en una sola ubicación o departamento y, si funciona, lo extiende al resto, lo que limita el riesgo a un sitio. La directa cambia todo de golpe, y la paralela mantiene el sistema viejo y el nuevo a la vez en el mismo lugar.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0522",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Por falta de presupuesto, una empresa decide que el viernes deja de usar su sistema de facturación anterior y el lunes todo el personal trabaja ya con el nuevo. ¿Qué estrategia de conversión es y cuál es su principal desventaja?",
+      "options": [
+        "Directa; si el sistema nuevo falla no hay un sistema de respaldo",
+        "Por fases; la implantación tarda demasiado",
+        "Paralela; duplica la carga de trabajo del personal"
+      ],
+      "answer": 0,
+      "explanation": "La conversión directa (corte inmediato) es la más barata, pero la de mayor riesgo: si el sistema nuevo falla, no hay a qué regresar. La duplicación de trabajo es la desventaja de la paralela, y la lentitud corresponde a la conversión por fases.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0523",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Un municipio implanta su nuevo ERP primero con el módulo de contabilidad; tres meses después agrega el de compras y, al final, el de recursos humanos. ¿Qué estrategia de conversión sigue?",
+      "options": [
+        "Paralela",
+        "Piloto",
+        "Por fases"
+      ],
+      "answer": 2,
+      "explanation": "La conversión por fases (gradual) implanta el sistema por módulos o subsistemas, lo que reparte el riesgo a cambio de una implantación más larga. La piloto implanta el sistema completo en un solo sitio, y la paralela opera los dos sistemas a la vez.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0524",
+      "lesson": "software/ingenieria/05-estimacion-factibilidad",
+      "text": "Seis meses después de poner en marcha un sistema de compras, el equipo compara los ahorros reales con los estimados en el estudio de factibilidad y entrevista a los usuarios para saber si se cumplieron los objetivos. ¿Qué actividad realiza?",
+      "options": [
+        "Revisión posterior a la implantación",
+        "Prueba de regresión",
+        "Benchmarking"
+      ],
+      "answer": 0,
+      "explanation": "La revisión posterior a la implantación (auditoría postimplantación) evalúa si el sistema en operación alcanzó los objetivos y beneficios previstos. La prueba de regresión verifica que un cambio no rompió lo existente, y el benchmarking compara el rendimiento de alternativas antes de adquirirlas.",
+      "difficulty": "media"
     }
   ]
 }

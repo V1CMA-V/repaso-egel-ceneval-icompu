@@ -1,8 +1,8 @@
 ---
 title: 'Arquitectura, patrones de diseño, SOLID, mantenimiento y control de versiones'
-summary: 'Estilos arquitectónicos (capas, MVC, microservicios), cohesión y acoplamiento, patrones comunes, principios SOLID, tipos de mantenimiento y herramientas de versiones.'
+summary: 'Estilos arquitectónicos (capas, MVC, microservicios), cohesión y acoplamiento, patrones comunes, principios SOLID, mantenimiento (tipos, costos, leyes de Lehman, sistemas heredados y reingeniería) y control de versiones.'
 order: 3
-readMinutes: 12
+readMinutes: 16
 examWeight: 'Software 3.1 · Ingeniería de software (16 reactivos)'
 ---
 
@@ -74,7 +74,55 @@ La **arquitectura de software** define la **estructura de alto nivel** del siste
 | **Perfectivo** | **Mejorar o añadir funciones**, rendimiento |
 | **Preventivo** | **Evitar fallas futuras** (refactorización, reducir deuda técnica) |
 
-El **mantenimiento suele ser la fase más costosa** del ciclo de vida.
+El **mantenimiento suele ser la fase más costosa** del ciclo de vida: se estima entre el **60 y el 80 %** del costo total de un sistema a lo largo de su vida. En los estudios clásicos (Lientz y Swanson), el **perfectivo** consume la mayor parte del esfuerzo (alrededor del **50 %**), seguido del **adaptativo** (~25 %) y del **correctivo** (~20 %); el **preventivo** es el menor.
+
+<Callout type="tip">
+Clasifica por la **causa** del cambio: **falla** → correctivo. **Cambió el entorno** (ley fiscal, nueva versión del sistema operativo, otro navegador) → adaptativo. **El usuario pide algo nuevo o más rápido** → perfectivo. **Nadie lo pidió, pero evita problemas** (refactorizar, actualizar dependencias, documentar) → preventivo.
+</Callout>
+
+**Factores que encarecen el mantenimiento**: código **sin documentación** o desactualizada, **alto acoplamiento**, rotación del personal original, lenguajes o plataformas obsoletas y la degradación de la estructura por **parches acumulados**. La **mantenibilidad** (facilidad para analizar, cambiar y probar) es una característica de calidad de **ISO 25010**.
+
+### Leyes de Lehman (evolución del software)
+
+Lehman y Belady estudiaron cómo evolucionan los sistemas grandes en uso real. Las que más se preguntan:
+
+| Ley | Idea |
+| --- | --- |
+| **1. Cambio continuo** | Un sistema que se usa en un entorno real **debe cambiar** o se vuelve **cada vez menos útil** |
+| **2. Complejidad creciente** | Cada cambio **degrada la estructura** y aumenta la complejidad, **a menos que se invierta trabajo** en reducirla (mantenimiento preventivo) |
+| **6. Crecimiento continuo** | La funcionalidad debe **crecer** para mantener satisfechos a los usuarios |
+| **7. Calidad decreciente** | La calidad **percibida disminuye** si el sistema no se adapta a los cambios de su entorno |
+
+Las demás hablan de **autorregulación**, **estabilidad organizacional** (la tasa de trabajo es casi constante), **conservación de la familiaridad** (cada versión agrega una cantidad parecida de cambios) y **retroalimentación**.
+
+### Sistemas heredados y reingeniería
+
+Un **sistema heredado (*legacy*)** sigue siendo valioso para el negocio, pero usa tecnología vieja y es caro de mantener. Según su **valor de negocio** y su **calidad técnica** se decide:
+
+| | Calidad técnica **baja** | Calidad técnica **alta** |
+| --- | --- | --- |
+| **Valor de negocio alto** | **Reingeniería** (o reemplazo) | **Seguir manteniendo** normalmente |
+| **Valor de negocio bajo** | **Desechar** | Mantener con el mínimo esfuerzo |
+
+**Conceptos que se confunden**:
+
+- **Ingeniería inversa**: **analizar** un sistema existente para **recuperar su diseño y especificación** en un nivel más alto de abstracción (datos, arquitectura, diagramas). **No modifica** el sistema.
+- **Reestructuración**: mejorar la **estructura interna** (código o datos) **sin cambiar su funcionalidad**. A nivel de código es la **refactorización**.
+- **Ingeniería directa (*forward engineering*)**: **reconstruir** el sistema con tecnología moderna a partir de la información recuperada.
+- **Reingeniería** = ingeniería inversa + reestructuración + ingeniería directa.
+
+**Modelo de reingeniería del software** (Pressman), en orden:
+
+1. **Análisis de inventario**: listar todas las aplicaciones con su tamaño, antigüedad y valor, para elegir candidatas.
+2. **Reestructuración de documentos**.
+3. **Ingeniería inversa**.
+4. **Reestructuración del código**.
+5. **Reestructuración de los datos**.
+6. **Ingeniería directa**.
+
+<Callout type="tip">
+"**Obtener los diagramas de un sistema del que solo queda el código**" → **ingeniería inversa**. "**Limpiar el código sin cambiar lo que hace**" → **reestructuración/refactorización**. "**Migrar un sistema COBOL a una aplicación web conservando sus reglas de negocio**" → **reingeniería**.
+</Callout>
 
 ## Control de versiones e integración continua
 
@@ -90,6 +138,8 @@ El **mantenimiento suele ser la fase más costosa** del ciclo de vida.
 - **Singleton** = una instancia; **Observer** = notifica cambios; **Strategy** = algoritmo intercambiable; **Adapter** = compatibiliza interfaces; **Factory** = crea objetos.
 - **SOLID**: S única responsabilidad, O abierto/cerrado, L Liskov, I segregación de interfaces, D inversión de dependencias.
 - **Mantenimiento**: correctivo (errores), adaptativo (entorno), perfectivo (mejoras), preventivo (evitar fallas).
+- **Lehman**: cambio continuo (o se vuelve inútil) y complejidad creciente (salvo que se trabaje en reducirla).
+- **Ingeniería inversa** recupera el diseño sin cambiar el sistema; **reestructuración** mejora la estructura sin cambiar la función; **reingeniería** = inversa + reestructuración + directa.
 </Callout>
 
 ## Errores comunes
@@ -97,6 +147,8 @@ El **mantenimiento suele ser la fase más costosa** del ciclo de vida.
 <Callout type="error">
 - Confundir **cohesión** con **acoplamiento** (queremos la primera **alta** y la segunda **baja**).
 - Llamar **mantenimiento correctivo** al que agrega funciones nuevas (es **perfectivo**).
+- Llamar **adaptativo** al cambio que pide el usuario por gusto (es **perfectivo**; adaptativo responde a un cambio del **entorno**).
+- Creer que la **ingeniería inversa** modifica o reescribe el sistema (solo lo **analiza**).
 - Confundir **Adapter** con **Facade** (el primero **adapta una interfaz**; el segundo **simplifica** un subsistema).
 - Creer que los **microservicios** siempre son mejores que un monolito.
 </Callout>
