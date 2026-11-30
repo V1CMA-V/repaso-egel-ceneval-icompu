@@ -22,6 +22,21 @@ export default function PracticeMixta() {
     loadBank().then(setBank).catch((e) => setError(String(e.message ?? e)));
   }, []);
 
+  // Preselect filters from the URL (?area=slug, ?section=area/slug, ?errores=1), e.g. links from "Tus temas débiles".
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sectionParam = params.get('section');
+    const areaParam = params.get('area');
+    const owner = sectionParam ? AREAS.find((a) => a.sections.some((s) => s.key === sectionParam)) : undefined;
+    if (owner && sectionParam) {
+      setArea(owner.slug);
+      setSection(sectionParam);
+    } else if (areaParam && AREAS.some((a) => a.slug === areaParam)) {
+      setArea(areaParam);
+    }
+    if (params.get('errores') === '1') setOnlyErrors(true);
+  }, []);
+
   const byId = useMemo(() => new Map((bank ?? []).map((q) => [q.id, q])), [bank]);
   const sections = AREAS.find((a) => a.slug === area)?.sections ?? [];
 
@@ -40,7 +55,8 @@ export default function PracticeMixta() {
     setRun({ id: Date.now(), questions: sample(pool, count) });
   }
 
-  function onFinish(qs: Question[], r: ScoreResult) {
+  // `answers` (option picked per question id) is passed by Quiz as a third argument.
+  function onFinish(qs: Question[], r: ScoreResult, answers: Record<string, number | undefined> = {}) {
     const areas: Record<string, { correct: number; total: number }> = {};
     for (const q of qs) {
       const a = byId.get(q.id)?.area ?? 'otros';
@@ -48,7 +64,14 @@ export default function PracticeMixta() {
       s.total++;
       if (!r.wrongIds.includes(q.id)) s.correct++;
     }
-    recordPractice(areas, r.wrongIds, qs.filter((q) => !r.wrongIds.includes(q.id)).map((q) => q.id));
+    const picks: Record<string, number | undefined> = {};
+    for (const q of qs) picks[q.id] = answers[q.id];
+    recordPractice(
+      areas,
+      r.wrongIds,
+      qs.filter((q) => !r.wrongIds.includes(q.id)).map((q) => q.id),
+      picks,
+    );
   }
 
   if (error) return <p className="panel p-4 text-sm text-red-500">{error}</p>;

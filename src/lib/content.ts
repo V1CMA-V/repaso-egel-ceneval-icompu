@@ -6,6 +6,7 @@ import { extractReviewCallouts, type ReviewKind } from './review';
 import { AREAS, sectionFileId } from './curriculum';
 import type { SidebarArea } from '@/components/react/Sidebar';
 import type { Question } from './scoring';
+import type { LessonTips } from './errors';
 
 export async function getLessons() {
   const all = await getCollection('lessons');
@@ -82,4 +83,28 @@ export async function getAllQuestions() {
 export async function getAllCards() {
   const all = await getCollection('flashcards');
   return all.flatMap((e) => e.data.cards.map((c) => ({ ...c, section: e.id })));
+}
+
+/** Per lesson: its review callouts ("Importante recordar", "Errores comunes") for the Tabla de errores. */
+export async function getLessonTips(): Promise<Record<string, LessonTips>> {
+  const lessons = await getLessons();
+  const titles = new Map(AREAS.flatMap((a) => a.sections.map((s) => [s.key, s.title] as const)));
+  const entries = await Promise.all(
+    lessons.map(async (l) => {
+      const callouts = extractReviewCallouts(l.body ?? '');
+      const render = (kind: ReviewKind) =>
+        Promise.all(callouts.filter((c) => c.kind === kind).map((c) => renderMarkdown(c.markdown)));
+      const section = l.id.split('/').slice(0, 2).join('/');
+      const tips: LessonTips = {
+        id: l.id,
+        title: l.data.title,
+        section,
+        sectionTitle: titles.get(section) ?? section,
+        importante: await render('importante'),
+        error: await render('error'),
+      };
+      return [l.id, tips] as const;
+    }),
+  );
+  return Object.fromEntries(entries);
 }
