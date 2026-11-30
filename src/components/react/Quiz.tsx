@@ -15,7 +15,7 @@ interface Props {
   /** use only N random questions per attempt */
   limit?: number;
   /** called after each submission (used by the práctica mixta to record results) */
-  onFinish?: (questions: Question[], result: ScoreResult) => void;
+  onFinish?: (questions: Question[], result: ScoreResult, answers: Record<string, number | undefined>) => void;
 }
 
 const LETTERS = ['A', 'B', 'C'];
@@ -77,11 +77,12 @@ export default function Quiz({ sectionKey, title, questions, graded = true, limi
   function submit() {
     const r = score(ordered, answers);
     setResult(r);
-    onFinish?.(ordered, r);
+    onFinish?.(ordered, r, answers);
     if (!graded) emitPracticeFinished({ sectionKey, correct: r.correct, total: r.total, passed: r.passed });
     if (graded) {
       const rightIds = ordered.filter((q) => !r.wrongIds.includes(q.id)).map((q) => q.id);
-      recordExam(sectionKey, r.correct, r.total, r.passed, r.wrongIds, rightIds);
+      const picks = Object.fromEntries(ordered.map((q) => [q.id, answers[q.id]]));
+      recordExam(sectionKey, r.correct, r.total, r.passed, r.wrongIds, rightIds, picks);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }

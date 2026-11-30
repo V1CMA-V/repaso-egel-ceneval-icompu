@@ -2,6 +2,7 @@ import { persistentAtom } from '@nanostores/persistent';
 import { newCard, review, type CardState, type Grade } from './sm2';
 import type { AreaScore, SimMode, SimState } from './simulacro';
 import { addEntry, dayKey, type StudyEntry, type StudyLog } from './pomodoro';
+import { applyErrors, type ErrorCause, type ErrorRecord } from './errors';
 
 export interface ExamRecord {
   best: number;
@@ -10,10 +11,7 @@ export interface ExamRecord {
   attempts: number[]; // timestamps
 }
 
-export interface ErrorRecord {
-  count: number;
-  last: number;
-}
+export type { ErrorRecord } from './errors';
 
 export interface SimRecord {
   id: string;
@@ -96,26 +94,24 @@ export function setLessonGoal(goal: number) {
   progress.set({ ...p, lessonGoals: { ...p.lessonGoals, [dayKey(Date.now())]: n } });
 }
 
-/** Wrong answers add to the Tabla de errores; a correct answer on a tracked error counts it down. */
-function applyErrors(prev: Record<string, ErrorRecord>, wrongIds: string[], rightIds: string[], now: number) {
-  const errors = { ...prev };
-  for (const id of wrongIds) errors[id] = { count: (errors[id]?.count ?? 0) + 1, last: now };
-  for (const id of rightIds) {
-    const e = errors[id];
-    if (!e) continue;
-    if (e.count <= 1) delete errors[id];
-    else errors[id] = { ...e, count: e.count - 1 };
-  }
-  return errors;
-}
+/** `picks`: option chosen per question id (for "Elegiste…" in the Tabla de errores). */
+export type Picks = Record<string, number | undefined>;
 
-export function recordExam(sectionKey: string, correct: number, total: number, passed: boolean, wrongIds: string[], rightIds: string[]) {
+export function recordExam(
+  sectionKey: string,
+  correct: number,
+  total: number,
+  passed: boolean,
+  wrongIds: string[],
+  rightIds: string[],
+  picks: Picks = {},
+) {
   const p = progress.get();
   const prev = p.exams[sectionKey];
   const now = Date.now();
   progress.set({
     ...p,
-    errors: applyErrors(p.errors, wrongIds, rightIds, now),
+    errors: applyErrors(p.errors, wrongIds, rightIds, now, picks),
     exams: {
       ...p.exams,
       [sectionKey]: {
@@ -128,20 +124,40 @@ export function recordExam(sectionKey: string, correct: number, total: number, p
   });
 }
 
-export function recordPractice(areas: Record<string, AreaScore>, wrongIds: string[], rightIds: string[]) {
+export function recordPractice(areas: Record<string, AreaScore>, wrongIds: string[], rightIds: string[], picks: Picks = {}) {
   const p = progress.get();
   const practice = { ...p.practice };
   for (const [area, s] of Object.entries(areas)) {
     const prev = practice[area] ?? { correct: 0, total: 0 };
     practice[area] = { correct: prev.correct + s.correct, total: prev.total + s.total };
   }
-  progress.set({ ...p, practice, errors: applyErrors(p.errors, wrongIds, rightIds, Date.now()) });
+  progress.set({ ...p, practice, errors: applyErrors(p.errors, wrongIds, rightIds, Date.now(), picks) });
 }
 
-export function recordSim(rec: SimRecord, wrongIds: string[], rightIds: string[]) {
+export function recordSim(rec: SimRecord, wrongIds: string[], rightIds: string[], picks: Picks = {}) {
   const p = progress.get();
   if (p.sims.some((s) => s.id === rec.id)) return; // idempotent
-  progress.set({ ...p, sims: [...p.sims, rec], errors: applyErrors(p.errors, wrongIds, rightIds, Date.now()) });
+  progress.set({ ...p, sims: [...p.sims, rec], errors: applyErrors(p.errors, wrongIds, rightIds, Date.now(), picks) });
+}
+
+/** Retry of a question from the Tabla de errores itself. */
+export function retryError(id: string, chosen: number, correct: boolean) {
+  const p = progress.get();
+  const errors = correct
+    ? applyErrors(p.errors, [], [id], Date.now())
+    : applyErrors(p.errors, [id], [], Date.now(), { [id]: chosen });
+  progress.set({ ...p, errors });
+}
+
+/** Self-tagged reason for a miss; null clears it. */
+export function setErrorCause(id: string, cause: ErrorCause | null) {
+  const p = progress.get();
+  const e = p.errors[id];
+  if (!e) return;
+  const next = { ...e };
+  if (cause) next.cause = cause;
+  else delete next.cause;
+  progress.set({ ...p, errors: { ...p.errors, [id]: next } });
 }
 
 export function gradeCard(id: string, grade: Grade) {
