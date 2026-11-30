@@ -66,6 +66,7 @@ describe('tiempo y calificación', () => {
     expect(s.correct).toBe(1);
     expect(s.unanswered).toBe(10);
     expect(s.byArea.hardware).toEqual({ correct: 1, total: 12 });
+    expect(s.bySection).toEqual({ 'hardware/x': { correct: 1, total: 12 } });
     expect(s.wrongIds).toHaveLength(11);
   });
 });

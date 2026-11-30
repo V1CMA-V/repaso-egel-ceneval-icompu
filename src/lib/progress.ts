@@ -3,6 +3,8 @@ import { newCard, review, type CardState, type Grade } from './sm2';
 import type { AreaScore, SimMode, SimState } from './simulacro';
 import { addEntry, dayKey, type StudyEntry, type StudyLog } from './pomodoro';
 import { applyErrors, type ErrorCause, type ErrorRecord } from './errors';
+import { appendResults, type ResultEntry, type ResultSource } from './readiness';
+import type { FinalPlanState } from './finalplan';
 
 export interface ExamRecord {
   best: number;
@@ -36,9 +38,29 @@ export interface Progress {
   study: StudyLog;
   /** último bloque registrado (evita duplicados entre pestañas) */
   studyBlock: number;
+  /** resultados por subárea (exámenes, práctica, simulacros) para el termómetro de preparación */
+  results: ResultEntry[];
+  /** plan de los últimos días, congelado al generarlo */
+  finalPlan: FinalPlanState | null;
+  /** tareas del plan marcadas a mano */
+  planDone: Record<string, boolean>;
 }
 
-const empty = (): Progress => ({ lessons: [], lessonDone: {}, lessonGoals: {}, exams: {}, errors: {}, cards: {}, practice: {}, sims: [], study: {}, studyBlock: 0 });
+const empty = (): Progress => ({
+  lessons: [],
+  lessonDone: {},
+  lessonGoals: {},
+  exams: {},
+  errors: {},
+  cards: {},
+  practice: {},
+  sims: [],
+  study: {},
+  studyBlock: 0,
+  results: [],
+  finalPlan: null,
+  planDone: {},
+});
 
 export const progress = persistentAtom<Progress>('ceneval:progress', empty(), {
   encode: JSON.stringify,
@@ -111,6 +133,7 @@ export function recordExam(
   const now = Date.now();
   progress.set({
     ...p,
+    results: appendResults(p.results, [{ at: now, section: sectionKey, correct, total, source: 'exam' }]),
     errors: applyErrors(p.errors, wrongIds, rightIds, now, picks),
     exams: {
       ...p.exams,
@@ -124,20 +147,60 @@ export function recordExam(
   });
 }
 
-export function recordPractice(areas: Record<string, AreaScore>, wrongIds: string[], rightIds: string[], picks: Picks = {}) {
+const sectionResults = (bySection: Record<string, AreaScore>, at: number, source: ResultSource): ResultEntry[] =>
+  Object.entries(bySection).map(([section, s]) => ({ at, section, correct: s.correct, total: s.total, source }));
+
+/** `bySection`: score per subárea for the termómetro; omit it for rounds that should not count (e.g. only errors). */
+export function recordPractice(
+  areas: Record<string, AreaScore>,
+  wrongIds: string[],
+  rightIds: string[],
+  picks: Picks = {},
+  bySection: Record<string, AreaScore> = {},
+) {
   const p = progress.get();
+  const now = Date.now();
   const practice = { ...p.practice };
   for (const [area, s] of Object.entries(areas)) {
     const prev = practice[area] ?? { correct: 0, total: 0 };
     practice[area] = { correct: prev.correct + s.correct, total: prev.total + s.total };
   }
-  progress.set({ ...p, practice, errors: applyErrors(p.errors, wrongIds, rightIds, Date.now(), picks) });
+  progress.set({
+    ...p,
+    practice,
+    results: appendResults(p.results, sectionResults(bySection, now, 'practice')),
+    errors: applyErrors(p.errors, wrongIds, rightIds, now, picks),
+  });
 }
 
-export function recordSim(rec: SimRecord, wrongIds: string[], rightIds: string[], picks: Picks = {}) {
+export function recordSim(
+  rec: SimRecord,
+  wrongIds: string[],
+  rightIds: string[],
+  picks: Picks = {},
+  bySection: Record<string, AreaScore> = {},
+) {
   const p = progress.get();
   if (p.sims.some((s) => s.id === rec.id)) return; // idempotent
-  progress.set({ ...p, sims: [...p.sims, rec], errors: applyErrors(p.errors, wrongIds, rightIds, Date.now(), picks) });
+  const now = Date.now();
+  progress.set({
+    ...p,
+    sims: [...p.sims, rec],
+    results: appendResults(p.results, sectionResults(bySection, now, 'sim')),
+    errors: applyErrors(p.errors, wrongIds, rightIds, now, picks),
+  });
+}
+
+export function setFinalPlan(plan: FinalPlanState | null) {
+  progress.set({ ...progress.get(), finalPlan: plan });
+}
+
+export function togglePlanTask(id: string) {
+  const p = progress.get();
+  const planDone = { ...p.planDone };
+  if (planDone[id]) delete planDone[id];
+  else planDone[id] = true;
+  progress.set({ ...p, planDone });
 }
 
 /** Retry of a question from the Tabla de errores itself. */

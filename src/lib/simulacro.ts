@@ -119,6 +119,8 @@ export function formatClock(totalSeconds: number): string {
 
 export interface SimScore {
   byArea: Record<string, AreaScore>;
+  /** per subárea ("redes/seguridad"), for the termómetro de preparación */
+  bySection: Record<string, AreaScore>;
   wrongIds: string[];
   rightIds: string[];
   total: number;
@@ -128,17 +130,20 @@ export interface SimScore {
 
 /** Unanswered questions count as wrong. Questions missing from the bank are ignored. */
 export function scoreSim(sim: SimState, byId: Map<string, BankQuestion>): SimScore {
-  const result: SimScore = { byArea: {}, wrongIds: [], rightIds: [], total: 0, correct: 0, unanswered: 0 };
+  const result: SimScore = { byArea: {}, bySection: {}, wrongIds: [], rightIds: [], total: 0, correct: 0, unanswered: 0 };
   for (const id of sim.phases.flatMap((p) => p.ids)) {
     const q = byId.get(id);
     if (!q) continue;
     const a = (result.byArea[q.area] ??= { correct: 0, total: 0 });
+    const s = (result.bySection[q.section] ??= { correct: 0, total: 0 });
     a.total++;
+    s.total++;
     result.total++;
     const given = sim.answers[id];
     if (given === undefined) result.unanswered++;
     if (given === q.answer) {
       a.correct++;
+      s.correct++;
       result.correct++;
       result.rightIds.push(id);
     } else {

@@ -58,11 +58,17 @@ export default function PracticeMixta() {
   // `answers` (option picked per question id) is passed by Quiz as a third argument.
   function onFinish(qs: Question[], r: ScoreResult, answers: Record<string, number | undefined> = {}) {
     const areas: Record<string, { correct: number; total: number }> = {};
+    const bySection: Record<string, { correct: number; total: number }> = {};
     for (const q of qs) {
-      const a = byId.get(q.id)?.area ?? 'otros';
-      const s = (areas[a] ??= { correct: 0, total: 0 });
+      const bq = byId.get(q.id);
+      const ok = !r.wrongIds.includes(q.id);
+      const s = (areas[bq?.area ?? 'otros'] ??= { correct: 0, total: 0 });
       s.total++;
-      if (!r.wrongIds.includes(q.id)) s.correct++;
+      if (ok) s.correct++;
+      if (!bq?.section) continue;
+      const t = (bySection[bq.section] ??= { correct: 0, total: 0 });
+      t.total++;
+      if (ok) t.correct++;
     }
     const picks: Record<string, number | undefined> = {};
     for (const q of qs) picks[q.id] = answers[q.id];
@@ -71,6 +77,8 @@ export default function PracticeMixta() {
       r.wrongIds,
       qs.filter((q) => !r.wrongIds.includes(q.id)).map((q) => q.id),
       picks,
+      // Rounds of only my errors are harder on purpose: they would understate the termómetro.
+      onlyErrors ? {} : bySection,
     );
   }
 

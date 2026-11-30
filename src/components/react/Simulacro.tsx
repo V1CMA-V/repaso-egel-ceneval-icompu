@@ -67,7 +67,7 @@ export default function Simulacro() {
   useEffect(() => {
     if (!sim || !sim.finished || sim.saved || !bank) return;
     const res = scoreSim(sim, byId);
-    recordSim({ id: String(sim.startedAt), at: Date.now(), mode: sim.mode, areas: res.byArea }, res.wrongIds, res.rightIds, sim.answers);
+    recordSim({ id: String(sim.startedAt), at: Date.now(), mode: sim.mode, areas: res.byArea }, res.wrongIds, res.rightIds, sim.answers, res.bySection);
     simActive.set({ ...sim, saved: true });
   }, [sim, bank, byId]);
 
