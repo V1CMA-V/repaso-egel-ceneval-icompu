@@ -6,6 +6,8 @@ import { dueCards, nextStep, pendingErrors } from '@/lib/today';
 import { dayKey, dayMs, formatDuration, streak } from '@/lib/pomodoro';
 import { pomoSettings } from '@/lib/pomodoro-store';
 import { goalFor, lessonsByDay } from '@/lib/lessonlog';
+import { isTaskDone } from '@/lib/finalplan';
+import { findSection } from '@/lib/curriculum';
 import type { SidebarArea } from './Sidebar';
 
 const dateFmt = new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -66,6 +68,9 @@ export default function TodayCard({
   const days = streak(p.study, pomo.goal, today);
   const lessonsToday = lessonsByDay(p.lessonDone)[today] ?? 0;
   const lessonGoal = goalFor(p.lessonGoals, today);
+  const planToday = p.finalPlan?.days.find((d) => d.day === today);
+  const planCtx = { results: p.results, lessonDone: p.lessonDone, fullSims: p.sims.filter((s) => s.mode === 'completo').map((s) => s.at) };
+  const planDone = planToday ? planToday.tasks.filter((t) => isTaskDone(t, today, planCtx, p.planDone)).length : 0;
 
   const cards = dueCards(cardIds, p.cards);
   const errors = pendingErrors(questionIds, p.errors);
@@ -152,6 +157,29 @@ export default function TodayCard({
           <Task href="/errores" icon="❌" label="Errores" value="Limpio ✓" sub="Sin errores pendientes" done />
         )}
       </div>
+
+      <a
+        href="/plan"
+        className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-[color:var(--line)] px-4 py-2.5 text-sm hover:border-accent"
+      >
+        {planToday ? (
+          <>
+            <span>
+              📅 Plan de hoy:{' '}
+              <b>{planToday.sections.length > 0 ? planToday.sections.map((k) => findSection(k)?.code ?? k).join(' + ') : 'Simulacro completo'}</b>
+            </span>
+            <span className={planDone === planToday.tasks.length ? 'text-emerald-600 dark:text-emerald-400' : 'text-[color:var(--muted)]'}>
+              {planDone}/{planToday.tasks.length} tareas
+            </span>
+            <span className="ml-auto text-xs font-bold text-accent">Ver plan →</span>
+          </>
+        ) : (
+          <>
+            <span>📅 ¿Qué estudio cada día hasta el examen?</span>
+            <span className="ml-auto text-xs font-bold text-accent">Genera tu plan final →</span>
+          </>
+        )}
+      </a>
 
       <a
         href="/progreso#daily-lessons"

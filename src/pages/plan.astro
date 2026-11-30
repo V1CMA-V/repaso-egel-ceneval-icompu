@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro';
+import FinalPlan from '@/components/react/FinalPlan';
+import Readiness from '@/components/react/Readiness';
+import { getSidebarAreas } from '@/lib/content';
+
+const areas = await getSidebarAreas();
+---
+
+<Base title="Plan final" description="Plan día por día hasta el EGEL según tus puntos por ganar en cada subárea.">
+  <h1 class="font-display text-4xl font-extrabold">Plan final</h1>
+  <p class="mt-2 text-sm text-[color:var(--muted)]">
+    Qué estudiar cada día hasta el examen, priorizando las subáreas donde más puntos puedes ganar.
+  </p>
+  <div class="mt-6"><FinalPlan client:only="react" areas={areas} /></div>
+  <div class="mt-12"><Readiness client:only="react" compact /></div>
+  <p class="mt-3 text-sm"><a href="/progreso#readiness-title" class="font-bold text-accent hover:underline">Ver el termómetro completo por subárea →</a></p>
+</Base>

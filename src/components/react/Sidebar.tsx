@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import {
+  CalendarCheck,
   ChartColumn,
   Check,
   ChevronRight,
@@ -37,6 +38,7 @@ export interface SidebarArea {
 }
 
 const TOOLS = [
+  { href: '/plan', Icon: CalendarCheck, label: 'Plan final' },
   { href: '/flashcards', Icon: Layers, label: 'Flashcards' },
   { href: '/practica', Icon: Target, label: 'Práctica' },
   { href: '/simulacro', Icon: ClipboardPen, label: 'Simulacro' },
