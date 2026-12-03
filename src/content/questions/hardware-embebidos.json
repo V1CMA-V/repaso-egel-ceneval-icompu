@@ -6,6 +6,7 @@
       "text": "Un microcontrolador tiene un ADC de 10 bits con voltaje de referencia de 5 V. Un sensor entrega 3.0 V a la entrada del convertidor. ¿Qué valor entero aproximado devuelve la conversión?",
       "options": ["307", "614", "1023"],
       "answer": 1,
+      "hint": "La lectura es proporcional a Vin/Vref multiplicado por el número de niveles; primero cuenta cuántos niveles tiene un ADC de 10 bits (2^n).",
       "explanation": "Un ADC de 10 bits tiene 1024 niveles: lectura = (3.0/5) × 1024 = 614.4 → 614. El valor 307 corresponde a 1.5 V (la mitad) y 1023 sería el fondo de escala (5 V).",
       "difficulty": "facil"
     },
@@ -15,6 +16,7 @@
       "text": "Un sistema debe detectar cambios de 1 mV en una señal que varía entre 0 y 5 V. ¿Cuál es el número mínimo de bits del ADC que lo permite?",
       "options": ["12 bits", "13 bits", "14 bits"],
       "answer": 1,
+      "hint": "Divide el rango total entre el cambio mínimo que debes detectar para saber cuántos niveles necesitas, y busca la menor potencia de 2 que los alcance.",
       "explanation": "Hacen falta al menos 5 V / 1 mV = 5000 niveles. 12 bits dan 4096 (resolución ≈ 1.22 mV, insuficiente) y 13 bits dan 8192 (≈ 0.61 mV), que ya basta. Con 14 bits también se logra, pero no es el mínimo.",
       "difficulty": "dificil"
     },
@@ -24,6 +26,7 @@
       "text": "Un pin del microcontrolador genera una señal PWM de 5 V con periodo de 20 ms y tiempo en alto de 6 ms. ¿Cuál es el ciclo de trabajo y el voltaje promedio?",
       "options": ["30 % y 1.5 V", "30 % y 3.0 V", "70 % y 3.5 V"],
       "answer": 0,
+      "hint": "El ciclo de trabajo es t_on / T; el voltaje promedio de un PWM se obtiene multiplicando ese ciclo por Vcc.",
       "explanation": "D = t_on / T = 6/20 = 30 %. El voltaje promedio es D × Vcc = 0.30 × 5 = 1.5 V. Los 3.0 V no resultan de un cálculo correcto (equivaldrían a 60 %), y 70 % sería el tiempo en bajo.",
       "difficulty": "facil"
     },
@@ -33,6 +36,7 @@
       "text": "Una línea de ensamble tiene ruido eléctrico fuerte, sensores a 24 V y debe operar 24/7. Los técnicos de planta (no programadores) deben modificar la lógica con rapidez. ¿Qué plataforma es la más adecuada?",
       "options": ["Un ASIC diseñado a la medida", "Un SoC con Linux embebido", "Un PLC programado en ladder"],
       "answer": 2,
+      "hint": "Fíjate en las pistas del enunciado: entorno industrial ruidoso, entradas de 24 V, operación continua y personal de mantenimiento que no programa en lenguajes tradicionales.",
       "explanation": "El PLC está diseñado para ambientes industriales (robustez, E/S a 24 V) y su lenguaje ladder es familiar para personal de mantenimiento. ASIC no es reprogramable, FPGA exige dominar HDL y un SoC con Linux no está pensado para ese entorno.",
       "difficulty": "media"
     },
@@ -42,6 +46,7 @@
       "text": "Se requiere procesar ocho canales de video simultáneamente con una latencia determinista de nanosegundos. ¿Por qué una FPGA es mejor opción que un microcontrolador de alta frecuencia?",
       "options": ["Porque implementa circuitos que operan en paralelo con tiempos deterministas", "Porque su frecuencia de reloj siempre es mayor", "Porque no necesita ser configurada"],
       "answer": 0,
+      "hint": "Piensa en la diferencia entre ejecutar un programa instrucción por instrucción y configurar lógica dedicada para cada tarea.",
       "explanation": "La FPGA configura hardware dedicado: cada canal tiene su propia lógica que trabaja al mismo tiempo, con temporización fija. El MCU ejecuta instrucciones de forma secuencial. Las FPGA suelen trabajar a menor frecuencia y sí requieren configuración.",
       "difficulty": "media"
     },
@@ -51,6 +56,7 @@
       "text": "Una señal senoidal de 3 kHz se muestrea a 4 kHz sin filtro antialiasing. ¿Qué ocurre?",
       "options": ["Ocurre aliasing: la señal aparece como una componente falsa de 1 kHz", "Se reconstruye correctamente porque 4 kHz es mayor que 3 kHz", "Solo se pierde amplitud, pero la frecuencia es correcta"],
       "answer": 0,
+      "hint": "Aplica el criterio de Nyquist: ¿la frecuencia de muestreo alcanza al menos el doble de la frecuencia máxima de la señal?",
       "explanation": "Nyquist exige fs ≥ 2·fmax = 6 kHz. Con 4 kHz hay aliasing y la frecuencia aparente es |fs − f| = |4 − 3| = 1 kHz. Que 4 kHz > 3 kHz no basta; se necesita el doble.",
       "difficulty": "dificil"
     },
@@ -60,6 +66,7 @@
       "text": "Un medidor remoto, instalado en un sitio de difícil acceso, se queda colgado ocasionalmente por una condición rara del firmware y nadie puede ir a reiniciarlo. ¿Qué mecanismo del microcontrolador resuelve el problema de forma automática?",
       "options": ["Habilitar un watchdog timer (WDT) que reinicie el MCU si el programa no lo atiende a tiempo", "Usar un canal PWM adicional", "Agregar un DAC a la salida"],
       "answer": 0,
+      "hint": "Busca un temporizador interno que el firmware debe atender periódicamente y que actúa por sí solo cuando el programa deja de hacerlo.",
       "explanation": "El watchdog cuenta hacia atrás y reinicia el sistema si el software no lo 'alimenta' periódicamente, lo cual ocurre cuando el programa se cuelga. Las demás opciones no recuperan un bloqueo.",
       "difficulty": "facil"
     },
@@ -69,6 +76,7 @@
       "text": "Un contador de pulsaciones con interrupción externa suma entre 3 y 8 cuentas cada vez que se presiona un botón mecánico una sola vez. ¿Cuál es la causa más probable y su solución?",
       "options": ["El baud rate está mal configurado; igualarlo en ambos lados", "Se violó el teorema de Nyquist; subir la frecuencia de muestreo", "Rebote mecánico del botón; aplicar antirrebote por hardware (RC/Schmitt) o por software"],
       "answer": 2,
+      "hint": "Piensa qué pasa físicamente dentro de un pulsador al cerrarse: ¿se genera un solo flanco limpio o varios en pocos milisegundos?",
       "explanation": "Al cerrarse, los contactos mecánicos rebotan durante 5–20 ms y generan varios flancos. Se filtra con un circuito antirrebote o esperando y confirmando el estado en software. Baud rate, ADC y Nyquist no intervienen en una entrada digital simple.",
       "difficulty": "media"
     },
@@ -78,6 +86,7 @@
       "text": "Se enviarán 480 bytes por un puerto UART configurado a 9600 baud con formato 8N1. ¿Cuánto tarda aproximadamente la transmisión?",
       "options": ["0.4 s", "0.5 s", "5 s"],
       "answer": 1,
+      "hint": "En 8N1 cada byte viaja acompañado de bits de control; calcula el total de bits transmitidos y divídelo entre los baudios.",
       "explanation": "En 8N1 cada byte ocupa 10 bits (inicio + 8 datos + paro), así que se envían 4800 bits: 4800/9600 = 0.5 s. El valor 0.4 s olvida los bits de inicio y paro.",
       "difficulty": "media"
     },
@@ -87,6 +96,7 @@
       "text": "En un bus I2C se conectan dos sensores idénticos cuya dirección fija es 0x48 y los datos leídos se corrompen. ¿Cuál es la mejor solución?",
       "options": ["Aumentar la velocidad del bus a 1 MHz", "Usar un multiplexor I2C o un sensor con dirección configurable para dar direcciones distintas", "Retirar los resistores pull-up de SDA y SCL"],
       "answer": 1,
+      "hint": "En I2C el maestro elige con quién habla mediante la dirección del esclavo; pregúntate qué pasa cuando dos dispositivos responden a la misma.",
       "explanation": "En I2C cada esclavo debe tener una dirección única. Con dos dispositivos idénticos de dirección fija se usa un multiplexor I2C (o un pin de dirección). Cambiar la velocidad no resuelve el conflicto y quitar los pull-up hace que el bus deje de funcionar.",
       "difficulty": "dificil"
     },
@@ -96,6 +106,7 @@
       "text": "Un maestro SPI controla tres esclavos de forma independiente (cada uno con su propia línea de selección). ¿Cuántas líneas de señal necesita en total?",
       "options": ["5", "6", "8"],
       "answer": 1,
+      "hint": "Separa las líneas que comparten todos los esclavos de las que necesita cada uno por separado, y luego súmalas.",
       "explanation": "SCLK, MOSI y MISO se comparten (3 líneas) y cada esclavo necesita su propio CS (3 líneas): 3 + 3 = 6.",
       "difficulty": "facil"
     },
@@ -105,6 +116,7 @@
       "text": "Un sensor LM35 (10 mV por °C) se conecta al ADC de 10 bits de un microcontrolador con Vref = 5 V. La lectura es 77. ¿Qué temperatura indica aproximadamente?",
       "options": ["25 °C", "77 °C", "37.6 °C"],
       "answer": 2,
+      "hint": "Convierte primero la lectura a voltaje con lectura × Vref / 2^n; después usa la sensibilidad del sensor para pasar a grados.",
       "explanation": "Voltaje = 77/1024 × 5 V ≈ 0.376 V. Como el LM35 entrega 10 mV/°C, la temperatura es 0.376/0.010 ≈ 37.6 °C. Usar la lectura directa (77) como temperatura sería ignorar la conversión.",
       "difficulty": "media"
     },
@@ -114,6 +126,7 @@
       "text": "Un sensor ultrasónico entrega un pulso ECHO de 11.6 ms de duración (el tiempo ida y vuelta del sonido). Considerando 343 m/s, ¿a qué distancia aproximada está el obstáculo?",
       "options": ["4 m", "2 m", "1 m"],
       "answer": 1,
+      "hint": "Usa distancia = velocidad × tiempo, pero recuerda que el pulso ECHO mide el viaje completo de ida y vuelta.",
       "explanation": "d = v·t/2 = 343 × 0.0116 / 2 ≈ 1.99 m. Se divide entre 2 porque el sonido recorre el trayecto de ida y de vuelta. Sin dividir saldrían ≈ 4 m.",
       "difficulty": "media"
     },
@@ -123,6 +136,7 @@
       "text": "Se instalarán 200 sensores de humedad en un campo agrícola de 5 km de extensión. Cada uno enviará pocos bytes cada hora y debe funcionar tres años con batería. ¿Qué tecnología inalámbrica conviene?",
       "options": ["Wi-Fi", "Bluetooth clásico", "LoRa / LoRaWAN"],
       "answer": 2,
+      "hint": "Ordena los requisitos: kilómetros de alcance, muy pocos datos y años con batería. Busca la tecnología pensada para largo alcance con bajo consumo.",
       "explanation": "LoRa ofrece alcance de kilómetros con consumo muy bajo y poca velocidad, justo lo que se necesita. Wi-Fi consume demasiado y Bluetooth clásico tiene alcance corto.",
       "difficulty": "facil"
     },
@@ -132,6 +146,7 @@
       "text": "Varios sensores a 800 m de distancia, en una fábrica con motores que generan mucho ruido, deben comunicarse con un controlador por un bus multipunto. ¿Qué interfaz es la más apropiada?",
       "options": ["RS-485", "RS-232", "SPI"],
       "answer": 0,
+      "hint": "Considera tres requisitos a la vez: cientos de metros, ambiente ruidoso y varios dispositivos en el mismo bus. ¿Qué tipo de señal rechaza mejor el ruido?",
       "explanation": "RS-485 usa señal diferencial, soporta hasta ≈ 1200 m, es multipunto y muy inmune al ruido. RS-232 es punto a punto y de corta distancia; SPI está pensado para distancias de centímetros dentro de una placa.",
       "difficulty": "facil"
     },
@@ -141,6 +156,7 @@
       "text": "Un dron debe medir con qué rapidez gira sobre su eje vertical para corregir su orientación. ¿Qué sensor mide directamente esa magnitud?",
       "options": ["Giroscopio", "Acelerómetro", "Barómetro"],
       "answer": 0,
+      "hint": "La pregunta habla de rapidez de giro, es decir, velocidad angular en °/s; recuerda qué magnitud mide cada sensor inercial.",
       "explanation": "El giroscopio mide velocidad angular (°/s). El acelerómetro mide aceleración lineal e inclinación y el barómetro presión/altitud.",
       "difficulty": "facil"
     },
@@ -150,6 +166,7 @@
       "text": "Un robot de interiores debe conocer su rumbo respecto al norte magnético. El GPS no recibe señal dentro del edificio. ¿Qué sensor es el más adecuado para esta tarea?",
       "options": ["Giroscopio, porque mide el rumbo absoluto", "Magnetómetro", "Termistor NTC"],
       "answer": 1,
+      "hint": "Necesitas una referencia absoluta que no dependa de satélites; piensa qué sensores solo miden cambios relativos que se acumulan con el tiempo.",
       "explanation": "El magnetómetro mide el campo magnético terrestre y da un rumbo absoluto. El giroscopio mide velocidad de giro y, al integrarla, acumula deriva, por lo que no da un rumbo absoluto confiable.",
       "difficulty": "media"
     },
@@ -159,6 +176,7 @@
       "text": "Un motor DC de 12 V debe girar en ambos sentidos con velocidad variable, controlado por un microcontrolador de 3.3 V. ¿Qué solución es la correcta?",
       "options": ["Usar un relé con un solo contacto normalmente abierto", "Conectar un potenciómetro en serie con el motor", "Usar un puente H alimentado a 12 V, controlado con PWM y con protección contra picos inductivos"],
       "answer": 2,
+      "hint": "Son tres requisitos: invertir el sentido, variar la velocidad y manejar más corriente y voltaje de los que da un pin de 3.3 V. La solución debe cubrirlos todos.",
       "explanation": "El puente H permite invertir el sentido y, con PWM, regular la velocidad; maneja la corriente que el pin del MCU no puede dar. Los picos inductivos se absorben con diodos de rueda libre. Un solo contacto de relé no invierte el giro y el relé no regula velocidad.",
       "difficulty": "media"
     },
@@ -168,6 +186,7 @@
       "text": "Se requiere posicionar con precisión el cabezal de una impresora 3D sin agregar sensores de retroalimentación de posición. ¿Qué actuador se usa normalmente?",
       "options": ["Motor a pasos con su driver", "Motor DC simple", "Servo de aeromodelismo de 180°"],
       "answer": 0,
+      "hint": "Sin sensor de posición se trabaja en lazo abierto; busca un actuador que avance en incrementos fijos y conocidos.",
       "explanation": "El motor a pasos avanza en pasos discretos conocidos y da posicionamiento preciso en lazo abierto. El motor DC necesitaría un encoder para posicionarse y el servo de 180° limita el recorrido.",
       "difficulty": "facil"
     },
@@ -177,6 +196,7 @@
       "text": "Un servomotor estándar de 180° recibe pulsos PWM de 1.5 ms de ancho cada 20 ms. ¿A qué posición se mueve?",
       "options": ["90° (centro)", "0°", "Se apaga porque el pulso es muy corto"],
       "answer": 0,
+      "hint": "En un servo estándar el pulso varía aproximadamente entre 1 ms y 2 ms para cubrir todo el recorrido; ubica dónde cae 1.5 ms dentro de ese rango.",
       "explanation": "En un servo típico, 1 ms corresponde a un extremo, 2 ms al otro y 1.5 ms al centro (≈ 90°). El ancho del pulso, no la frecuencia, determina el ángulo.",
       "difficulty": "facil"
     },
@@ -186,6 +206,7 @@
       "text": "Un microcontrolador conmuta un relé de 5 V directamente desde un transistor y, cada vez que el relé se apaga, el MCU se reinicia de forma aleatoria. ¿Cuál es la causa más probable y su remedio?",
       "options": ["La bobina genera un pico de voltaje al desenergizarse; falta un diodo de rueda libre (flyback) en paralelo con la bobina", "El relé tiene demasiados contactos; se resuelve usando un relé de menos polos", "El ADC se satura; se resuelve añadiendo más bits de resolución"],
       "answer": 0,
+      "hint": "Una bobina se opone a los cambios bruscos de corriente; analiza qué ocurre en sus terminales justo cuando el transistor la desconecta.",
       "explanation": "Una bobina se opone al cambio de corriente y, al abrirse el circuito, genera un pico inductivo que contamina la alimentación y reinicia el MCU. El diodo flyback ofrece un camino seguro para esa corriente.",
       "difficulty": "media"
     },
@@ -195,6 +216,7 @@
       "text": "Un giroscopio entrega una velocidad angular constante de 30 °/s durante 4 s. ¿Cuántos grados giró el sistema?",
       "options": ["120°", "7.5°", "34°"],
       "answer": 0,
+      "hint": "Con velocidad angular constante, el ángulo girado es la integral de °/s, que se reduce a multiplicar velocidad por tiempo.",
       "explanation": "El ángulo es velocidad angular por tiempo: 30 °/s × 4 s = 120°.",
       "difficulty": "facil"
     },
@@ -204,6 +226,7 @@
       "text": "Un acelerómetro de tres ejes está en reposo sobre una mesa horizontal. ¿Qué lectura se espera en el eje vertical?",
       "options": ["Exactamente 0 g, porque no hay movimiento", "Aproximadamente 1 g, por la gravedad", "Aproximadamente 9.8 g"],
       "answer": 1,
+      "hint": "Recuerda que un acelerómetro no solo detecta movimiento: también percibe la gravedad terrestre en el eje alineado con ella.",
       "explanation": "El acelerómetro mide la aceleración incluyendo la gravedad: en reposo el eje vertical marca cerca de 1 g (9.8 m/s²). Por eso sirve para medir inclinación.",
       "difficulty": "media"
     },
@@ -213,6 +236,7 @@
       "text": "¿Qué sensor se usa para obtener el rumbo (brújula) en una aplicación móvil?",
       "options": ["Barómetro", "Sensor de proximidad", "Magnetómetro"],
       "answer": 2,
+      "hint": "Una brújula indica la dirección respecto al norte; piensa qué magnitud física de la Tierra hay que medir para conocerla.",
       "explanation": "El magnetómetro mide el campo magnético terrestre y permite calcular el rumbo. El barómetro mide presión (altitud).",
       "difficulty": "facil"
     },
@@ -222,6 +246,7 @@
       "text": "¿Cuál es el número mínimo de satélites que necesita un receptor GPS para calcular su posición en tres dimensiones y corregir el error de su reloj?",
       "options": ["Cuatro", "Dos", "Uno solo"],
       "answer": 0,
+      "hint": "Cada satélite aporta una ecuación de distancia. Cuenta cuántas incógnitas tiene que resolver el receptor, sin olvidar que su reloj no es tan preciso como el de los satélites.",
       "explanation": "Tres satélites permiten la trilateración y el cuarto corrige el error del reloj del receptor, que no es tan preciso como el de los satélites.",
       "difficulty": "media"
     },
@@ -231,6 +256,7 @@
       "text": "¿Por qué se combinan acelerómetro y giroscopio (filtro complementario o de Kalman) para estimar la orientación?",
       "options": ["Para duplicar la frecuencia de muestreo del sistema", "El giroscopio es preciso a corto plazo pero deriva, y el acelerómetro es estable a largo plazo pero ruidoso", "Porque el acelerómetro mide la velocidad angular"],
       "answer": 1,
+      "hint": "Analiza la debilidad de cada sensor por separado: qué le pasa con el tiempo al ángulo integrado del giroscopio y qué tan limpia es la señal del acelerómetro.",
       "explanation": "La fusión aprovecha lo mejor de cada sensor: la respuesta rápida del giroscopio y la referencia estable de la gravedad del acelerómetro.",
       "difficulty": "dificil"
     },
@@ -240,6 +266,7 @@
       "text": "Una pulsera de actividad debe enviar datos al teléfono, a pocos metros, con el menor consumo posible. ¿Qué tecnología es la más adecuada?",
       "options": ["Wi-Fi en la banda de 5 GHz", "LoRaWAN con alcance de 10 km", "Bluetooth Low Energy (BLE)"],
       "answer": 2,
+      "hint": "Prioriza dos requisitos: alcance corto hasta un teléfono y consumo mínimo de batería. ¿Qué tecnología compatible con móviles se diseñó para ese caso?",
       "explanation": "BLE está diseñado para wearables: consumo mínimo y alcance corto. Wi-Fi consume mucho más y LoRaWAN es para largo alcance con pocos datos.",
       "difficulty": "facil"
     },
@@ -249,6 +276,7 @@
       "text": "Una instalación domótica tiene decenas de sensores de bajo consumo que se retransmiten los mensajes entre sí para cubrir toda la casa. ¿Qué tecnología encaja mejor?",
       "options": ["Zigbee con red en malla", "NFC punto a punto", "Ethernet por cable en topología estrella"],
       "answer": 0,
+      "hint": "La clave es que los nodos se retransmiten los mensajes entre sí: identifica esa topología y el estándar de bajo consumo que la usa en domótica.",
       "explanation": "Zigbee forma redes en malla de bajo consumo, muy usadas en domótica. NFC solo funciona a unos centímetros y Ethernet requiere cableado.",
       "difficulty": "media"
     },
@@ -258,6 +286,7 @@
       "text": "Una brújula digital marca rumbos erróneos junto a un motor y estructuras de acero. ¿Por qué?",
       "options": ["El GPS pierde la señal de los satélites", "El magnetómetro detecta campos magnéticos y el motor y el acero los distorsionan", "El giroscopio no puede medir la gravedad"],
       "answer": 1,
+      "hint": "Piensa qué magnitud mide una brújula digital y qué efecto tienen los materiales ferromagnéticos y las corrientes de un motor sobre ella.",
       "explanation": "El magnetómetro mide el campo magnético terrestre; las masas ferromagnéticas y los motores lo alteran y provocan errores de rumbo.",
       "difficulty": "media"
     },
@@ -267,6 +296,7 @@
       "text": "Un motor a pasos avanza 1.8° por paso. ¿Cuántos pasos necesita para una vuelta completa y para girar 90°?",
       "options": ["180 pasos por vuelta y 45 pasos para 90°", "200 pasos por vuelta y 50 pasos para 90°", "360 pasos por vuelta y 90 pasos para 90°"],
       "answer": 1,
+      "hint": "Divide los 360° de una vuelta entre el ángulo por paso; para el giro parcial aplica la misma división con el ángulo pedido.",
       "explanation": "Pasos por vuelta = 360° ÷ 1.8° = 200. Para 90°: 90 ÷ 1.8 = 50 pasos.",
       "difficulty": "media"
     },
@@ -276,6 +306,7 @@
       "text": "Un brazo robótico plano tiene dos eslabones de 0.5 m y 0.3 m, con las dos articulaciones en 0°. Según la cinemática directa, ¿cuál es la coordenada x del efector final?",
       "options": ["0.2 m", "0.15 m", "0.8 m"],
       "answer": 2,
+      "hint": "En un brazo plano de dos eslabones, x = L1·cos θ1 + L2·cos(θ1 + θ2); sustituye los ángulos dados.",
       "explanation": "Con ambos ángulos en 0°, el brazo está extendido: x = 0.5·cos 0° + 0.3·cos 0° = 0.8 m.",
       "difficulty": "media"
     },
@@ -285,6 +316,7 @@
       "text": "¿Cuántos grados de libertad necesita como mínimo un manipulador para posicionar y orientar libremente un objeto en el espacio tridimensional?",
       "options": ["Seis", "Tres", "Cuatro"],
       "answer": 0,
+      "hint": "Separa el problema en dos partes: cuántas coordenadas definen la posición en 3D y cuántos giros definen la orientación.",
       "explanation": "Se requieren 3 grados para la posición (x, y, z) y 3 para la orientación (giros alrededor de cada eje).",
       "difficulty": "media"
     },
@@ -298,6 +330,7 @@
         "Calcular la corriente de los motores a partir de su velocidad"
       ],
       "answer": 1,
+      "hint": "Distingue el sentido del cálculo: aquí el dato conocido es la posición deseada de la pinza; ¿qué variables del robot hay que encontrar?",
       "explanation": "La cinemática inversa va de la posición deseada a los ángulos. La opción que calcula la posición a partir de los ángulos es la cinemática directa.",
       "difficulty": "media"
     },
@@ -307,6 +340,7 @@
       "text": "En una casa inteligente, los sensores publican su temperatura en un tema y el controlador la recibe a través de un intermediario (broker). ¿Qué protocolo ligero de publicación/suscripción se usa comúnmente?",
       "options": ["FTP", "SMTP", "MQTT"],
       "answer": 2,
+      "hint": "Fíjate en las palabras tema, publicar y broker: describen un protocolo de mensajería ligero muy usado en IoT y domótica.",
       "explanation": "MQTT es un protocolo de mensajería ligero basado en publicación/suscripción con broker, típico en IoT y domótica.",
       "difficulty": "facil"
     },
@@ -320,6 +354,7 @@
         "Como el diseño exclusivo de estructuras mecánicas"
       ],
       "answer": 0,
+      "hint": "Observa cuántas disciplinas distintas intervienen en la aspiradora del ejemplo; la definición debe abarcarlas todas, no solo una.",
       "explanation": "La mecatrónica es multidisciplinaria: combina mecánica, electrónica, control y computación.",
       "difficulty": "facil"
     },
@@ -329,6 +364,7 @@
       "text": "Un servomotor se controla con un pulso PWM repetido cada 20 ms. ¿Qué determina la posición del eje?",
       "options": ["La frecuencia de la red eléctrica", "El ancho del pulso, de aproximadamente 1 a 2 ms", "El voltaje de la fuente de alimentación"],
       "answer": 1,
+      "hint": "La señal se repite con un periodo fijo de 20 ms; piensa qué característica del pulso cambia de un ángulo a otro.",
       "explanation": "En un servo de aficionado, el ancho del pulso (típicamente 1 a 2 ms) se traduce en el ángulo del eje.",
       "difficulty": "media"
     },
@@ -338,6 +374,7 @@
       "text": "Un encoder incremental de 1000 pulsos por vuelta entrega 250 pulsos. ¿Qué ángulo giró el eje?",
       "options": ["250°", "45°", "90°"],
       "answer": 2,
+      "hint": "Calcula qué fracción de vuelta representan los pulsos recibidos respecto a los pulsos por vuelta y multiplícala por 360°.",
       "explanation": "Ángulo = (250 ÷ 1000) × 360° = 90°.",
       "difficulty": "media"
     }
