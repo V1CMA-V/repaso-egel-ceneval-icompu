@@ -6,6 +6,7 @@
       "text": "Una computadora recién conectada a la red aún no tiene dirección IP. ¿Cuál es el primer mensaje que envía para obtener configuración y por qué se manda como broadcast?",
       "options": ["Request, porque ya conoce al servidor DHCP", "Discover, como broadcast, porque aún no tiene IP ni sabe dónde está el servidor", "Acknowledge, para confirmar que está lista"],
       "answer": 1,
+      "hint": "Piensa en el orden del proceso DORA y en lo que sabe el cliente antes de tener IP: ¿podría dirigir su mensaje a un servidor concreto?",
       "explanation": "DORA empieza con el DHCP Discover, que se envía por broadcast porque el cliente carece de IP y desconoce al servidor. Offer y Acknowledge los envía el servidor.",
       "difficulty": "facil"
     },
@@ -15,6 +16,7 @@
       "text": "El servidor DHCP está en la red del centro de datos, pero los equipos de una sucursal obtienen direcciones 169.254.x.x. Los cables y puertos están bien. ¿Cuál es la solución más probable?",
       "options": ["Aumentar el TTL de los registros DNS", "Configurar un DHCP relay (ip helper-address) en el router de la sucursal", "Eliminar la puerta de enlace de los equipos"],
       "answer": 1,
+      "hint": "Las direcciones 169.254.x.x indican que nadie respondió; recuerda si un broadcast puede atravesar un router y qué se necesita para que alcance otra red.",
       "explanation": "El broadcast DHCP Discover no cruza routers. El relay reenvía las solicitudes al servidor DHCP remoto. Por eso los equipos se autoasignan una dirección APIPA (169.254.x.x) al no obtener respuesta.",
       "difficulty": "dificil"
     },
@@ -24,6 +26,7 @@
       "text": "Una empresa cambia de proveedor de correo electrónico. ¿Qué registro DNS debe modificar para que el correo llegue al nuevo servidor?",
       "options": ["A", "CNAME", "MX"],
       "answer": 2,
+      "hint": "Repasa la tabla de registros DNS y localiza el que señala qué servidores reciben los mensajes dirigidos a un dominio.",
       "explanation": "El registro MX indica los servidores de correo de un dominio. A apunta a IPv4 y CNAME crea alias.",
       "difficulty": "facil"
     },
@@ -33,6 +36,7 @@
       "text": "Se desea que www.empresa.com apunte al mismo destino que empresa.com sin duplicar la dirección IP en la zona DNS. ¿Qué tipo de registro se usa?",
       "options": ["CNAME", "AAAA", "NS"],
       "answer": 0,
+      "hint": "Fíjate en que el destino es otro nombre de dominio, no una dirección IP; recuerda qué registro relaciona un nombre con otro nombre.",
       "explanation": "CNAME crea un alias que apunta a otro nombre; si la IP cambia, solo se modifica el registro destino. AAAA es para IPv6 y NS indica servidores de nombres.",
       "difficulty": "media"
     },
@@ -42,6 +46,7 @@
       "text": "Un usuario puede hacer ping a 8.8.8.8 con éxito, pero el navegador no abre google.com. ¿Qué servicio es el más probable causa de la falla?",
       "options": ["DHCP", "DNS", "El cable de red"],
       "answer": 1,
+      "hint": "Separa las dos pruebas: el ping a una IP ya demuestra conectividad. ¿Qué paso adicional necesita el navegador cuando escribes un nombre?",
       "explanation": "Si hay conectividad IP hacia Internet pero no se resuelven nombres, el problema es DNS (servidor mal configurado o inalcanzable).",
       "difficulty": "facil"
     },
@@ -51,6 +56,7 @@
       "text": "Una impresora de red debe conservar siempre la misma dirección IP, pero se desea administrarla de forma centralizada desde el servidor DHCP. ¿Qué se configura?",
       "options": ["Una reserva DHCP vinculada a la dirección MAC de la impresora", "Una dirección APIPA fija", "Un NAT estático hacia Internet"],
       "answer": 0,
+      "hint": "Busca la forma de seguir asignando desde el servidor, pero amarrando la dirección a un identificador físico y permanente del dispositivo.",
       "explanation": "La reserva por MAC hace que el servidor entregue siempre la misma IP a ese equipo, manteniendo la administración centralizada. APIPA y NAT no sirven para este propósito.",
       "difficulty": "media"
     },
@@ -60,6 +66,7 @@
       "text": "Doscientos equipos con direcciones IP privadas deben salir a Internet compartiendo una única dirección IP pública. ¿Qué técnica se usa?",
       "options": ["DHCP", "NAT estático", "PAT (NAT con sobrecarga)"],
       "answer": 2,
+      "hint": "Compara cuántos equipos hay contra cuántas IP públicas; luego piensa cómo distingue el router cada conexión si todas salen con la misma dirección.",
       "explanation": "PAT traduce muchas direcciones privadas a una sola pública diferenciando las conexiones por número de puerto. NAT estático es 1 a 1 y DHCP solo asigna direcciones.",
       "difficulty": "facil"
     },
@@ -69,6 +76,7 @@
       "text": "Un servidor web interno debe ser accesible desde Internet y estar siempre asociado a la misma dirección IP pública. ¿Qué configuración corresponde?",
       "options": ["NAT estático (traducción 1 a 1) o reenvío de puertos", "Una dirección APIPA", "Un puerto troncal 802.1Q"],
       "answer": 0,
+      "hint": "Aquí el tráfico entra desde Internet y la asociación debe ser fija: ¿qué tipo de traducción mantiene una correspondencia permanente entre IP interna y pública?",
       "explanation": "Publicar un servicio interno de manera estable requiere NAT estático (o port forwarding) hacia ese servidor. PAT dinámico no garantiza una asociación fija entrante.",
       "difficulty": "media"
     },
@@ -78,6 +86,7 @@
       "text": "Dos PC conectadas al mismo switch, pero en las VLAN 10 y 20, no pueden comunicarse entre sí. ¿Qué se necesita?",
       "options": ["Cambiar el cable por fibra óptica", "Enrutamiento de capa 3 (router o switch de capa 3)", "Agregar un hub entre ambas"],
       "answer": 1,
+      "hint": "Cada VLAN es un dominio de broadcast distinto con su propia subred; pregúntate qué tipo de dispositivo se encarga de conectar redes diferentes.",
       "explanation": "Cada VLAN es un dominio de broadcast distinto; para comunicarse necesitan un dispositivo que enrute entre ellas, como un router o un switch capa 3.",
       "difficulty": "facil"
     },
@@ -87,6 +96,7 @@
       "text": "El enlace entre dos switches debe transportar tráfico de las VLAN 10, 20 y 30 al mismo tiempo. ¿Qué configuración se utiliza?",
       "options": ["Un puerto de acceso asignado a la VLAN 10", "El estándar 802.11", "Un puerto troncal (trunk) con etiquetado 802.1Q"],
       "answer": 2,
+      "hint": "Distingue entre un puerto que pertenece a una sola VLAN y uno capaz de llevar varias; considera cómo se identifica la VLAN de cada trama.",
       "explanation": "Un puerto troncal transporta varias VLAN etiquetando cada trama con 802.1Q. Un puerto de acceso solo lleva una VLAN; 802.11 es Wi-Fi.",
       "difficulty": "media"
     },
@@ -96,6 +106,7 @@
       "text": "Para dar tolerancia a fallas, se conectan dos switches con dos cables en paralelo. Al poco tiempo la red colapsa por una tormenta de broadcast. ¿Qué mecanismo faltó?",
       "options": ["DNS", "NAT", "STP (Spanning Tree Protocol)"],
       "answer": 2,
+      "hint": "Dos cables en paralelo entre switches forman un ciclo en capa 2; recuerda qué protocolo elige un puente raíz para dejar una sola ruta activa.",
       "explanation": "Los enlaces redundantes de capa 2 crean bucles. STP bloquea lógicamente uno de los enlaces y lo reactiva si el principal falla, evitando la tormenta.",
       "difficulty": "media"
     },
@@ -105,6 +116,7 @@
       "text": "Se desea que los invitados de una empresa usen la red sin tener acceso a los equipos internos. ¿Cuál es la mejor práctica?",
       "options": ["Crear una VLAN dedicada con subred propia y filtrar su acceso con ACL o firewall", "Ponerlos en la misma VLAN que los empleados con otra contraseña", "Conectarlos mediante un hub"],
       "answer": 0,
+      "hint": "Pregúntate qué separa de verdad el tráfico a nivel de red y no solo el acceso inicial; después, cómo se controla qué puede alcanzar ese segmento.",
       "explanation": "Una VLAN separada con su propia subred y reglas de filtrado (ACL/firewall) aísla el tráfico de invitados. Una contraseña distinta no separa el tráfico si comparten la misma red.",
       "difficulty": "media"
     },
@@ -114,6 +126,7 @@
       "text": "Un router tiene las rutas 10.0.0.0/8 hacia R1, 10.1.1.0/24 hacia R2 y 0.0.0.0/0 hacia R3. ¿Hacia dónde reenvía un paquete con destino 10.1.1.50?",
       "options": ["R1", "R2", "R3"],
       "answer": 1,
+      "hint": "Identifica cuáles rutas coinciden con el destino y aplica la regla de selección de la tabla de rutas: gana la más específica.",
       "explanation": "El router elige la coincidencia de prefijo más largo: 10.1.1.0/24 es más específica que /8 y que la ruta por defecto, así que usa R2.",
       "difficulty": "media"
     },
@@ -123,6 +136,7 @@
       "text": "¿Qué protocolo de enrutamiento se usa para intercambiar rutas entre sistemas autónomos, como los proveedores de Internet?",
       "options": ["OSPF", "BGP", "EIGRP"],
       "answer": 1,
+      "hint": "Clasifica los protocolos según su alcance: los que operan dentro de un sistema autónomo (IGP) frente al que trabaja entre ellos (EGP).",
       "explanation": "BGP es el protocolo de enrutamiento exterior entre sistemas autónomos y sostiene el enrutamiento de Internet. OSPF y EIGRP son protocolos internos (IGP).",
       "difficulty": "facil"
     },
@@ -132,6 +146,7 @@
       "text": "Una empresa con equipos de varios fabricantes y 50 routers requiere un protocolo dinámico de estándar abierto, que converja rápido y permita dividir la red en áreas. ¿Cuál elige?",
       "options": ["RIP", "EIGRP", "OSPF"],
       "answer": 2,
+      "hint": "Toma los requisitos uno por uno: varios fabricantes exige un estándar abierto, y la división en áreas es propia de un protocolo de estado de enlace.",
       "explanation": "OSPF es un protocolo de estado de enlace, estándar abierto, rápido en converger y organizado por áreas. EIGRP es propietario de Cisco y RIP escala mal (máximo 15 saltos).",
       "difficulty": "media"
     },
@@ -141,6 +156,7 @@
       "text": "Una red usa RIP con 18 routers conectados en cadena. ¿Qué sucede con los destinos más lejanos?",
       "options": ["Los destinos a más de 15 saltos se consideran inalcanzables", "Funcionan con normalidad porque RIP no tiene límite de saltos", "La métrica sube a 255 pero siguen alcanzables"],
       "answer": 0,
+      "hint": "Recuerda qué métrica usa RIP y cuál es su valor máximo permitido; compara ese límite con la cantidad de routers encadenados.",
       "explanation": "RIP usa el número de saltos como métrica y el máximo es 15; 16 significa inalcanzable. Por eso no es adecuado para redes grandes.",
       "difficulty": "media"
     },
@@ -150,6 +166,7 @@
       "text": "Un router aprende la red 192.168.50.0/24 por OSPF (distancia administrativa 110) y también la tiene configurada como ruta estática (distancia administrativa 1). ¿Cuál usa?",
       "options": ["La de OSPF", "La estática", "Ambas con balanceo de carga"],
       "answer": 1,
+      "hint": "Cuando un mismo prefijo llega por dos fuentes distintas, el router compara la distancia administrativa: ¿un valor menor implica más o menos confianza?",
       "explanation": "Entre rutas de distintas fuentes para el mismo prefijo gana la de menor distancia administrativa (más confiable). La estática (1) supera a OSPF (110).",
       "difficulty": "media"
     },
@@ -159,6 +176,7 @@
       "text": "En un cableado estructurado, una toma de pared queda a 95 m de cable permanente desde el cuarto de telecomunicaciones, además de 5 m de cordones. ¿Cumple el estándar?",
       "options": ["Sí, porque el total es de 100 m", "Sí, UTP permite hasta 150 m", "No: el cableado horizontal permanente se limita a 90 m (más 10 m de cordones)"],
       "answer": 2,
+      "hint": "En TIA/EIA-568 no basta con mirar el total del canal: compara por separado el tramo permanente y los cordones con el límite de cada uno.",
       "explanation": "El estándar TIA/EIA-568 permite 90 m de cable permanente más hasta 10 m de cordones. Con 95 m permanentes se excede, aunque el total sea de 100 m.",
       "difficulty": "dificil"
     },
@@ -168,6 +186,7 @@
       "text": "En una red monitoreada con SNMP, un router envía por iniciativa propia una alerta al gestor cuando una interfaz se cae. ¿Cómo se llama este mensaje?",
       "options": ["Polling", "MIB", "Trap"],
       "answer": 2,
+      "hint": "Distingue quién inicia la comunicación: el gestor que consulta de forma periódica o el agente que avisa por su cuenta cuando ocurre un evento.",
       "explanation": "Un trap es una notificación espontánea que el agente SNMP envía al gestor. El polling es la consulta periódica del gestor y la MIB es la base de variables.",
       "difficulty": "media"
     },
@@ -177,6 +196,7 @@
       "text": "Las llamadas VoIP de una oficina se entrecortan cada vez que un usuario descarga un archivo muy grande. ¿Qué medida es la más adecuada?",
       "options": ["Implementar QoS para priorizar el tráfico de voz", "Cambiar de PAT a NAT estático", "Eliminar las VLAN"],
       "answer": 0,
+      "hint": "Voz y descarga compiten por el mismo enlace; piensa en un mecanismo que clasifique los paquetes y atienda primero a los sensibles al retardo.",
       "explanation": "QoS clasifica y prioriza el tráfico sensible a retardos (voz y video) sobre las descargas masivas. Los otros cambios no afectan la competencia por ancho de banda.",
       "difficulty": "facil"
     },
@@ -186,6 +206,7 @@
       "text": "En una videollamada, el retardo de los paquetes varía de forma irregular entre 20 ms y 300 ms, lo que genera cortes y voces robóticas. ¿Qué métrica de red describe este problema?",
       "options": ["Jitter", "Ancho de banda", "Disponibilidad"],
       "answer": 0,
+      "hint": "El síntoma no es un retardo alto constante, sino uno que cambia de paquete a paquete; repasa las métricas de red y busca la que mide esa variación.",
       "explanation": "El jitter es la variación de la latencia entre paquetes y afecta especialmente a la voz y al video en tiempo real.",
       "difficulty": "media"
     },
@@ -195,6 +216,7 @@
       "text": "Un administrador quiere saber en qué salto de la ruta hacia un servidor remoto se interrumpe la conectividad. ¿Qué herramienta utiliza?",
       "options": ["nslookup", "arp", "traceroute (tracert)"],
       "answer": 2,
+      "hint": "Necesitas ver el camino completo, router por router; recuerda qué comando lista cada salto intermedio hasta el destino.",
       "explanation": "traceroute muestra la ruta salto a salto usando el campo TTL, por lo que indica dónde se corta la comunicación. nslookup es para DNS y arp muestra la tabla IP–MAC.",
       "difficulty": "facil"
     },
@@ -204,6 +226,7 @@
       "text": "Un técnico prueba desde un equipo: el ping a 127.0.0.1 responde, el ping a su propia IP responde, pero el ping a su gateway falla. ¿Dónde es más probable el problema?",
       "options": ["En el servidor DNS", "Entre el equipo y su gateway (cable, puerto, VLAN o switch)", "En la pila TCP/IP del propio equipo, que está corrupta"],
       "answer": 1,
+      "hint": "Diagnostica por capas: si el loopback y la propia IP responden, ¿qué parte queda comprobada y cuál es el siguiente tramo del recorrido?",
       "explanation": "Las pruebas locales funcionan, así que la pila TCP/IP está bien. La falla aparece al salir al gateway: capa física, puerto, VLAN o switch. El DNS y el ISP están más allá del gateway.",
       "difficulty": "media"
     },
@@ -213,6 +236,7 @@
       "text": "El ping a un servidor falla con 'tiempo de espera agotado', pero la página web de ese servidor carga correctamente. ¿Qué explicación es la más probable?",
       "options": ["El servidor está apagado", "Hay un problema de DNS", "Un firewall bloquea el tráfico ICMP, aunque el servicio sigue activo"],
       "answer": 2,
+      "hint": "Que la página cargue prueba que el servidor está activo; piensa qué podría hacer que solo el ping, que usa otro protocolo, se quede sin respuesta.",
       "explanation": "Muchos firewalls bloquean ICMP (ping). Que no responda al ping no implica que esté caído, y la página que sí carga demuestra que el servidor y la red funcionan.",
       "difficulty": "media"
     },
@@ -223,6 +247,7 @@
       "passage": "1. DHCPOFFER\n2. DHCPACK\n3. DHCPDISCOVER\n4. DHCPREQUEST",
       "options": ["3, 4, 1, 2", "3, 1, 4, 2", "1, 3, 4, 2"],
       "answer": 1,
+      "hint": "Recuerda el acrónimo DORA y asocia cada letra con el mensaje correspondiente de la lista; quien inicia siempre es el cliente.",
       "explanation": "DORA: el cliente difunde un DISCOVER, el servidor responde con un OFFER, el cliente solicita esa dirección con un REQUEST y el servidor la confirma con un ACK.",
       "difficulty": "facil"
     },
@@ -232,6 +257,7 @@
       "text": "¿Qué protocolo de transporte y puerto usa DNS normalmente para una consulta de resolución?",
       "options": ["TCP, puerto 80", "UDP, puerto 67", "UDP, puerto 53 (TCP 53 para respuestas grandes y transferencias de zona)"],
       "answer": 2,
+      "hint": "Recuerda los puertos de la lección (DHCP, HTTP y DNS) y piensa si una consulta corta de resolución necesita un transporte orientado a conexión.",
       "explanation": "DNS usa el puerto 53, normalmente sobre UDP. El 80 es HTTP y el 67 es DHCP.",
       "difficulty": "media"
     },
@@ -241,6 +267,7 @@
       "text": "Varias PC con direcciones privadas salen a Internet compartiendo una sola dirección IP pública, diferenciadas por el número de puerto. ¿Qué técnica se usa?",
       "options": ["PAT (NAT con sobrecarga)", "NAT estático uno a uno", "Proxy inverso"],
       "answer": 0,
+      "hint": "Compara la proporción de direcciones (muchas a una frente a una a una) y recuerda qué variante de NAT usa los puertos para multiplexar.",
       "explanation": "PAT traduce muchas direcciones privadas a una pública distinguiendo las conexiones por puerto.",
       "difficulty": "media"
     },
@@ -250,6 +277,7 @@
       "text": "¿Qué problema evita el protocolo STP en una red conmutada con enlaces redundantes?",
       "options": ["Las colisiones en medios compartidos", "Los bucles de capa 2 y las tormentas de broadcast", "El agotamiento de direcciones IP"],
       "answer": 1,
+      "hint": "Imagina enlaces redundantes entre switches sin ningún control: ¿qué le pasa a una trama que se reenvía por todos los puertos y puede volver a su origen?",
       "explanation": "STP bloquea los enlaces redundantes necesarios para que no existan bucles y los reactiva si falla el principal.",
       "difficulty": "media"
     },
@@ -259,6 +287,7 @@
       "text": "Un router tiene rutas hacia 10.0.0.0/8, 10.1.0.0/16 y 10.1.1.0/24 y recibe un paquete para 10.1.1.5. ¿Qué ruta utiliza?",
       "options": ["10.0.0.0/8, por ser la más general", "10.1.0.0/16, por ser la intermedia", "10.1.1.0/24, por tener el prefijo más largo"],
       "answer": 2,
+      "hint": "Las tres rutas contienen al destino; aplica el criterio de coincidencia que usa el router y compara la longitud de cada máscara.",
       "explanation": "El router elige la coincidencia más específica, es decir, la de mayor longitud de prefijo.",
       "difficulty": "media"
     },
@@ -268,6 +297,7 @@
       "text": "¿Cuál es la longitud máxima del canal de cobre UTP en Ethernet entre el equipo y el switch?",
       "options": ["100 m (90 m de cableado horizontal y hasta 10 m de cables de parcheo)", "185 m", "500 m"],
       "answer": 0,
+      "hint": "Recuerda los límites de TIA/EIA-568 para el cableado horizontal y suma el cable permanente con los cordones de parcheo.",
       "explanation": "El estándar de cableado estructurado con UTP limita el canal a 100 m. Los 185 m corresponden al coaxial delgado antiguo.",
       "difficulty": "facil"
     },
@@ -277,6 +307,7 @@
       "text": "¿Qué protocolo permite monitorear dispositivos de red consultando variables definidas en una MIB?",
       "options": ["SMTP", "SNMP", "NTP"],
       "answer": 1,
+      "hint": "Piensa en el protocolo de gestión cuyas piezas son un agente en cada equipo, un gestor central y una base de variables.",
       "explanation": "SNMP consulta y configura variables de dispositivos mediante la base de información de administración (MIB).",
       "difficulty": "facil"
     },
@@ -286,6 +317,7 @@
       "text": "Un ping a la puerta de enlace responde, pero un ping a 8.8.8.8 falla y no hay acceso a Internet. ¿Dónde está probablemente la falla?",
       "options": ["En el cable entre la PC y el switch", "En la tarjeta de red de la PC", "Más allá del gateway: en el router, el enlace al proveedor o la ruta predeterminada"],
       "answer": 2,
+      "hint": "Aplica el diagnóstico por tramos: si el gateway responde, ¿qué componentes locales quedan comprobados y dónde empieza el tramo sospechoso?",
       "explanation": "Si la PC alcanza el gateway, su tarjeta y su cable funcionan. La falla está en el camino hacia el exterior.",
       "difficulty": "media"
     },
@@ -295,6 +327,7 @@
       "text": "El administrador configura un servidor syslog central y quiere recibir por correo solo los mensajes más críticos, aquellos que indican que el sistema quedó inutilizable. ¿Qué nivel de severidad corresponde al más grave?",
       "options": ["0 – Emergency", "7 – Debug", "4 – Warning"],
       "answer": 0,
+      "hint": "La escala de severidad de syslog va del 0 al 7; recuerda si un número más bajo indica mayor o menor gravedad.",
       "explanation": "Syslog va de 0 (emergencia) a 7 (depuración); entre menor el número, más grave.",
       "difficulty": "facil"
     },
@@ -308,6 +341,7 @@
         "Modificar las listas de acceso de RTB y RTC para permitir el tráfico EIGRP"
       ],
       "answer": 1,
+      "hint": "Nota que ambas sucursales llegan al hub por la misma interfaz serial; recuerda la regla anti-bucles de vector distancia sobre dónde no se anuncia una ruta aprendida.",
       "explanation": "Por split horizon, RTA no anuncia por una interfaz las rutas que aprendió por esa misma interfaz; como ambas sucursales llegan por la misma serial, no se reenvían entre sí. Se resuelve con \"no ip split-horizon eigrp 1\" en el hub o con subinterfaces punto a punto. La autosumarización y las ACL no cambian ese comportamiento.",
       "difficulty": "dificil"
     },
@@ -318,6 +352,7 @@
       "passage": "1. Pruebas y certificación\n2. Precableado (canalizaciones, charolas y racks)\n3. Capacitación y entrega\n4. Preinstalación (levantamiento y planos)\n5. Tendido, recorte y ponchado del cable",
       "options": ["4, 2, 5, 1, 3", "2, 4, 5, 1, 3", "4, 5, 2, 3, 1"],
       "answer": 0,
+      "hint": "Ordénalo como una obra: no se tiende cable sin canalizaciones ni se certifica lo que no está instalado; todo arranca con la planeación del sitio.",
       "explanation": "Primero se levanta el sitio y se planea (preinstalación); luego se colocan canalizaciones y racks (precableado); después se tiende y termina el cable; se certifica con pruebas y, al final, se entrega documentado y se capacita al usuario.",
       "difficulty": "media"
     },
@@ -328,6 +363,7 @@
       "passage": "Protocolo\n1. RIP\n2. OSPF\n3. EIGRP\n4. BGP\n\nCaracterística\na) Estado de enlace, métrica de costo según ancho de banda y división en áreas\nb) Intercambia rutas entre sistemas autónomos; interconecta a los ISP\nc) Vector distancia con métrica de saltos y un máximo de 15\nd) Propietario de Cisco, vector distancia avanzado (híbrido)",
       "options": ["1c, 2d, 3a, 4b", "1c, 2a, 3d, 4b", "1b, 2a, 3d, 4c"],
       "answer": 1,
+      "hint": "Empieza por los rasgos más distintivos, como qué protocolo cuenta saltos y cuál conecta sistemas autónomos; eso reduce mucho las combinaciones.",
       "explanation": "RIP cuenta saltos (16 = inalcanzable); OSPF usa Dijkstra con costos y áreas; EIGRP es el protocolo híbrido de Cisco; BGP es el protocolo exterior entre sistemas autónomos.",
       "difficulty": "facil"
     }

@@ -6,6 +6,7 @@
       "text": "Un sitio de comercio electrónico queda inaccesible por miles de peticiones simultáneas provenientes de equipos infectados distribuidos por Internet. ¿Qué ataque y qué propiedad de la tríada CIA se vulneran?",
       "options": ["Sniffing; confidencialidad", "DDoS; disponibilidad", "Inyección SQL; integridad"],
       "answer": 1,
+      "hint": "Fíjate en cuántas fuentes generan el tráfico y aplica la regla de la lección: ¿la información se ve, cambia o cae?",
       "explanation": "Muchas fuentes saturando un servicio es un DDoS, y lo que se pierde es la disponibilidad. El sniffing afecta la confidencialidad y la inyección SQL, la integridad y la confidencialidad de los datos.",
       "difficulty": "facil"
     },
@@ -15,6 +16,7 @@
       "text": "Un atacante se interpone entre un cliente y un servidor, lee los mensajes y modifica algunos antes de reenviarlos. ¿Qué propiedades de la información se vulneran?",
       "options": ["Solo el no repudio", "Confidencialidad e integridad", "Solo la autenticación"],
       "answer": 1,
+      "hint": "Separa las dos acciones del atacante, leer y modificar, y asocia cada una con el pilar de la tríada CIA que rompe.",
       "explanation": "En un ataque man-in-the-middle, leer rompe la confidencialidad y modificar rompe la integridad. Se mitiga con TLS y validación de certificados.",
       "difficulty": "media"
     },
@@ -24,6 +26,7 @@
       "text": "Un empleado inicia sesión en el sistema con su usuario y contraseña (paso 1) y, después, el sistema le permite ver únicamente las carpetas de su departamento (paso 2). ¿Cómo se llaman estos dos pasos?",
       "options": ["Paso 1: autenticación; paso 2: autorización", "Paso 1: autorización; paso 2: autenticación", "Ambos son autenticación"],
       "answer": 0,
+      "hint": "Pregúntate qué responde cada paso: ¿quién eres? o ¿qué puedes hacer? Recuerda también cuál de los dos ocurre primero.",
       "explanation": "La autenticación verifica quién eres; la autorización define qué puedes hacer. Primero se autentica y luego se autoriza (principio de mínimo privilegio).",
       "difficulty": "facil"
     },
@@ -33,6 +36,7 @@
       "text": "En el formulario de inicio de sesión de una aplicación, un atacante escribe  ' OR '1'='1  en el campo de contraseña y logra entrar sin conocerla. ¿Qué ataque es y cuál es la defensa principal?",
       "options": ["Inyección SQL; consultas parametrizadas y validación de entradas", "Fuerza bruta; bloqueo de la cuenta tras varios intentos", "Man-in-the-middle; usar TLS"],
       "answer": 0,
+      "hint": "Observa que el texto escrito vuelve siempre verdadera una condición de la consulta. La defensa debe impedir que la entrada se interprete como código.",
       "explanation": "El texto altera la consulta SQL para que la condición siempre sea verdadera: es una inyección SQL. Se previene con consultas parametrizadas y validando las entradas. XSS inyecta scripts para otros usuarios y la fuerza bruta prueba contraseñas.",
       "difficulty": "media"
     },
@@ -42,6 +46,7 @@
       "text": "Los archivos de un servidor aparecen cifrados y un mensaje exige un pago para recuperarlos. ¿Cuál es la mejor medida preventiva para minimizar el impacto de un ataque así?",
       "options": ["Cambiar la dirección IP del servidor", "Colocar un hub en lugar del switch", "Respaldos 3-2-1 con una copia fuera de línea, además de parches y un EDR"],
       "answer": 2,
+      "hint": "Identifica el tipo de malware por su síntoma. ¿Qué te permitiría recuperar los archivos sin pagar el rescate?",
       "explanation": "Es ransomware. Lo más efectivo es poder restaurar sin pagar: respaldos probados con una copia desconectada, junto con parches y antimalware/EDR. Las otras opciones no afectan el cifrado de datos.",
       "difficulty": "media"
     },
@@ -51,6 +56,7 @@
       "text": "Una empresa requiere un dispositivo colocado en línea con el tráfico que detecte actividad maliciosa y la bloquee automáticamente. ¿Cuál es el adecuado?",
       "options": ["IDS", "IPS", "Honeypot"],
       "answer": 1,
+      "hint": "La clave está en «en línea» y «bloquee». Recuerda qué sistema solo detecta y alerta, y cuál además actúa sobre el tráfico.",
       "explanation": "El IPS va en línea y puede bloquear. El IDS es pasivo: detecta y alerta. El honeypot es un señuelo.",
       "difficulty": "facil"
     },
@@ -60,6 +66,7 @@
       "text": "Una empresa publica un servidor web y quiere que, si lo comprometen, el atacante no llegue directamente a la red interna. ¿Qué arquitectura debe implementar?",
       "options": ["Colocar el servidor en una DMZ detrás de un firewall", "Conectar el servidor a un hub junto con la red interna", "Asignarle una dirección APIPA"],
       "answer": 0,
+      "hint": "Busca una arquitectura de segmentación: ¿en qué zona conviene colocar los servidores expuestos a Internet para aislarlos de la red interna?",
       "explanation": "La DMZ aloja servidores públicos en una zona intermedia separada de la red interna mediante firewall, de modo que un compromiso no da acceso directo a la LAN.",
       "difficulty": "media"
     },
@@ -69,6 +76,7 @@
       "text": "Un empleado trabaja desde una cafetería con Wi-Fi pública. ¿Qué beneficio principal le ofrece conectarse mediante una VPN?",
       "options": ["Un túnel cifrado sobre Internet hacia la red de la empresa", "Mayor velocidad de descarga", "Que ya no necesite antivirus"],
       "answer": 0,
+      "hint": "Piensa en el riesgo de una Wi-Fi pública (cualquiera puede capturar el tráfico) y en qué protege una VPN: el equipo o los datos en tránsito.",
       "explanation": "La VPN protege el tráfico en tránsito creando un túnel cifrado. No aumenta la velocidad ni sustituye al antivirus, y las IP privadas no son enrutables en Internet.",
       "difficulty": "facil"
     },
@@ -78,6 +86,7 @@
       "text": "Se necesita una regla que permita que los equipos internos reciban las respuestas a las conexiones que ellos inician, sin abrir puertos de entrada para conexiones nuevas desde afuera. ¿Qué tipo de firewall lo hace de forma natural?",
       "options": ["Un honeypot", "Un filtro estático sin estado", "Un firewall con estado (stateful)"],
       "answer": 2,
+      "hint": "El firewall debe «recordar» qué conexiones inició la red interna para reconocer sus respuestas. ¿Qué tipo guarda esa información?",
       "explanation": "El firewall con estado recuerda las conexiones iniciadas desde dentro y permite automáticamente su tráfico de respuesta. Un filtro sin estado evalúa cada paquete de forma aislada.",
       "difficulty": "media"
     },
@@ -87,6 +96,7 @@
       "text": "El equipo de seguridad deja expuesto a propósito un servidor falso, sin datos reales, para registrar las técnicas que usan los atacantes. ¿Cómo se llama este control?",
       "options": ["Honeypot", "DMZ", "IPS"],
       "answer": 0,
+      "hint": "Fíjate en que el servidor es falso y su objetivo es atraer y estudiar al atacante, no proteger datos reales ni filtrar tráfico.",
       "explanation": "Un honeypot es un señuelo diseñado para atraer y estudiar al atacante. La DMZ aloja servidores reales y el IPS bloquea tráfico malicioso.",
       "difficulty": "facil"
     },
@@ -96,6 +106,7 @@
       "text": "En una VPN IPsec entre dos oficinas se desea que el tráfico viaje cifrado y autenticado. ¿Qué componente de IPsec se debe usar?",
       "options": ["AH, porque cifra los datos", "ESP, porque cifra y autentica", "DNSSEC, porque cifra las consultas"],
       "answer": 1,
+      "hint": "IPsec tiene dos protocolos de seguridad principales: recuerda cuál solo autentica y cuál además cifra. Verifica qué componentes pertenecen realmente a IPsec.",
       "explanation": "En IPsec, ESP cifra y autentica; AH solo autentica y da integridad, sin cifrar. ARP y DNSSEC no forman parte de IPsec.",
       "difficulty": "dificil"
     },
@@ -105,6 +116,7 @@
       "text": "Beto quiere enviar a Ana un mensaje que solo ella pueda leer, usando criptografía asimétrica. ¿Con qué clave lo cifra?",
       "options": ["La clave privada de Beto", "La clave pública de Ana", "La clave privada de Ana"],
       "answer": 1,
+      "hint": "Regla de oro: para confidencialidad se cifra con una clave del destinatario. ¿Cuál de las dos claves de Ana puede conocer Beto?",
       "explanation": "Se cifra con la clave pública del destinatario; solo su clave privada puede descifrarlo. Cifrar con la privada de Beto no da confidencialidad, ya que su pública es conocida por todos.",
       "difficulty": "media"
     },
@@ -114,6 +126,7 @@
       "text": "Se requiere un mecanismo que proporcione al mismo tiempo integridad, autenticación del emisor y no repudio sobre un documento. ¿Cuál es el adecuado?",
       "options": ["Un hash sin clave", "Firma digital", "Cifrado asimétrico con la clave pública del receptor"],
       "answer": 1,
+      "hint": "Revisa qué aporta cada mecanismo: un hash solo da integridad y el cifrado da confidencialidad. ¿Cuál identifica además al emisor y le impide negarlo?",
       "explanation": "La firma digital (hash firmado con la clave privada) ofrece las tres propiedades. Un hash solo no autentica a nadie y el cifrado con la pública del receptor da confidencialidad, no autenticidad.",
       "difficulty": "media"
     },
@@ -123,6 +136,7 @@
       "text": "Una empresa debe cifrar un respaldo de 500 GB de forma rápida. ¿Qué algoritmo es el adecuado?",
       "options": ["RSA", "SHA-256", "AES"],
       "answer": 2,
+      "hint": "Considera el volumen (500 GB) y la velocidad requerida. ¿Qué tipo de criptografía es rápida para muchos datos? Ojo: no todo algoritmo listado cifra.",
       "explanation": "AES es un cifrado simétrico, rápido y adecuado para grandes volúmenes. RSA es asimétrico y lento para esa tarea; SHA-256 es una función hash, no cifra datos para recuperarlos.",
       "difficulty": "facil"
     },
@@ -136,6 +150,7 @@
         "Porque la asimétrica es más rápida para archivos grandes"
       ],
       "answer": 0,
+      "hint": "Recuerda el gran problema de la criptografía simétrica: cómo compartir la clave. Compara también la velocidad de cada tipo para cifrar mucho contenido.",
       "explanation": "TLS usa asimétrica (certificado e intercambio de claves) para establecer una clave de sesión y luego cifra el volumen de datos con simétrica (AES), que es mucho más rápida.",
       "difficulty": "dificil"
     },
@@ -145,6 +160,7 @@
       "text": "Diez personas deben poder comunicarse en privado entre cada par, sin que las demás lean sus mensajes. Con cifrado simétrico, ¿cuántas claves se necesitan en total?",
       "options": ["10", "45", "90"],
       "answer": 1,
+      "hint": "Cada par de personas necesita su propia clave. Cuenta cuántos pares distintos se forman con 10 personas, sin contar dos veces el mismo par.",
       "explanation": "Cada par necesita su propia clave: n(n−1)/2 = 10 × 9 / 2 = 45. Con criptografía asimétrica solo se necesitan 10 pares de claves.",
       "difficulty": "dificil"
     },
@@ -154,6 +170,7 @@
       "text": "Un usuario descarga un instalador y quiere comprobar que no fue alterado. El sitio publica un valor de comprobación. ¿Qué debe usar?",
       "options": ["AES con una clave compartida", "RSA con la clave pública del sitio", "Calcular el SHA-256 del archivo y compararlo con el publicado"],
       "answer": 2,
+      "hint": "El objetivo es comprobar integridad, no ocultar el contenido. ¿Qué función produce una huella fija que cambia por completo si el archivo se modifica?",
       "explanation": "Un hash sirve para verificar integridad: si el SHA-256 calculado coincide con el publicado, el archivo no cambió. Los cifrados no verifican integridad por sí solos.",
       "difficulty": "facil"
     },
@@ -163,6 +180,7 @@
       "text": "Un equipo debate cómo almacenar contraseñas en una base de datos: una persona propone cifrarlas con AES-256 y otra propone guardar un hash con sal. ¿Cuál es la mejor opción y por qué?",
       "options": ["Hash con sal (por ejemplo bcrypt o Argon2), porque no es reversible y la sal evita tablas precalculadas", "MD5 sin sal, porque es el más rápido", "Texto plano dentro de una conexión TLS"],
       "answer": 0,
+      "hint": "Pregúntate si la contraseña original debería poder recuperarse alguna vez, y qué pasa cuando dos usuarios eligen la misma contraseña.",
       "explanation": "Las contraseñas nunca deben poder recuperarse. Un hash lento con sal es irreversible y hace que contraseñas iguales produzcan hashes diferentes. MD5 está obsoleto, y TLS solo protege el tránsito, no el almacenamiento.",
       "difficulty": "media"
     },
@@ -172,6 +190,7 @@
       "text": "Para firmar digitalmente un contrato, ¿con qué clave se cifra el hash del documento?",
       "options": ["La clave pública del emisor", "La clave pública del destinatario", "La clave privada del emisor"],
       "answer": 2,
+      "hint": "La firma debe demostrar quién la generó: piensa en qué clave tiene exclusivamente quien firma y cuál usa cualquiera para verificar.",
       "explanation": "El emisor cifra el hash con su clave privada. El receptor verifica la firma con la clave pública del emisor y compara el hash.",
       "difficulty": "facil"
     },
@@ -181,6 +200,7 @@
       "text": "Beto firma digitalmente un contrato y lo envía a Ana por Internet sin cifrarlo. ¿Qué garantiza la firma y qué no?",
       "options": ["Garantiza confidencialidad, pero no integridad", "Garantiza integridad, autenticidad y no repudio, pero no confidencialidad: el contenido puede leerse en tránsito", "Garantiza todas las propiedades, incluida la confidencialidad"],
       "answer": 1,
+      "hint": "Fíjate en que el contrato viaja sin cifrar. Repasa qué propiedades aporta una firma digital y si alguna de ellas oculta el contenido.",
       "explanation": "La firma digital no cifra el mensaje; protege su integridad, identifica al firmante y evita que lo niegue. Para confidencialidad habría que cifrar además el documento.",
       "difficulty": "media"
     },
@@ -190,6 +210,7 @@
       "text": "¿Qué función cumple un certificado digital X.509 emitido por una autoridad certificadora (CA)?",
       "options": ["Asignar direcciones IP a los equipos", "Vincular una clave pública con una identidad, avalado por la firma de la CA", "Cifrar los datos de usuario con una clave simétrica"],
       "answer": 1,
+      "hint": "Piensa en el problema que resuelve: ¿cómo sabes que una clave pública pertenece de verdad a quien dice ser? Considera el papel del tercero de confianza.",
       "explanation": "El certificado asocia una clave pública con un titular (persona o sitio) y está firmado por una CA de confianza, lo que permite verificar que la clave realmente le pertenece.",
       "difficulty": "media"
     },
@@ -199,6 +220,7 @@
       "text": "Una auditoría detecta que la empresa usa MD5 para verificar la integridad de sus instaladores. ¿Cuál es la recomendación correcta?",
       "options": ["Migrar a SHA-256 o SHA-3, porque MD5 tiene colisiones conocidas", "Mantener MD5 por su velocidad", "Usar codificación Base64"],
       "answer": 0,
+      "hint": "Recuerda qué funciones hash se consideran obsoletas y qué propiedad de resistencia se les rompió. Codificar no es lo mismo que proteger.",
       "explanation": "MD5 (y SHA-1) están obsoletos por colisiones demostradas. SHA-256 y SHA-3 son vigentes. DES es un cifrado obsoleto y Base64 es solo una codificación, no un mecanismo de integridad.",
       "difficulty": "media"
     },
@@ -208,6 +230,7 @@
       "text": "Una empresa quiere que cada empleado se autentique en la red Wi-Fi con su propio usuario (y no con una contraseña compartida). ¿Qué configuración corresponde?",
       "options": ["WEP, por compatibilidad", "WPA2-Personal con una contraseña única", "WPA2 o WPA3 Enterprise con 802.1X y servidor RADIUS"],
       "answer": 2,
+      "hint": "La frase clave es «su propio usuario»: distingue el modo con clave compartida del que autentica a cada persona contra un servidor central.",
       "explanation": "El modo Enterprise usa 802.1X con RADIUS para autenticar individualmente a cada usuario o dispositivo. WEP es inseguro y el modo Personal comparte una sola contraseña.",
       "difficulty": "media"
     },
@@ -217,6 +240,7 @@
       "text": "Un servidor recibe archivos mediante FTP y las credenciales viajan en texto claro. ¿Qué protocolo se debe usar para reemplazarlo de forma segura?",
       "options": ["TFTP", "SFTP (sobre SSH)", "Telnet"],
       "answer": 1,
+      "hint": "Busca un reemplazo que cifre credenciales y datos: revisa qué protocolos de la lista viajan en texto claro y sobre qué protocolo seguro se apoya el bueno.",
       "explanation": "SFTP transfiere archivos sobre SSH con cifrado y autenticación. TFTP y Telnet no cifran.",
       "difficulty": "facil"
     },
@@ -226,6 +250,7 @@
       "text": "Una organización contrata a un equipo para que, con autorización previa, intente aprovechar activamente las debilidades de sus sistemas y demuestre el impacto real. ¿Cómo se llama esta actividad?",
       "options": ["SIEM", "Análisis de vulnerabilidades", "Prueba de penetración (pentest)"],
       "answer": 2,
+      "hint": "Las palabras clave son «aprovechar activamente» y «demostrar el impacto». Distingue entre solo detectar debilidades y explotarlas con autorización.",
       "explanation": "El pentest explota las vulnerabilidades como lo haría un atacante, con autorización. El análisis de vulnerabilidades solo las detecta y las lista, sin explotarlas.",
       "difficulty": "media"
     },
@@ -235,6 +260,7 @@
       "text": "Un equipo de seguridad necesita centralizar y correlacionar los registros de firewalls, servidores y aplicaciones para detectar incidentes. ¿Qué herramienta usa?",
       "options": ["SIEM", "VPN", "DMZ"],
       "answer": 0,
+      "hint": "Fíjate en los verbos: centralizar y correlacionar registros (logs) de muchas fuentes. ¿Qué herramienta de monitoreo hace eso, en vez de proteger o segmentar?",
       "explanation": "Un SIEM recopila, normaliza y correlaciona logs de múltiples fuentes para detectar y analizar incidentes.",
       "difficulty": "facil"
     },
@@ -248,6 +274,7 @@
         "3 usuarios autorizados, 2 contraseñas y 1 token"
       ],
       "answer": 1,
+      "hint": "Los tres números describen las copias de respaldo: cuántas hay, en qué tipos de medios están y dónde se guardan.",
       "explanation": "3-2-1 significa mantener 3 copias, en 2 medios diferentes y al menos 1 fuera del sitio (o fuera de línea). Debe probarse periódicamente la restauración.",
       "difficulty": "facil"
     },
@@ -257,6 +284,7 @@
       "text": "Una empresa contrata un seguro contra ciberataques para cubrir las pérdidas económicas de un posible incidente. ¿Qué estrategia de tratamiento del riesgo aplica?",
       "options": ["Mitigar", "Transferir", "Evitar"],
       "answer": 1,
+      "hint": "El seguro no reduce la probabilidad del ataque ni elimina la actividad. ¿Quién termina pagando el costo del impacto?",
       "explanation": "Contratar un seguro traslada el costo del impacto a un tercero: es transferir el riesgo. No elimina la amenaza ni reduce la probabilidad (mitigar).",
       "difficulty": "media"
     },
@@ -266,6 +294,7 @@
       "text": "Se detecta que un equipo está infectado con ransomware y cifrando archivos compartidos. ¿Cuál es la primera acción de contención adecuada?",
       "options": ["Formatear el equipo de inmediato", "Aislar el equipo de la red (desconectarlo) para evitar que el daño se propague", "Reiniciar el equipo y seguir trabajando"],
       "answer": 1,
+      "hint": "Ubica la fase de respuesta a incidentes que sigue a la detección: lo urgente es que el daño no alcance más equipos ni archivos.",
       "explanation": "En la fase de contención se aísla el equipo afectado para impedir que se propague. Después se erradica la causa y se recupera desde respaldos. Formatear de inmediato destruye evidencia y pagar no garantiza nada.",
       "difficulty": "media"
     },
@@ -275,6 +304,7 @@
       "text": "Un fabricante de sensores IoT con CPU y energía muy limitadas necesita cifrado autenticado. ¿Qué familia de algoritmos estandarizó el NIST para dispositivos restringidos?",
       "options": ["Ascon (NIST SP 800-232)", "WEP con RC4", "RSA de 4096 bits"],
       "answer": 0,
+      "hint": "Las pistas son «recursos muy limitados» y «cifrado autenticado»: recuerda qué familia eligió el NIST como estándar de criptografía ligera.",
       "explanation": "El NIST estandarizó Ascon para criptografía ligera. RC4 está roto y RSA de 4096 bits es costoso e inadecuado para dispositivos con recursos mínimos.",
       "difficulty": "media"
     },
@@ -284,6 +314,7 @@
       "text": "¿Qué ofrece un cifrado autenticado con datos asociados (AEAD), como AES-GCM o Ascon-AEAD128?",
       "options": ["Solo confidencialidad, sin detectar alteraciones", "Confidencialidad e integridad y autenticidad del mensaje en una sola operación", "Solo integridad, sin cifrar el contenido"],
       "answer": 1,
+      "hint": "Separa la sigla: «cifrado» aporta una propiedad y «autenticado» aporta otras. ¿Qué detecta el receptor si alguien altera el mensaje?",
       "explanation": "AEAD cifra y además permite verificar que el mensaje no fue alterado. Un cifrado sin autenticación no detecta cambios y un hash no cifra.",
       "difficulty": "media"
     },
@@ -293,6 +324,7 @@
       "text": "¿Cuál es el tamaño de bloque y las longitudes de clave de AES (FIPS 197)?",
       "options": ["Bloques de 64 bits y clave de 56 bits", "Bloques de 256 bits y claves de 1024 bits", "Bloques de 128 bits y claves de 128, 192 o 256 bits"],
       "answer": 2,
+      "hint": "Recuerda que AES reemplazó a DES. ¿Cuál es su tamaño de bloque fijo y cuántas longitudes de clave admite el estándar FIPS 197?",
       "explanation": "AES opera con bloques de 128 bits y tres longitudes de clave. Bloques de 64 bits con clave de 56 bits corresponden a DES.",
       "difficulty": "facil"
     },
@@ -306,6 +338,7 @@
         "La eliminación de la contraseña de la red"
       ],
       "answer": 0,
+      "hint": "Compara la autenticación de ambas versiones: piensa en qué hace un atacante que captura el intercambio inicial y luego prueba contraseñas sin conexión.",
       "explanation": "SAE protege el intercambio de claves y hace mucho más difícil probar contraseñas fuera de línea. WPA3 sigue usando contraseña y cifrado robusto, no RC4.",
       "difficulty": "media"
     },
@@ -319,6 +352,7 @@
         "No cifra el tráfico en absoluto"
       ],
       "answer": 1,
+      "hint": "Piensa en el algoritmo de cifrado de flujo que usa WEP y en su debilidad estructural: ¿cuánto tarda un atacante en romperlo?",
       "explanation": "WEP sí cifra, pero con una debilidad estructural en RC4 y sus vectores de inicialización, por lo que está roto.",
       "difficulty": "facil"
     },
@@ -328,6 +362,7 @@
       "text": "Un atacante instala en una cafetería un punto de acceso con el mismo SSID que el de la red legítima para que los clientes se conecten a él. ¿Cómo se llama este ataque?",
       "options": ["Inundación SYN", "Envenenamiento de caché DNS", "Evil twin (punto de acceso falso)"],
       "answer": 2,
+      "hint": "Observa qué se suplanta en el caso: la propia red inalámbrica, imitando su nombre (SSID) para atraer a los clientes.",
       "explanation": "El evil twin suplanta una red inalámbrica legítima para interceptar tráfico y credenciales.",
       "difficulty": "media"
     },
@@ -337,6 +372,7 @@
       "text": "Una empresa quiere autenticar individualmente a cada empleado en su red Wi-Fi corporativa. ¿Qué configuración es la más adecuada?",
       "options": ["WPA2/WPA3-Enterprise con 802.1X y servidor RADIUS", "WPA2-Personal con una contraseña compartida impresa en recepción", "Ocultar el SSID y filtrar direcciones MAC"],
       "answer": 0,
+      "hint": "Autenticar «individualmente» implica credenciales propias para cada empleado, verificadas por un servidor central. ¿Qué modo de WPA lo permite?",
       "explanation": "Enterprise autentica a cada usuario con credenciales propias. La contraseña compartida no distingue personas y ocultar el SSID o filtrar MAC no es seguridad real.",
       "difficulty": "media"
     },
@@ -346,6 +382,7 @@
       "text": "¿Cuál de las siguientes medidas NO ofrece una seguridad real en una red inalámbrica?",
       "options": ["Cifrar el tráfico con WPA3", "Ocultar el nombre de la red (SSID)", "Segmentar a los invitados en una VLAN distinta"],
       "answer": 1,
+      "hint": "Ojo con el «NO». Piensa en qué medida puede burlarse en segundos con una herramienta de captura de tráfico inalámbrico.",
       "explanation": "El SSID oculto se descubre fácilmente con herramientas de captura. Las otras dos medidas sí reducen el riesgo.",
       "difficulty": "facil"
     },
@@ -355,6 +392,7 @@
       "text": "¿Cuál es la diferencia principal entre un escaneo de vulnerabilidades y una prueba de penetración?",
       "options": ["El escaneo explota las fallas y la prueba solo las enlista", "Son lo mismo y solo cambia el nombre", "El escaneo identifica y reporta posibles fallas de forma automatizada; la prueba intenta explotarlas, con autorización, para demostrar su impacto"],
       "answer": 2,
+      "hint": "Piensa en el alcance de cada actividad: ¿solo identifica y reporta fallas, o también intenta aprovecharlas? Considera cuál exige autorización.",
       "explanation": "El escaneo detecta; el pentest simula un ataque real para explotar y evidenciar el impacto, siempre con autorización.",
       "difficulty": "media"
     },
@@ -365,6 +403,7 @@
       "passage": "1. Explotación\n2. Reporte\n3. Reconocimiento\n4. Post-explotación\n5. Escaneo y enumeración",
       "options": ["3, 5, 1, 4, 2", "5, 3, 1, 2, 4", "3, 1, 5, 4, 2"],
       "answer": 0,
+      "hint": "Piensa en la lógica de un ataque: no puedes explotar lo que aún no conoces, y el informe cierra el trabajo.",
       "explanation": "Primero se recopila información, luego se escanea y enumera, después se explota, se evalúa el alcance obtenido y finalmente se reporta.",
       "difficulty": "media"
     },
@@ -374,6 +413,7 @@
       "text": "Una vulnerabilidad recibe una puntuación CVSS de 9.8. ¿Cómo debe tratarse?",
       "options": ["Como de severidad baja: puede esperar al siguiente ciclo anual", "Como de severidad crítica: se debe priorizar su corrección o mitigación inmediata", "Como informativa, sin riesgo para la red"],
       "answer": 1,
+      "hint": "Ubica 9.8 en la escala CVSS de 0 a 10 y recuerda los rangos de severidad que define.",
       "explanation": "CVSS de 9.0 a 10 corresponde a severidad crítica, por lo que se atiende primero.",
       "difficulty": "facil"
     },
@@ -387,6 +427,7 @@
         "Como la probabilidad de ocurrencia multiplicada por el impacto"
       ],
       "answer": 2,
+      "hint": "Recuerda la fórmula de riesgo de la lección: ¿qué dos factores hacen que una amenaza merezca atenderse primero?",
       "explanation": "El riesgo combina qué tan probable es que ocurra el evento y qué tan grave sería su impacto.",
       "difficulty": "media"
     },
@@ -396,6 +437,7 @@
       "text": "Antes de realizar una prueba de penetración (hacking ético) sobre la red de un cliente, ¿qué es indispensable?",
       "options": ["Contar con autorización escrita y un alcance definido", "Obtener las credenciales de administrador sin que el cliente lo sepa", "Apagar todos los servicios de la red"],
       "answer": 0,
+      "hint": "Piensa en qué separa al hacking ético de un delito informático y en cómo se delimita lo que el equipo puede tocar.",
       "explanation": "La autorización escrita y el alcance son lo que diferencia el hacking ético de un delito.",
       "difficulty": "facil"
     },
@@ -409,6 +451,7 @@
         "Un certificado digital vigente"
       ],
       "answer": 1,
+      "hint": "Fíjate en el formato del código (siglas, año y número) y en que aparece en un boletín de seguridad que recomienda actualizar.",
       "explanation": "CVE es el catálogo de identificadores de vulnerabilidades y exposiciones conocidas.",
       "difficulty": "facil"
     }

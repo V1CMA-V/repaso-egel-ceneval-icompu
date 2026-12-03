@@ -6,6 +6,7 @@
       "text": "Un analista captura tráfico en un switch y observa unidades de datos que contienen direcciones MAC de origen y de destino. ¿En qué capa del modelo OSI trabaja ese encabezado?",
       "options": ["Red", "Enlace de datos", "Sesión"],
       "answer": 1,
+      "hint": "Fíjate en qué tipo de dirección lleva el encabezado y recuerda qué PDU y qué dispositivo trabajan con direcciones físicas de la tarjeta de red.",
       "explanation": "Las direcciones MAC pertenecen a la capa 2 (enlace de datos), cuya unidad es la trama. La capa de red utiliza direcciones IP y su unidad es el paquete.",
       "difficulty": "facil"
     },
@@ -15,6 +16,7 @@
       "text": "Un dispositivo debe decidir por qué interfaz enviar un paquete basándose en la dirección IP de destino y conectar así dos redes distintas. ¿En qué capa opera?",
       "options": ["Capa 3 (red)", "Capa 2 (enlace)", "Capa 1 (física)"],
       "answer": 0,
+      "hint": "Piensa en el dispositivo que une redes distintas y decide rutas con direcciones lógicas; ubica en qué capa OSI viven esas direcciones.",
       "explanation": "Decidir rutas con direcciones IP es la función de la capa de red; el dispositivo es un router. El switch opera en capa 2 con direcciones MAC y el hub en capa 1.",
       "difficulty": "facil"
     },
@@ -24,6 +26,7 @@
       "text": "Una aplicación de videollamada pierde ocasionalmente un paquete, pero retransmitirlo haría que llegara demasiado tarde para ser útil. ¿Qué protocolo de transporte conviene usar?",
       "options": ["TCP, porque garantiza que cada paquete llegue en orden", "UDP, porque no retransmite ni establece conexión y prioriza la baja latencia", "ICMP, porque confirma cada paquete con un eco"],
       "answer": 1,
+      "hint": "Retransmitir no sirve en tiempo real: pregúntate si aquí importa más que todo llegue o que llegue a tiempo, y qué protocolo de transporte prioriza cada cosa.",
       "explanation": "En tiempo real es preferible perder un paquete que esperar su retransmisión, por lo que se usa UDP (sin conexión, ligero). TCP añadiría retardos. ICMP y ARP no son protocolos de transporte de datos de usuario.",
       "difficulty": "media"
     },
@@ -33,6 +36,7 @@
       "text": "¿Cuál es el orden correcto de los mensajes del establecimiento de una conexión TCP (handshake de tres pasos)?",
       "options": ["SYN, ACK, SYN-ACK", "SYN-ACK, SYN, ACK", "SYN, SYN-ACK, ACK"],
       "answer": 2,
+      "hint": "Razona quién inicia: el primer mensaje no puede confirmar nada porque aún no hay nada que confirmar, y el último solo cierra el acuerdo.",
       "explanation": "El cliente envía SYN, el servidor responde con SYN-ACK y el cliente confirma con ACK. Las demás secuencias no corresponden al protocolo.",
       "difficulty": "facil"
     },
@@ -42,6 +46,7 @@
       "text": "Un administrador configura un switch desde un equipo remoto usando Telnet (puerto 23) y descubre que sus credenciales viajan en texto claro. ¿Qué alternativa segura debe usar y por qué puerto?",
       "options": ["SSH, por el puerto 22", "FTP, por el puerto 21", "HTTP, por el puerto 80"],
       "answer": 0,
+      "hint": "Busca el protocolo de administración remota que cifra toda la sesión, el reemplazo seguro de Telnet, y recuerda su puerto en la tabla de puertos bien conocidos.",
       "explanation": "SSH ofrece administración remota cifrada y sustituye a Telnet; usa el puerto 22. FTP y HTTP transmiten sin cifrar.",
       "difficulty": "facil"
     },
@@ -51,6 +56,7 @@
       "text": "La PC A quiere enviar un mensaje a la PC B de su misma red local y solo conoce la dirección IP de B. ¿Qué protocolo obtiene la dirección MAC de B?",
       "options": ["DNS", "ICMP", "ARP"],
       "answer": 2,
+      "hint": "B ya tiene dirección lógica conocida y falta la física; piensa qué protocolo hace esa traducción dentro de la misma red local.",
       "explanation": "ARP resuelve direcciones IP a MAC dentro de la red local. DNS traduce nombres a IP e ICMP envía mensajes de control como ping.",
       "difficulty": "facil"
     },
@@ -60,6 +66,7 @@
       "text": "Se diseña una red en malla completa que interconecta 6 nodos. ¿Cuántos enlaces físicos se necesitan?",
       "options": ["6", "15", "30"],
       "answer": 1,
+      "hint": "En malla completa cada nodo se enlaza con todos los demás; aplica n(n−1)/2 para no contar dos veces el mismo enlace.",
       "explanation": "En una malla completa los enlaces son n(n−1)/2 = 6 × 5 / 2 = 15. El valor 30 resulta de olvidar dividir entre 2, ya que cada enlace se cuenta dos veces.",
       "difficulty": "media"
     },
@@ -69,6 +76,7 @@
       "text": "En una oficina con topología en estrella, un switch central conecta 30 equipos. ¿Qué sucede si el switch central falla y cómo se reduce ese riesgo?",
       "options": ["Solo se desconecta el equipo cuyo cable falla; la red sigue igual aunque falle el switch", "Se pierde la comunicación de todos los equipos conectados a ese switch; el riesgo se reduce con redundancia (enlaces o switches adicionales)", "No ocurre nada porque cada equipo se comunica directamente con los demás"],
       "answer": 1,
+      "hint": "Identifica el punto único de falla de la topología en estrella y piensa qué práctica de diseño evita depender de un solo dispositivo.",
       "explanation": "El nodo central es el punto único de falla de la estrella. Se mitiga con equipos y enlaces redundantes. La falla de un equipo o cable individual sí afecta solo a ese equipo.",
       "difficulty": "media"
     },
@@ -78,6 +86,7 @@
       "text": "Dos edificios separados 2 km necesitan un enlace de alta velocidad inmune a la interferencia de motores industriales. ¿Qué medio es el más adecuado?",
       "options": ["Fibra óptica multimodo", "Fibra óptica monomodo", "Cable coaxial"],
       "answer": 1,
+      "hint": "Hay dos requisitos: inmunidad a interferencia electromagnética y una distancia de kilómetros. Compara el alcance de cada medio y de cada tipo de núcleo.",
       "explanation": "La fibra monomodo (láser, núcleo delgado) alcanza kilómetros y no sufre interferencia electromagnética. El UTP está limitado a 100 m y la multimodo a cientos de metros.",
       "difficulty": "media"
     },
@@ -87,6 +96,7 @@
       "text": "Un switch de 24 puertos, sin VLAN configuradas, conecta 24 computadoras. ¿Cuántos dominios de colisión y cuántos dominios de broadcast existen?",
       "options": ["1 de colisión y 1 de broadcast", "24 de colisión y 24 de broadcast", "24 de colisión y 1 de broadcast"],
       "answer": 2,
+      "hint": "Recuerda qué separa un switch en cada uno de sus puertos y qué solo puede dividir un router o una VLAN.",
       "explanation": "El switch crea un dominio de colisión por puerto (24), pero sin VLAN todos los puertos comparten un único dominio de broadcast. Para dividir el broadcast se requiere un router o VLAN.",
       "difficulty": "media"
     },
@@ -96,6 +106,7 @@
       "text": "En un edificio de oficinas los usuarios cercanos a los puntos de acceso sufren lentitud por interferencia en 2.4 GHz, provocada por muchas redes vecinas. ¿Qué ajuste mejora la situación?",
       "options": ["Migrar a 5 GHz, aceptando un menor alcance a cambio de más velocidad y menos interferencia", "Usar los canales 2, 3 y 4 de 2.4 GHz porque están menos saturados", "Cambiar el cifrado a WEP para aumentar la velocidad"],
       "answer": 0,
+      "hint": "Compara las bandas de Wi-Fi en alcance, velocidad e interferencia; recuerda también qué canales de 2.4 GHz no se traslapan y qué cifrado es seguro.",
       "explanation": "5 GHz ofrece más canales y velocidad con menos interferencia, aunque con menor alcance. En 2.4 GHz solo los canales 1, 6 y 11 no se traslapan; WEP es inseguro y un hub no aplica a Wi-Fi.",
       "difficulty": "media"
     },
@@ -105,6 +116,7 @@
       "text": "Un técnico instala un cable UTP Cat6 de 130 m entre una PC y un switch, y la conexión falla de forma intermitente. ¿Cuál es la causa y la solución?",
       "options": ["Cat6 no soporta 1 Gbps; usar Cat5", "Se excede el máximo de 100 m del segmento UTP; añadir un switch intermedio o usar fibra", "Falta un servidor DHCP en la red"],
       "answer": 1,
+      "hint": "Revisa la longitud máxima permitida para un segmento de par trenzado y compárala con la del cable instalado.",
       "explanation": "El estándar limita un segmento UTP a 100 m; más allá aumentan la atenuación y los errores. Se resuelve segmentando con un switch o con fibra.",
       "difficulty": "facil"
     },
@@ -114,6 +126,7 @@
       "text": "Un host tiene la dirección 192.168.1.130/26. ¿A qué red pertenece?",
       "options": ["192.168.1.64", "192.168.1.128", "192.168.1.0"],
       "answer": 1,
+      "hint": "Calcula el tamaño de bloque como 256 menos el valor de la máscara en el octeto interesante y busca el múltiplo de ese bloque menor o igual a 130.",
       "explanation": "Con /26 el bloque es de 64: las redes son .0, .64, .128 y .192. El 130 está entre .128 y .191, por lo que pertenece a 192.168.1.128 (broadcast .191).",
       "difficulty": "media"
     },
@@ -123,6 +136,7 @@
       "text": "En una subred /27 se desea instalar 28 PC, 1 impresora, 1 router (gateway) y 1 servidor, es decir, 31 dispositivos con dirección. ¿Cuántos hosts útiles ofrece la subred y alcanza?",
       "options": ["30 hosts; no alcanza, falta una dirección", "30 hosts; sí alcanza", "62 hosts; sí alcanza"],
       "answer": 0,
+      "hint": "Con /27 quedan 32 − 27 bits de host; aplica 2^h − 2 y compara el resultado con los 31 dispositivos que necesitan dirección.",
       "explanation": "Un /27 tiene 5 bits de host: 2⁵ − 2 = 30 hosts útiles (se restan red y broadcast). Con 31 dispositivos no alcanza; se necesitaría un /26 (62 hosts).",
       "difficulty": "media"
     },
@@ -132,6 +146,7 @@
       "text": "Un área de la empresa necesita direccionar 50 equipos. ¿Qué máscara es la más eficiente?",
       "options": ["/25", "/27", "/26"],
       "answer": 2,
+      "hint": "Encuentra la menor h que cumpla 2^h − 2 ≥ 50; el prefijo será 32 − h.",
       "explanation": "Un /26 da 62 hosts útiles, suficiente para 50. Un /27 solo ofrece 30, mientras que un /25 (126) funciona pero desperdicia más direcciones.",
       "difficulty": "facil"
     },
@@ -141,6 +156,7 @@
       "text": "¿Cuál es la dirección de broadcast de la red a la que pertenece el host 172.16.45.200/20?",
       "options": ["172.16.47.255", "172.16.45.255", "172.16.63.255"],
       "answer": 0,
+      "hint": "Con /20 la máscara cae en el 3.er octeto (255.255.240.0): saca el bloque con 256 − 240 y ubica entre qué múltiplos queda el 45.",
       "explanation": "La máscara /20 es 255.255.240.0: el bloque es 256 − 240 = 16 en el tercer octeto. El 45 está en el bloque 32–47, por lo que la red es 172.16.32.0 y el broadcast 172.16.47.255.",
       "difficulty": "dificil"
     },
@@ -150,6 +166,7 @@
       "text": "Una sucursal necesita direccionar 500 equipos en una sola subred. ¿Cuál es la máscara de prefijo más pequeña (la que desperdicia menos) que lo permite?",
       "options": ["/22", "/24", "/23"],
       "answer": 2,
+      "hint": "Plantea 2^h − 2 ≥ 500 para hallar los bits de host mínimos y réstalos de 32 para obtener el prefijo.",
       "explanation": "Se necesitan 9 bits de host: 2⁹ − 2 = 510 ≥ 500, por lo que el prefijo es /23 (255.255.254.0). Un /24 solo da 254 hosts y un /22 (1022) es más grande de lo necesario.",
       "difficulty": "media"
     },
@@ -159,6 +176,7 @@
       "text": "Con la máscara 255.255.255.224, ¿cuál par de hosts está en la misma subred?",
       "options": ["192.168.5.60 y 192.168.5.64", "192.168.5.95 y 192.168.5.96", "192.168.5.35 y 192.168.5.60"],
       "answer": 2,
+      "hint": "Obtén el tamaño de bloque con 256 − 224; dos hosts comparten subred solo si su último octeto cae dentro del mismo bloque.",
       "explanation": "La máscara .224 (/27) tiene bloques de 32: 0–31, 32–63, 64–95, 96–127… Los hosts .35 y .60 caen en el bloque 32–63. En los otros pares cada host cae en bloques diferentes.",
       "difficulty": "media"
     },
@@ -168,6 +186,7 @@
       "text": "Una computadora muestra la dirección 169.254.10.5 y no puede salir de su red local. ¿Cuál es la causa más probable?",
       "options": ["No obtuvo respuesta de un servidor DHCP y se autoasignó una dirección APIPA", "El servidor DNS está caído", "El cable es de categoría 5"],
       "answer": 0,
+      "hint": "Fíjate en el rango 169.254.x.x y recuerda en qué situación un equipo se asigna a sí mismo una dirección de ese bloque.",
       "explanation": "Las direcciones 169.254.0.0/16 son APIPA: el sistema las asigna cuando no recibe una respuesta DHCP. Un problema de DNS o NAT no produce ese tipo de dirección.",
       "difficulty": "facil"
     },
@@ -177,6 +196,7 @@
       "text": "Se reparte 192.168.10.0/24 mediante VLSM entre áreas con 100, 50, 20 y 2 hosts, asignando de mayor a menor. ¿Qué subred corresponde al área de 20 hosts?",
       "options": ["192.168.10.128/26", "192.168.10.192/27", "192.168.10.224/30"],
       "answer": 1,
+      "hint": "Calcula el bloque de cada área (hosts + 2, redondeado a potencia de 2) y ve acumulando desde .0; la de 20 hosts empieza donde terminan las dos mayores.",
       "explanation": "Primero 100 hosts → /25 (.0–.127); luego 50 → /26 (.128–.191); luego 20 → /27 (.192–.223); por último 2 → /30 (.224–.227). Los 20 hosts quedan en 192.168.10.192/27.",
       "difficulty": "dificil"
     },
@@ -186,6 +206,7 @@
       "text": "Al aplicar VLSM, ¿en qué orden conviene asignar las subredes y por qué?",
       "options": ["De menor a mayor, para llenar primero los huecos pequeños", "En orden alfabético por nombre de área", "De mayor a menor número de hosts, para mantener los bloques alineados sin traslapes"],
       "answer": 2,
+      "hint": "Piensa en la alineación: cada bloque debe empezar en un múltiplo de su tamaño. ¿Qué orden de asignación evita huecos y traslapes?",
       "explanation": "Empezar por los bloques más grandes mantiene los bloques alineados a múltiplos de su tamaño y evita traslapes o huecos inutilizables.",
       "difficulty": "facil"
     },
@@ -195,6 +216,7 @@
       "text": "¿Cuál es la forma comprimida correcta de la dirección IPv6 2001:0db8:0000:0000:0000:ff00:0042:8329?",
       "options": ["2001:db8::ff00:42:8329", "2001:db8::ff00::42:8329", "2001:db8:ff00:42:8329"],
       "answer": 0,
+      "hint": "Aplica las dos reglas: quita los ceros a la izquierda de cada grupo y reemplaza una sola secuencia de grupos en cero por ::. Verifica que la expansión dé 8 grupos.",
       "explanation": "Se eliminan los ceros a la izquierda de cada grupo y los tres grupos consecutivos de ceros se reemplazan por '::'. La opción con dos '::' es inválida, y las otras alteran el contenido (ff00 no es ff, y faltan grupos).",
       "difficulty": "media"
     },
@@ -204,6 +226,7 @@
       "text": "Una interfaz muestra la dirección fe80::1a2b:3c4d:5e6f:7a8b. ¿Qué tipo de dirección IPv6 es?",
       "options": ["Global unicast", "Multicast", "Link-local"],
       "answer": 2,
+      "hint": "Observa los primeros dígitos hexadecimales y compáralos con los rangos de la lección: ::1, fe80::/10, 2000::/3, fc00::/7 y ff00::/8.",
       "explanation": "El prefijo fe80::/10 corresponde a direcciones link-local, válidas solo en el enlace local. Global unicast empieza con 2 o 3 y multicast con ff.",
       "difficulty": "facil"
     },
@@ -213,6 +236,7 @@
       "text": "Un administrador intenta enviar un mensaje a todos los hosts de un segmento IPv6 mediante broadcast. ¿Qué ocurre?",
       "options": ["Se usa la dirección ff02::ffff, reservada al broadcast IPv6", "IPv6 no tiene broadcast; se emplea multicast (por ejemplo, todos los nodos ff02::1)", "Se resuelve con ARP, que existe también en IPv6"],
       "answer": 1,
+      "hint": "Repasa qué tipos de transmisión define IPv6 y cuál de los de IPv4 dejó de existir; recuerda también qué protocolo sustituyó a ARP.",
       "explanation": "IPv6 eliminó el broadcast; usa multicast y anycast. Además, NDP reemplaza a ARP.",
       "difficulty": "media"
     },
@@ -222,6 +246,7 @@
       "text": "Una empresa tiene servidores que solo funcionan con IPv4 y necesita que clientes IPv6 los usen durante la migración, sin reescribir las aplicaciones. ¿Qué mecanismo es adecuado?",
       "options": ["Doble pila o traducción mediante NAT64", "Ampliar la máscara de subred IPv4", "Apagar IPv4 de forma inmediata"],
       "answer": 0,
+      "hint": "Repasa los mecanismos de transición IPv4 → IPv6: el objetivo es que ambos protocolos convivan mientras dura la migración, sin cambiar el software.",
       "explanation": "La transición se logra con doble pila (ambos protocolos), túneles o traducción (NAT64). Cambiar la máscara no resuelve la incompatibilidad y apagar IPv4 dejaría sin servicio a los sistemas heredados.",
       "difficulty": "media"
     },
@@ -231,6 +256,7 @@
       "text": "Un administrador debe elegir el estándar que define el etiquetado de tramas para transportar varias VLAN por un mismo enlace troncal entre switches. ¿Cuál corresponde?",
       "options": ["IEEE 802.3", "IEEE 802.1Q", "IEEE 802.1X"],
       "answer": 1,
+      "hint": "Recuerda la tabla de estándares IEEE 802: uno define Ethernet cableado, otro el control de acceso por puerto y otro el etiquetado de VLAN en troncales.",
       "explanation": "802.1Q define el etiquetado de VLAN en troncales. 802.3 es Ethernet y 802.1X es el control de acceso por puerto con autenticación (RADIUS).",
       "difficulty": "media"
     },
@@ -240,6 +266,7 @@
       "text": "Un servicio de IPTV debe enviar el mismo flujo de video únicamente a los usuarios que lo solicitaron, sin saturar la red enviándolo a todos y sin duplicarlo uno por uno. ¿Qué tipo de transmisión es el adecuado?",
       "options": ["Unicast", "Broadcast", "Multicast"],
       "answer": 2,
+      "hint": "Clasifica los tipos de transmisión según a quién llega el mensaje: a uno, a todos, a un grupo suscrito o al más cercano.",
       "explanation": "Multicast envía un solo flujo a un grupo de suscriptores. Unicast duplicaría el flujo por cada usuario y broadcast lo enviaría a todos, incluso a quienes no lo pidieron.",
       "difficulty": "media"
     },
@@ -250,6 +277,7 @@
       "passage": "Elementos\n1. HDLC, Token Ring, CDP\n2. NetBIOS, RPC\n3. ASN.1, XDR\n4. ICMP, IGMP, X.25\n5. TCP, UDP, SPX\n\nCapa\na) Red (3)\nb) Presentación (6)\nc) Enlace de datos (2)\nd) Transporte (4)\ne) Sesión (5)",
       "options": ["1c, 2e, 3b, 4a, 5d", "1c, 2b, 3e, 4a, 5d", "1a, 2e, 3b, 4c, 5d"],
       "answer": 0,
+      "hint": "Ubica cada protocolo por lo que maneja: tramas, sesiones, representación de datos, paquetes o segmentos. Empieza por los conocidos, como TCP o ICMP.",
       "explanation": "HDLC, Token Ring y CDP trabajan con tramas (capa 2); NetBIOS y RPC gestionan sesiones (capa 5); ASN.1 y XDR definen la representación de datos (capa 6); ICMP, IGMP y X.25 (nivel de paquete) están en la capa de red; TCP, UDP y SPX son de transporte.",
       "difficulty": "dificil"
     },
@@ -260,6 +288,7 @@
       "passage": "Descripción\n1. Cada nodo tiene un enlace directo con todos los demás\n2. Muchos nodos están interconectados, pero no todos entre sí\n3. Los nodos se organizan en niveles a partir de un nodo raíz\n4. Todos los nodos se conectan a un dispositivo central\n5. Cada nodo se conecta con dos vecinos y se forma un circuito cerrado\n\nTopología\na) Árbol (jerárquica)\nb) Anillo\nc) Malla completa (conexión total)\nd) Estrella\ne) Malla parcial",
       "options": ["1c, 2e, 3d, 4a, 5b", "1e, 2c, 3a, 4d, 5b", "1c, 2e, 3a, 4d, 5b"],
       "answer": 2,
+      "hint": "Empieza por las descripciones más evidentes (nodo central, dos vecinos en circuito cerrado) y luego separa las variantes de malla según si todos se enlazan entre sí.",
       "explanation": "Malla completa: todos con todos. Malla parcial: algunos enlaces redundantes, no todos. Árbol: jerarquía desde una raíz. Estrella: todos al switch o concentrador central. Anillo: cada nodo con dos vecinos en circuito cerrado.",
       "difficulty": "media"
     },
@@ -269,6 +298,7 @@
       "text": "La topología de red que tiene un costo de instalación elevado en relación con las demás, pero un menor costo de comunicaciones porque cada nodo alcanza directamente a todos los demás, se denomina de conexión ______.",
       "options": ["parcial", "total (malla completa)", "en bus"],
       "answer": 1,
+      "hint": "Relaciona el alto costo de instalación con el número de enlaces n(n−1)/2: ¿qué grado de conexión exige que cada nodo tenga enlace con todos?",
       "explanation": "En la malla completa se necesitan n(n−1)/2 enlaces, por eso instalarla es caro; a cambio, cada nodo llega a cualquier otro en un salto y tolera fallas de enlaces. La malla parcial reduce enlaces y el bus comparte un único medio.",
       "difficulty": "facil"
     }
