@@ -6,6 +6,7 @@
       "text": "¿Cuál de las siguientes oraciones está correctamente acentuada?",
       "options": ["El examen fué difícil.", "El examen fue difícil.", "El examen fue dificil."],
       "answer": 1,
+      "hint": "Revisa cada palabra por separado: ¿cuántas sílabas tiene el verbo? Después ubica la tónica del adjetivo y fíjate en qué letra termina.",
       "explanation": "«Fue» es un monosílabo y no lleva tilde; «examen» es grave terminada en n (sin tilde); «difícil» es grave terminada en l (con tilde).",
       "difficulty": "facil"
     },
@@ -15,6 +16,7 @@
       "text": "La palabra «lápiz» se clasifica y se acentúa de la siguiente manera:",
       "options": ["Grave; lleva tilde porque no termina en n, s ni vocal", "Aguda; lleva tilde porque termina en z", "Grave; no lleva tilde porque termina en consonante"],
       "answer": 0,
+      "hint": "Pronuncia la palabra y localiza la sílaba que suena más fuerte; luego aplica la regla según su posición y la letra final.",
       "explanation": "La sílaba tónica es la penúltima (LÁ-piz): es grave. Las graves llevan tilde cuando no terminan en n, s o vocal; «lápiz» termina en z, por eso se acentúa.",
       "difficulty": "media"
     },
@@ -24,6 +26,7 @@
       "text": "¿Cuál de las siguientes palabras lleva tilde por formar un hiato entre una vocal cerrada tónica y una abierta?",
       "options": ["Cuidado", "Ciudad", "País"],
       "answer": 2,
+      "hint": "Separa en sílabas: si las dos vocales quedan juntas es diptongo; si la cerrada suena fuerte y se separa de la abierta, hay hiato.",
       "explanation": "En «pa-ís» la i (cerrada) es tónica y se separa de la a (abierta), formando un hiato que siempre lleva tilde. «Cuidado» y «ciudad» tienen diptongo, sin tilde.",
       "difficulty": "media"
     },
@@ -33,6 +36,7 @@
       "text": "¿En cuál oración las tildes diacríticas están bien empleadas?",
       "options": ["Tú sabes que el es mí amigo.", "Tu sabes que el es mi amigo.", "Tú sabes que él es mi amigo."],
       "answer": 2,
+      "hint": "En cada par, pregúntate si la palabra funciona como pronombre personal o como posesivo/artículo; la tilde diacrítica corresponde al pronombre.",
       "explanation": "«Tú» (pronombre) lleva tilde, «él» (pronombre) lleva tilde y «mi» (posesivo) no. En las otras opciones se confunden pronombres con posesivos o artículos.",
       "difficulty": "media"
     },
@@ -42,6 +46,7 @@
       "text": "¿Cuál de las siguientes oraciones está correctamente escrita?",
       "options": ["No se qué hacer.", "No sé qué hacer.", "No se que hacer."],
       "answer": 1,
+      "hint": "Hay dos monosílabos dudosos: uno puede ser pronombre o forma del verbo saber; el otro introduce una pregunta indirecta. ¿Qué función cumple cada uno?",
       "explanation": "«Sé» (verbo saber) lleva tilde diacrítica, y «qué» también porque es un interrogativo indirecto («no sé qué hacer»).",
       "difficulty": "media"
     },
@@ -51,6 +56,7 @@
       "text": "Según las normas actuales de la RAE, ¿cuál oración está correctamente escrita?",
       "options": ["Este libro es solo para mí.", "Éste libro es solo para mí.", "Este libro es sólo para mí."],
       "answer": 0,
+      "hint": "Recuerda qué cambió en la ortografía de 2010 respecto al adverbio que equivale a «solamente» y a los demostrativos.",
       "explanation": "Desde 2010, «solo» (adverbio) y los demostrativos («este», «ese», «aquel») no llevan tilde, ni siquiera en casos de posible ambigüedad.",
       "difficulty": "media"
     },
@@ -60,6 +66,7 @@
       "text": "¿En cuál de las siguientes oraciones se usa correctamente «sino»?",
       "options": ["Si no estudias, reprobarás.", "No vine a jugar, sino a trabajar.", "Sino llueve, saldremos al parque."],
       "answer": 1,
+      "hint": "Pregúntate si la oración plantea una condición o si contrapone dos ideas después de una negación; cada caso se escribe de forma distinta.",
       "explanation": "«Sino» es una conjunción adversativa que contrapone dos elementos tras una negación («no vine a jugar, sino a trabajar»). «Si no» (separado) es la condicional «si» más el adverbio «no».",
       "difficulty": "media"
     },
@@ -69,6 +76,7 @@
       "text": "¿Cuál de las siguientes oraciones está correctamente escrita respecto al uso de la tilde en mayúsculas?",
       "options": ["Álvaro viajó a África.", "Alvaro viajó a África.", "Álvaro viajó a Africa."],
       "answer": 0,
+      "hint": "Ubica la sílaba tónica de cada nombre propio y recuerda qué dice la RAE sobre escribir tilde en letras mayúsculas.",
       "explanation": "Las mayúsculas llevan tilde igual que las minúsculas: «Álvaro» (esdrújula) y «África» (esdrújula).",
       "difficulty": "facil"
     },
@@ -78,6 +86,7 @@
       "text": "¿Cuál de las siguientes palabras debe llevar tilde?",
       "options": ["Joven", "Reloj", "Codigo"],
       "answer": 2,
+      "hint": "Separa cada palabra en sílabas y ubica la tónica; recuerda qué tipo de palabra lleva tilde siempre, sin importar la letra final.",
       "explanation": "«Código» es esdrújula (CÓ-di-go) y las esdrújulas siempre llevan tilde. «Joven» es grave terminada en n y «reloj» es aguda terminada en j: ninguna lleva tilde.",
       "difficulty": "facil"
     },
@@ -87,6 +96,7 @@
       "text": "¿Cuál de las siguientes oraciones es correcta?",
       "options": ["Hubo muchos aspirantes.", "Habían muchos aspirantes.", "Habrán muchos aspirantes."],
       "answer": 0,
+      "hint": "Aquí el verbo significa «existir»: ¿admite plural o es impersonal? El complemento que le sigue no funciona como su sujeto.",
       "explanation": "El verbo «haber» con sentido de «existir» es impersonal y se usa siempre en tercera persona del singular (hubo, había, habrá), aunque el complemento sea plural.",
       "difficulty": "facil"
     },
@@ -96,6 +106,7 @@
       "text": "¿Cuál de las siguientes oraciones es correcta?",
       "options": ["Pienso que es una buena idea.", "Pienso de que es una buena idea.", "Pienso de qué es una buena idea."],
       "answer": 0,
+      "hint": "Aplica el truco de sustituir la subordinada por «eso»: ¿el verbo necesita una preposición delante de «eso» o no?",
       "explanation": "«Pensar» no rige la preposición «de» en este uso; agregarla es dequeísmo. Se comprueba con «Pienso eso», no «Pienso de eso».",
       "difficulty": "facil"
     },
@@ -105,6 +116,7 @@
       "text": "¿Cuál de las siguientes oraciones evita el queísmo?",
       "options": ["Me acuerdo que vino ayer.", "Me acuerdo en que vino ayer.", "Me acuerdo de que vino ayer."],
       "answer": 2,
+      "hint": "Cambia la subordinada por «eso» y comprueba qué preposición exige el verbo pronominal para que la frase suene completa.",
       "explanation": "«Acordarse» exige la preposición «de»: «me acuerdo de eso». Omitirla («me acuerdo que») es queísmo.",
       "difficulty": "media"
     },
@@ -114,6 +126,7 @@
       "text": "Elige la opción que completa correctamente la oración: «El conjunto de normas que regulan el uso de los laboratorios ______ el semestre pasado.»",
       "options": ["fue actualizado", "fue actualizados", "fueron actualizado"],
       "answer": 0,
+      "hint": "Busca el núcleo del sujeto; el verbo y el participio concuerdan con él, no con el complemento que lo acompaña.",
       "explanation": "El núcleo del sujeto es «el conjunto» (singular, masculino), no «normas». Por eso el verbo y el participio van en singular masculino: «fue actualizado».",
       "difficulty": "dificil"
     },
@@ -123,6 +136,7 @@
       "text": "¿Cuál de las siguientes oraciones presenta una concordancia correcta?",
       "options": ["El agua está muy frío.", "El agua está muy fría.", "La agua está muy fría."],
       "answer": 1,
+      "hint": "El artículo masculino aparece por la a tónica inicial, pero el sustantivo sigue siendo femenino: ¿con qué género concuerda el adjetivo?",
       "explanation": "Los sustantivos femeninos que empiezan con «a» tónica llevan artículo masculino singular, pero el adjetivo concuerda en femenino: «el agua fría».",
       "difficulty": "media"
     },
@@ -132,6 +146,7 @@
       "text": "¿Cuál de las siguientes oraciones es correcta?",
       "options": ["Hace tres años que vivo aquí.", "Hacen tres años que vivo aquí.", "Hacían tres años que vivo aquí."],
       "answer": 0,
+      "hint": "Cuando «hacer» indica tiempo transcurrido, ¿tiene sujeto? Piensa si el verbo debe cambiar de número según la cantidad de años.",
       "explanation": "«Hacer» en expresiones de tiempo transcurrido es impersonal y va en tercera persona del singular: «hace tres años».",
       "difficulty": "facil"
     },
@@ -141,6 +156,7 @@
       "text": "¿Cuál de las siguientes oraciones usa incorrectamente el gerundio?",
       "options": ["Salió corriendo de la oficina.", "Se aprobó el reglamento, entrando en vigor al día siguiente.", "Lo vi paseando por el parque."],
       "answer": 1,
+      "hint": "Ordena las acciones en el tiempo: el gerundio solo es correcto si su acción ocurre a la vez o antes que la del verbo principal.",
       "explanation": "El gerundio expresa una acción simultánea o anterior a la del verbo principal. «Entrando en vigor» ocurre después de la aprobación (gerundio de posterioridad), lo cual es incorrecto; debe decirse «y entró en vigor».",
       "difficulty": "dificil"
     },
@@ -150,6 +166,7 @@
       "text": "¿Cuál de las siguientes oraciones contiene un pleonasmo (redundancia innecesaria)?",
       "options": ["Subió arriba al segundo piso.", "Subió al segundo piso.", "Bajó del autobús."],
       "answer": 0,
+      "hint": "Fíjate si alguna palabra repite una idea que el verbo ya contiene por sí mismo.",
       "explanation": "«Subir» ya implica ir hacia arriba, por lo que «subir arriba» es redundante. Se corrige con «subió al segundo piso».",
       "difficulty": "facil"
     },
@@ -159,6 +176,7 @@
       "text": "¿Cuál de las siguientes oraciones usa correctamente los pronombres?",
       "options": ["Entre yo y tú no hay secretos.", "Entre mí y ti no hay secretos.", "Entre tú y yo no hay secretos."],
       "answer": 2,
+      "hint": "Tras la preposición «entre», ¿qué serie de pronombres se usa: la de sujeto o la que acompaña a otras preposiciones? Cuida también el orden de cortesía.",
       "explanation": "Después de «entre» se usan los pronombres de sujeto: «entre tú y yo». Las formas «mí» y «ti» no se emplean con esta preposición.",
       "difficulty": "media"
     },
@@ -168,6 +186,7 @@
       "text": "¿Cuál es la forma correcta de la locución en la siguiente oración?",
       "options": ["Con base en los resultados, se decidió ampliar el plazo.", "En base a los resultados, se decidió ampliar el plazo.", "A base de los resultados, se decidió ampliar el plazo."],
       "answer": 0,
+      "hint": "Piensa qué preposiciones acompañan a «base» en la locución que acepta la norma; una de las fórmulas más extendidas es un error frecuente.",
       "explanation": "La locución correcta es «con base en» (o «sobre la base de»). «En base a» es un error muy frecuente.",
       "difficulty": "media"
     },
@@ -177,6 +196,7 @@
       "text": "En la oración «Los alumnos de la generación 2022, presentarán el examen en diciembre», ¿qué ocurre con la coma?",
       "options": ["Está bien colocada porque separa la fecha", "Sobra: no se separa el sujeto del verbo con coma", "Es necesaria porque hay un número en el sujeto"],
       "answer": 1,
+      "hint": "Identifica el sujeto completo y su verbo: ¿la norma permite separar esos dos elementos con un signo de puntuación?",
       "explanation": "El sujeto («Los alumnos de la generación 2022») y el verbo («presentarán») forman una unidad que no se separa con una coma.",
       "difficulty": "facil"
     },
@@ -186,6 +206,7 @@
       "text": "¿Cuál oración tiene bien puntuada la aposición (el inciso)?",
       "options": ["El director, Luis Pérez anunció el cambio.", "El director, Luis Pérez, anunció el cambio.", "El director Luis, Pérez anunció el cambio."],
       "answer": 1,
+      "hint": "Un inciso interrumpe la oración y debe quedar aislado por ambos lados; cuenta cuántos signos lo delimitan en cada caso.",
       "explanation": "Un inciso o aposición se escribe entre dos comas; una sola coma separaría erróneamente partes de la oración.",
       "difficulty": "media"
     },
@@ -195,6 +216,7 @@
       "text": "Se desea pedirle a Ana que cierre la puerta. ¿Cuál oración está correctamente puntuada?",
       "options": ["Ana cierra, la puerta.", "Ana cierra la puerta.", "Ana, cierra la puerta."],
       "answer": 2,
+      "hint": "Al nombrar a alguien para dirigirle la palabra, ese nombre es un vocativo. ¿Qué signo lo separa del resto del enunciado?",
       "explanation": "Cuando se llama a alguien (vocativo), el nombre se separa con coma: «Ana, cierra la puerta». Sin coma («Ana cierra la puerta») la oración afirma algo sobre Ana.",
       "difficulty": "facil"
     },
@@ -204,6 +226,7 @@
       "text": "¿Cuál oración está correctamente puntuada?",
       "options": ["Quería ir, pero llovía.", "Quería, ir pero llovía.", "Quería ir pero llovía,."],
       "answer": 0,
+      "hint": "Localiza la conjunción adversativa y revisa qué signo va antes de ella; verifica también que no sobre ningún signo.",
       "explanation": "Antes de las conjunciones adversativas (pero, mas, aunque, sino) se coloca coma.",
       "difficulty": "facil"
     },
@@ -213,6 +236,7 @@
       "text": "¿Cuál de las siguientes oraciones indica que TODOS los estudiantes estudiaron (y todos aprobaron)?",
       "options": ["Los estudiantes que estudiaron aprobaron.", "Los estudiantes, que estudiaron, aprobaron.", "Los estudiantes que estudiaron, aprobaron."],
       "answer": 1,
+      "hint": "Distingue relativa explicativa de especificativa: ¿la oración con «que» restringe el grupo o describe a todos sus miembros?",
       "explanation": "Con comas, la oración de relativo es explicativa y describe a todo el grupo. Sin comas es especificativa y restringe: solo aprobaron los que estudiaron.",
       "difficulty": "dificil"
     },
@@ -222,6 +246,7 @@
       "text": "¿Cuál de los siguientes usos de los dos puntos es incorrecto?",
       "options": ["Estimado doctor:", "Los ingredientes son: harina y azúcar.", "Dijo: «Nos vemos mañana»."],
       "answer": 1,
+      "hint": "Repasa los usos válidos de los dos puntos (saludos, citas, enumeraciones anunciadas) y el caso en que no deben interrumpir la oración.",
       "explanation": "No se colocan dos puntos después de un verbo («son») que precede inmediatamente a una enumeración. Debe escribirse «Los ingredientes son harina y azúcar.»",
       "difficulty": "media"
     },
@@ -231,6 +256,7 @@
       "text": "¿Cuál oración respeta las normas de uso de mayúsculas?",
       "options": ["La reunión será el lunes 3 de Noviembre.", "La reunión será el Lunes 3 de Noviembre.", "La reunión será el lunes 3 de noviembre."],
       "answer": 2,
+      "hint": "En español, ¿los nombres de los días y de los meses son nombres propios? Decide qué inicial les corresponde dentro de la oración.",
       "explanation": "Los días de la semana y los meses se escriben con minúscula inicial, salvo al comienzo de una oración.",
       "difficulty": "facil"
     },
@@ -240,6 +266,7 @@
       "text": "Elige el conector que completa correctamente: «El proyecto fue costoso; ______, resultó rentable.»",
       "options": ["sin embargo", "además", "porque"],
       "answer": 0,
+      "hint": "Compara las dos ideas: ¿la segunda suma información, explica una causa o se opone a lo que la primera hacía esperar?",
       "explanation": "La segunda idea (rentable) contrasta con la primera (costoso), por lo que se requiere un conector de contraste: «sin embargo».",
       "difficulty": "facil"
     },
@@ -249,6 +276,7 @@
       "text": "Elige el conector adecuado: «El precio de la materia prima aumentó; ______, la empresa elevó el costo de sus productos.»",
       "options": ["no obstante", "en cambio", "por consiguiente"],
       "answer": 2,
+      "hint": "Analiza la relación entre ambas oraciones: ¿el alza de precios del producto se opone a lo anterior o deriva de ello?",
       "explanation": "La segunda oración es una consecuencia de la primera. Los conectores consecutivos son «por consiguiente», «por lo tanto», «en consecuencia». Los demás expresan oposición.",
       "difficulty": "facil"
     },
@@ -258,6 +286,7 @@
       "text": "¿Cuál enunciado es el más adecuado para incluirse en un informe formal?",
       "options": ["Los alumnos se hicieron bolas con el examen.", "Los chavos no la libraron en el examen.", "Los alumnos tuvieron dificultades con el examen."],
       "answer": 2,
+      "hint": "Un informe exige registro formal: identifica las expresiones coloquiales o modismos y prefiere el vocabulario neutro y preciso.",
       "explanation": "El registro formal usa vocabulario preciso y evita modismos y muletillas («se hicieron bolas», «o sea», «no la libraron»).",
       "difficulty": "facil"
     },
@@ -268,6 +297,7 @@
       "text": "¿Qué enunciado debe eliminarse porque no mantiene la unidad temática del párrafo?",
       "options": ["El enunciado 1", "El enunciado 2", "El enunciado 3"],
       "answer": 2,
+      "hint": "Identifica el tema central del párrafo y comprueba si cada enunciado lo desarrolla; el que trata otro asunto rompe la unidad.",
       "explanation": "El párrafo trata de la fotosíntesis. El enunciado 3 habla de las rosas de una tía, un tema ajeno que rompe la coherencia.",
       "difficulty": "facil"
     },
@@ -278,6 +308,7 @@
       "text": "¿Cuál es el orden adecuado de los enunciados para formar un párrafo coherente?",
       "options": ["4 – 2 – 1 – 3", "2 – 1 – 4 – 3", "2 – 4 – 1 – 3"],
       "answer": 2,
+      "hint": "Busca el enunciado que no remite a nada anterior: ese abre el párrafo. Después, los demostrativos y conectores indican qué va detrás de qué.",
       "explanation": "El 2 presenta el tema. El 4 («Estas herramientas») retoma esa tecnología. El 1 («Por ello») expresa la consecuencia y el 3 («Sin embargo») introduce un matiz contrastante al final.",
       "difficulty": "media"
     },
@@ -288,6 +319,7 @@
       "text": "¿Cuál es la mejor reescritura para evitar la repetición innecesaria?",
       "options": ["Luis compró un libro. Luis leyó el libro durante el viaje.", "Luis compró un libro y lo leyó durante el viaje.", "Luis compró un libro, Luis lo leyó durante el viaje."],
       "answer": 1,
+      "hint": "Detecta qué palabras aparecen dos veces y piensa qué mecanismo de cohesión gramatical las reemplaza sin crear errores de puntuación.",
       "explanation": "Se usa el pronombre «lo» y se omite el sujeto repetido (elipsis), lo que logra cohesión sin repeticiones.",
       "difficulty": "media"
     },
@@ -298,6 +330,7 @@
       "text": "La oración es ambigua (no se sabe quién tenía el telescopio). ¿Cuál reescritura deja claro que el telescopio lo tenía el hombre?",
       "options": ["Con el telescopio, vi al hombre.", "Vi al hombre que tenía un telescopio.", "Vi con el hombre el telescopio."],
       "answer": 1,
+      "hint": "Para quitar la ambigüedad, la reescritura debe ligar el telescopio a una sola persona; fíjate a quién queda unido en cada versión.",
       "explanation": "«Vi al hombre que tenía un telescopio» elimina la ambigüedad (anfibología) al indicar que el telescopio pertenece al hombre. En «Con el telescopio, vi al hombre», quien usa el telescopio es el que ve.",
       "difficulty": "media"
     },
@@ -307,6 +340,7 @@
       "text": "¿Cuál es la forma adecuada en un texto formal?",
       "options": ["Accesar a la plataforma", "Accesear la plataforma", "Acceder a la plataforma"],
       "answer": 2,
+      "hint": "Desconfía de los verbos calcados del inglés; piensa cuál es el verbo propio del español para «entrar» o «tener acceso».",
       "explanation": "«Accesar» es un barbarismo (calco del inglés); el verbo español es «acceder». En redacción formal se prefiere el término correcto.",
       "difficulty": "facil"
     },
@@ -317,6 +351,7 @@
       "text": "¿Cuál sería la oración introductoria más adecuada para el párrafo?",
       "options": ["Adoptar prácticas sostenibles ofrece beneficios ambientales importantes.", "Mi ciudad está muy contaminada.", "Los combustibles son cada vez más caros."],
       "answer": 0,
+      "hint": "La oración temática anticipa lo que el párrafo desarrolla; resume en pocas palabras qué tienen en común las tres ideas enumeradas.",
       "explanation": "La oración temática debe anticipar la idea que se desarrolla: los beneficios ambientales enumerados («primero, segundo, por último»). Las otras opciones no abarcan el contenido del párrafo.",
       "difficulty": "media"
     },
@@ -326,6 +361,7 @@
       "text": "¿Cuál fragmento es el más adecuado para iniciar una carta de exposición de motivos dirigida a un comité de becas?",
       "options": ["Por medio de la presente me dirijo a ustedes para solicitar mi participación en el programa de becas y exponer las razones que sustentan mi petición.", "Hola, la neta quiero la beca porque me hace falta y ya.", "La beca es un apoyo económico que se entrega a estudiantes de distintos niveles educativos."],
       "answer": 0,
+      "hint": "Considera el propósito de este género y a quién va dirigido: el arranque debe ser formal y dejar claro qué se pide.",
       "explanation": "La carta de exposición de motivos solicita algo con registro formal, destinatario y anuncio de razones. El fragmento con «la neta» es coloquial y el que define la beca solo informa, sin solicitar.",
       "difficulty": "facil"
     },
@@ -335,6 +371,7 @@
       "text": "¿Cuál fragmento corresponde a un editorial de periódico?",
       "options": ["Ayer, a las 9:30, se inauguró la ciclovía del Paseo Norte; asistieron 200 personas.", "Resulta inaceptable que la ciudad siga sin un plan integral de movilidad; las autoridades deben asumir de inmediato su responsabilidad.", "Había una vez una ciudad en la que nadie se atrevía a caminar."],
       "answer": 1,
+      "hint": "Recuerda el propósito de un editorial: ¿qué fragmento expresa una postura y evalúa una situación de interés público?",
       "explanation": "El editorial expresa una postura institucional con argumentos y verbos de obligación. Informar la inauguración de la ciclovía con hora y asistentes es propio de una nota informativa, y «Había una vez…» es un texto narrativo.",
       "difficulty": "media"
     },
@@ -344,6 +381,7 @@
       "text": "¿Cuál de los siguientes elementos es propio de un protocolo de proyecto de investigación?",
       "options": ["Hallazgos, conclusiones y recomendaciones de un estudio ya concluido", "Lugar, fecha, destinatario, asunto y despedida", "Planteamiento del problema, objetivos, justificación y metodología que se seguirá"],
       "answer": 2,
+      "hint": "Considera el momento del proceso: el protocolo se redacta antes de investigar. ¿Qué apartados puede contener un estudio que aún no se realiza?",
       "explanation": "El protocolo propone un estudio por realizar, por eso no incluye resultados. Los hallazgos y las conclusiones son propios de un informe o artículo, y el destinatario y la despedida, de una carta formal.",
       "difficulty": "media"
     },
@@ -353,6 +391,7 @@
       "text": "¿Cuál fragmento es más adecuado para un artículo de divulgación científica dirigido al público general?",
       "options": ["Los agujeros negros son regiones del espacio donde la gravedad es tan intensa que ni la luz puede escapar, como si fueran una trampa sin salida.", "El presente estudio aplicó un modelo de regresión múltiple (p < 0.05) a una muestra de 312 sujetos.", "Los agujeros negros son re chidos: imagínate que te jalan y ya, ni modo."],
       "answer": 0,
+      "hint": "Ten en cuenta al receptor: el público general necesita claridad y comparaciones cotidianas, sin tecnicismos ni coloquialismos.",
       "explanation": "La divulgación explica con claridad y analogías. El fragmento con regresión múltiple es especializado y el de «re chidos» tiene un registro coloquial inadecuado.",
       "difficulty": "media"
     },
@@ -362,6 +401,7 @@
       "text": "¿Cuál enunciado es adecuado para el registro formal de un correo electrónico dirigido a un profesor?",
       "options": ["Profe, ¿para cuándo es lo del proyecto? Ando medio perdido.", "Estimado profesor Ramírez: le agradeceré que me indique la fecha de entrega del proyecto final.", "Oiga, dígame ya cuándo se entrega el proyecto, que no tengo todo el día."],
       "answer": 1,
+      "hint": "Un correo a un profesor pide registro formal: revisa el saludo, el trato de usted y la cortesía con que se hace la petición.",
       "explanation": "El registro formal usa saludo cortés, usted y una petición respetuosa. «Profe… ando medio perdido» es coloquial y «Oiga, dígame ya» es descortés.",
       "difficulty": "facil"
     },
@@ -371,6 +411,7 @@
       "text": "¿Cuál fragmento pertenece a una reseña?",
       "options": ["Se requiere un promedio mínimo de 8.0 y entregar la solicitud antes del 15 de marzo.", "Una novela es una obra narrativa en prosa, de cierta extensión.", "La novela construye con eficacia la tensión, aunque el desenlace resulta apresurado; en conjunto, es recomendable."],
       "answer": 2,
+      "hint": "Una reseña no se limita a describir una obra: también la juzga. Busca el fragmento que emite una valoración.",
       "explanation": "La reseña resume y valora (virtud, límite y recomendación). Los requisitos con fecha son de una convocatoria y «una novela es una obra narrativa…» es una definición.",
       "difficulty": "media"
     },
@@ -380,6 +421,7 @@
       "text": "¿Cuál enunciado pertenece a una convocatoria?",
       "options": ["Las propuestas se recibirán del 5 al 20 de mayo y deberán incluir currículum y carta de motivos.", "Nos parece lamentable que las propuestas ciudadanas no sean atendidas.", "Los participantes se mostraron entusiasmados durante el evento."],
       "answer": 0,
+      "hint": "Piensa en la función de una convocatoria: dar instrucciones para que alguien participe más adelante. ¿Qué enunciado cumple ese fin?",
       "explanation": "La convocatoria precisa fechas, requisitos y condiciones. «Nos parece lamentable…» es de un editorial y «Los participantes se mostraron entusiasmados» relata un hecho ya ocurrido.",
       "difficulty": "facil"
     },
@@ -389,6 +431,7 @@
       "text": "¿Cuál enunciado es el más adecuado para un cartel sobre el cuidado del agua dirigido a niños de primaria?",
       "options": ["Se exhorta a los infantes a abstenerse de efectuar un consumo hídrico desmedido.", "¡Cierra la llave mientras te cepillas! Así cuidamos el agua entre todos.", "El agua, recurso estratégico, es objeto de numerosos tratados internacionales sobre su gestión."],
       "answer": 1,
+      "hint": "Adapta el registro al receptor: ¿cómo le hablarías a un niño de primaria para que entienda el mensaje y actúe?",
       "explanation": "El registro debe adaptarse al receptor: frases cortas, cercanas y claras para niños. Las otras opciones usan un lenguaje demasiado formal o técnico.",
       "difficulty": "media"
     },
@@ -398,6 +441,7 @@
       "text": "¿Qué característica corresponde a una carta de exposición de motivos?",
       "options": ["Informa de manera objetiva un hecho reciente sin incluir opiniones", "Narra hechos imaginarios con personajes y un conflicto", "Expone razones personales y académicas para justificar una solicitud, con tono formal y respetuoso"],
       "answer": 2,
+      "hint": "Recuerda el propósito de este género: ¿para qué escribe alguien una carta de este tipo y con qué tono debe hacerlo?",
       "explanation": "La carta justifica una petición. Informar un hecho reciente sin opinión es propio de una nota informativa y narrar hechos imaginarios, de un cuento.",
       "difficulty": "facil"
     },
@@ -407,6 +451,7 @@
       "text": "¿Cuál fragmento es propio de un protocolo de investigación y no de un artículo de investigación concluido?",
       "options": ["El objetivo general es determinar si la práctica espaciada mejora la retención en estudiantes de ingeniería.", "Los resultados indican que el grupo experimental obtuvo 18 % más aciertos que el grupo control.", "Agradecemos a todos los que participaron; sin ustedes esto no habría sido posible."],
       "answer": 0,
+      "hint": "Un protocolo se escribe antes de investigar: busca el fragmento que mira hacia el futuro y no reporta datos ya obtenidos.",
       "explanation": "El protocolo plantea objetivos y propuestas por cumplir. Los resultados pertenecen a un estudio ya realizado y el agradecimiento no es un contenido propio del protocolo.",
       "difficulty": "dificil"
     },
@@ -416,6 +461,7 @@
       "text": "¿Cuál oración sustituye correctamente la repetición mediante un pronombre? «La profesora entregó los exámenes y los alumnos revisaron los exámenes.»",
       "options": ["La profesora entregó los exámenes y los alumnos le revisaron.", "La profesora entregó los exámenes y los alumnos los revisaron.", "La profesora entregó los exámenes y los alumnos lo revisaron."],
       "answer": 1,
+      "hint": "El pronombre de objeto directo concuerda en género y número con su antecedente: ¿qué rasgos tiene la palabra que se repite?",
       "explanation": "El pronombre debe concordar con su antecedente: «los exámenes» es plural masculino, por lo que se usa «los». «Lo» está en singular y «le» no es el pronombre de objeto directo adecuado.",
       "difficulty": "media"
     },
@@ -425,6 +471,7 @@
       "text": "Elige el conector adecuado: «El software superó todas las pruebas; ______, se decidió liberarlo a producción.»",
       "options": ["sin embargo", "aunque", "por lo tanto"],
       "answer": 2,
+      "hint": "Pregúntate si la decisión de liberar el software se opone a las pruebas o es su resultado lógico, y elige un conector de esa clase.",
       "explanation": "Se expresa una consecuencia de lo anterior, por lo que corresponde «por lo tanto». «Sin embargo» marca contraste y «aunque» introduce una concesión.",
       "difficulty": "facil"
     },
@@ -434,6 +481,7 @@
       "text": "Elige la opción que completa el enunciado: «La red se saturó ______ el número de usuarios creció más de lo previsto.»",
       "options": ["porque", "aunque", "por lo tanto"],
       "answer": 0,
+      "hint": "Lee la segunda parte: ¿explica el motivo de la saturación o es su resultado? Elige un conector que exprese esa relación.",
       "explanation": "La segunda parte es la causa de la saturación: se necesita un conector causal. «Aunque» y «por lo tanto» invierten o alteran la relación.",
       "difficulty": "facil"
     },
@@ -443,6 +491,7 @@
       "text": "¿Qué reescritura evita la repetición sin perder el sentido? «El sistema es lento. El sistema consume mucha memoria. El sistema falla.»",
       "options": ["El sistema es lento. El sistema es lento y consume memoria. El sistema falla.", "El sistema es lento; además, consume mucha memoria y falla.", "Eso es lento. Consume memoria. Falla."],
       "answer": 1,
+      "hint": "La reescritura debe nombrar el referente una sola vez y unir las ideas con un conector de adición, sin volverse ambigua.",
       "explanation": "La reescritura con «además» menciona el sujeto una sola vez y une las ideas. La que repite «El sistema es lento» sigue repitiendo y la que usa «eso» pierde el referente.",
       "difficulty": "media"
     },
@@ -452,6 +501,7 @@
       "text": "Elige el término que sintetiza a los demás: «La manzana, la pera y la uva son ______ ricas en fibra.»",
       "options": ["verduras", "semillas", "frutas"],
       "answer": 2,
+      "hint": "Busca el hiperónimo: la palabra de significado general que incluye a la manzana, la pera y la uva.",
       "explanation": "Manzana, pera y uva son frutas: «frutas» es el hiperónimo que las agrupa. Las otras palabras no designan ese conjunto.",
       "difficulty": "facil"
     },
@@ -461,6 +511,7 @@
       "text": "¿Qué enunciado mantiene la coherencia después de «La contaminación del aire afecta la salud de millones de personas»?",
       "options": ["En particular, aumenta los casos de enfermedades respiratorias en niños.", "El campeonato de futbol se celebrará en tres países.", "Mi tía prepara un pastel muy rico los domingos."],
       "answer": 0,
+      "hint": "Identifica el tema del enunciado inicial; el siguiente debe desarrollarlo, no saltar a otro asunto.",
       "explanation": "La coherencia exige continuar el mismo tema. Solo el enunciado sobre las enfermedades respiratorias desarrolla el efecto en la salud; el futbol y el pastel son ideas ajenas.",
       "difficulty": "media"
     },
@@ -470,6 +521,7 @@
       "text": "¿Cuál oración tiene concordancia nominal y verbal correcta?",
       "options": ["Los datos recopiladas fueron analizados por el equipo.", "Los datos recopilados fueron analizados por el equipo.", "Los datos recopilados fue analizado por el equipo."],
       "answer": 1,
+      "hint": "Determina el género y el número de «datos» y verifica que el participio que lo acompaña y el verbo coincidan con él.",
       "explanation": "«Datos» es masculino plural: «recopilados» y «fueron analizados». «Recopiladas» falla en género y «fue analizado» falla en el número del verbo.",
       "difficulty": "media"
     },
@@ -479,6 +531,7 @@
       "text": "¿Cuál oración usa correctamente la concordancia con un sustantivo femenino que empieza con a tónica?",
       "options": ["La agua está fría y el área quedó despejada.", "El agua está frío y el área quedó despejada.", "El agua está fría y el área quedó despejada."],
       "answer": 2,
+      "hint": "Con a tónica inicial cambia el artículo, no el género del sustantivo. Comprueba la forma del artículo y la del adjetivo.",
       "explanation": "Con «agua» se usa el artículo «el», pero los adjetivos y participios siguen en femenino: «fría». «La agua» y «frío» son incorrectos.",
       "difficulty": "media"
     },
@@ -488,6 +541,7 @@
       "text": "¿Cuál oración mantiene la coherencia de los tiempos verbales?",
       "options": ["Ayer revisé el código, encontré el error y lo corregí.", "Ayer reviso el código, encontré el error y lo corrijo.", "Ayer revisé el código, encuentro el error y lo corregiré."],
       "answer": 0,
+      "hint": "El adverbio inicial fija cuándo ocurrió todo: verifica que los tres verbos estén en el mismo tiempo pasado.",
       "explanation": "Las tres acciones ocurrieron ayer y deben estar en pretérito. Las otras opciones mezclan presente, pretérito y futuro sin justificación.",
       "difficulty": "facil"
     },
@@ -497,6 +551,7 @@
       "text": "¿Cuál oración está bien escrita?",
       "options": ["No sé porque se cayó el servidor.", "No sé porqué se cayó el servidor.", "No sé por qué se cayó el servidor."],
       "answer": 2,
+      "hint": "Prueba a sustituir la expresión por «por cuál razón»: si encaja, se trata de una pregunta indirecta. ¿Cómo se escribe en ese caso?",
       "explanation": "Es una pregunta indirecta («por cuál razón»), por lo que se escribe separado y con tilde. «Porque» expresa causa y «porqué» es sustantivo.",
       "difficulty": "facil"
     },
@@ -506,6 +561,7 @@
       "text": "¿Cuál oración usa correctamente «a ver» y «haber»?",
       "options": ["Va a haber una reunión mañana; a ver si llegas temprano.", "Va a ver una reunión mañana; haber si llegas temprano.", "Va a haber una reunión mañana; haber si llegas temprano."],
       "answer": 0,
+      "hint": "Aplica la sustitución: si equivale a «mirar» o «comprobar», son dos palabras; si indica que algo existe, es el verbo.",
       "explanation": "«Haber» es el verbo existencial («va a haber una reunión»). «A ver» equivale a «vamos a mirar»: «a ver si llegas temprano».",
       "difficulty": "media"
     },
@@ -515,6 +571,7 @@
       "text": "¿En cuál oración todas las palabras están bien escritas?",
       "options": ["El ingeniero obserbó que el servicio estaba inavilitado.", "El ingeniero observó que el servicio estaba inhabilitado.", "El ingeniero observó que el servisio estaba inhabilitado."],
       "answer": 1,
+      "hint": "Revisa cada palabra con dudas de b/v, c/s y h muda; recurre a palabras de la misma familia léxica para decidir la grafía.",
       "explanation": "«Observó» lleva b y «inhabilitado» lleva h muda y b; «servicio» se escribe con c.",
       "difficulty": "media"
     },
@@ -524,6 +581,7 @@
       "text": "¿Cuál oración está correctamente escrita?",
       "options": ["La injeniera dirigió un proyecto de ingeniería jenética.", "La ingeniera dirigió un proyecto de ingenieria genética.", "La ingeniera dirigió un proyecto de ingeniería genética."],
       "answer": 2,
+      "hint": "Dos reglas: el sonido /j/ ante e o i en ciertas terminaciones se escribe con g, y el hiato con vocal cerrada tónica lleva tilde.",
       "explanation": "Las palabras con -gen, -gie, -ger o -gir se escriben con g; además, «ingeniería» lleva tilde por el hiato ía.",
       "difficulty": "media"
     },
@@ -533,6 +591,7 @@
       "text": "¿Cuál oración usa correctamente «hay», «ahí» y «ay»?",
       "options": ["Hay que revisar el código; ahí está el error.", "Ay que revisar el código; hay está el error.", "Ahí que revisar el código; ay está el error."],
       "answer": 0,
+      "hint": "Asigna a cada forma su función: una es verbo, otra adverbio de lugar y otra interjección; luego revisa qué función pide cada hueco.",
       "explanation": "«Hay» es el verbo haber, «ahí» es un adverbio de lugar y «ay» es una interjección.",
       "difficulty": "facil"
     },
@@ -542,6 +601,7 @@
       "text": "¿En cuál oración se usa correctamente «si no»?",
       "options": ["No quiero reiniciar el equipo, si no apagarlo.", "Si no reinicias el equipo, los cambios no se aplicarán.", "No fue un fallo del disco, si no de la memoria."],
       "answer": 1,
+      "hint": "¿La oración expresa una condición o contrapone dos ideas tras una negación? Solo en el primer caso se escriben dos palabras.",
       "explanation": "«Si no» es la conjunción condicional «si» más el adverbio «no». En las otras opciones se necesita «sino» para contraponer ideas.",
       "difficulty": "media"
     },
@@ -551,6 +611,7 @@
       "text": "¿Cuál oración está correctamente escrita?",
       "options": ["El programa funciona también como esperábamos, y tan bien es muy rápido.", "El programa funciona tan bien como esperábamos, y tan bien es muy rápido.", "El programa funciona tan bien como esperábamos, y también es muy rápido."],
       "answer": 2,
+      "hint": "Usa el truco de sustitución: si cabe «además», es una sola palabra; si se compara la intensidad con «como», son dos.",
       "explanation": "«Tan bien» expresa intensidad («tan bien como») y «también» significa «además». Las otras opciones los intercambian.",
       "difficulty": "dificil"
     }

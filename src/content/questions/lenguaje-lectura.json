@@ -7,6 +7,7 @@
       "text": "¿Cuál es la idea principal del texto?",
       "options": ["La energía solar se ha abaratado, pero su expansión depende también de resolver el almacenamiento.", "La energía solar no funciona de noche, por lo que no es útil.", "Los combustibles importados dejarán de usarse en pocos años."],
       "answer": 0,
+      "hint": "La idea principal abarca todo el texto, no un solo dato. Observa qué plantea el inicio, qué matiz introduce el conector del medio y qué concluye la última oración.",
       "explanation": "El texto plantea un avance (menor costo) y una limitación (intermitencia y almacenamiento costoso), y concluye que la expansión depende de ambos factores. Las demás opciones generalizan o agregan información que el texto no sostiene.",
       "difficulty": "media"
     },
@@ -17,6 +18,7 @@
       "text": "En el texto, la expresión «No obstante» introduce una relación de:",
       "options": ["Causa", "Ejemplo", "Contraste"],
       "answer": 2,
+      "hint": "Compara la oración que sigue al conector con la anterior: ¿la explica, la ilustra o la matiza? Apóyate en la tabla de conectores de la lección.",
       "explanation": "«No obstante» anuncia una idea que se opone a la anterior: después de mencionar las ventajas del abaratamiento, introduce una limitación. Es un conector de contraste, equivalente a «sin embargo».",
       "difficulty": "facil"
     },
@@ -27,6 +29,7 @@
       "text": "¿Qué se puede inferir del texto?",
       "options": ["Las baterías actuales ya son baratas y abundantes.", "Los especialistas rechazan la energía solar por su costo.", "Sin sistemas de almacenamiento, la energía solar no puede cubrir la demanda cuando no hay sol."],
       "answer": 2,
+      "hint": "Una inferencia se apoya en pistas del texto: relaciona lo que dice sobre la noche y los días nublados con la necesidad que se menciona enseguida.",
       "explanation": "Si la fuente no produce de noche ni en días nublados y requiere almacenamiento, se infiere que sin él no puede abastecer la demanda en esos momentos. Las otras opciones contradicen el texto o afirman lo que no dice.",
       "difficulty": "media"
     },
@@ -37,6 +40,7 @@
       "text": "En el texto, la palabra «intermitencia» significa:",
       "options": ["Producirse con interrupciones", "Ser costoso de instalar", "Contaminar el ambiente"],
       "answer": 0,
+      "hint": "Deduce el sentido por contexto: lee la aclaración entre rayas que sigue a la palabra y sustitúyela por cada opción para ver cuál conserva el sentido.",
       "explanation": "El propio texto lo aclara con el guion: «no produce energía de noche ni en días nublados». Intermitencia es producirse con interrupciones. Se deduce por contexto.",
       "difficulty": "facil"
     },
@@ -47,6 +51,7 @@
       "text": "La afirmación «los libros impresos están condenados a desaparecer» es:",
       "options": ["Un dato estadístico", "Una opinión que generaliza sin sustento suficiente", "Una definición"],
       "answer": 1,
+      "hint": "Pregúntate si la frase se puede comprobar o si es una valoración. Observa la expresión que la precede y si el dato del 62 % basta para sostenerla.",
       "explanation": "El dato (62 %) solo muestra una preferencia de lectura; el autor concluye algo mucho mayor (la desaparición de los libros) sin evidencia: es una opinión. La marca «sin duda» refuerza su carácter valorativo.",
       "difficulty": "media"
     },
@@ -57,6 +62,7 @@
       "text": "La oración «Quienes todavía los compran son simples nostálgicos» incurre en una falacia de tipo:",
       "options": ["Descalificación de las personas en lugar de refutar el argumento (ad hominem)", "Falsa causa", "Falso dilema"],
       "answer": 0,
+      "hint": "Fíjate en qué ataca la oración: ¿responde a las razones de quienes compran libros o se ocupa de cómo son esas personas? Repasa la tabla de falacias.",
       "explanation": "En lugar de dar razones, el autor etiqueta de «nostálgicos» a quienes piensan distinto, es decir, ataca a las personas y no al argumento: ad hominem.",
       "difficulty": "media"
     },
@@ -67,6 +73,7 @@
       "text": "¿Cuál es la tesis del autor?",
       "options": ["Los exámenes finales producen estrés.", "La universidad debería eliminar los exámenes finales.", "Los exámenes castigan únicamente a los flojos."],
       "answer": 1,
+      "hint": "La tesis es lo que el autor defiende en conjunto, no una de sus razones. Busca el verbo con el que se posiciona al inicio del texto.",
       "explanation": "La tesis es la postura que se defiende: «la universidad elimine los exámenes finales». Las otras opciones son razones o datos que la apoyan.",
       "difficulty": "facil"
     },
@@ -77,6 +84,7 @@
       "text": "¿Cuál es el argumento más débil del texto?",
       "options": ["El 70 % de los encuestados duerme menos de cinco horas.", "Los exámenes finales generan estrés excesivo.", "Sus amigos que no estudian siempre reprueban."],
       "answer": 2,
+      "hint": "Evalúa la suficiencia de cada razón: revisa qué evidencia la respalda y si permite generalizar. Recuerda la falacia de generalización apresurada.",
       "explanation": "Se apoya en una experiencia anecdótica (unos amigos) y generaliza a todos los exámenes (generalización apresurada); además, no tiene relación directa con la tesis. Los demás argumentos usan datos o razones pertinentes.",
       "difficulty": "media"
     },
@@ -87,6 +95,7 @@
       "text": "En el texto, la expresión «Por último» sirve para:",
       "options": ["Introducir el último argumento de una serie ordenada", "Expresar causa", "Dar un ejemplo"],
       "answer": 0,
+      "hint": "Mira la secuencia que arma el autor con «Primero» y «Segundo»: ¿qué papel cumple el tercer marcador dentro de esa enumeración?",
       "explanation": "«Primero», «Segundo» y «Por último» son conectores de orden: enumeran los argumentos y «Por último» presenta el tercero y final.",
       "difficulty": "facil"
     },
@@ -97,6 +106,7 @@
       "text": "¿Qué tipo de texto es el fragmento anterior?",
       "options": ["Ensayo", "Reseña", "Convocatoria"],
       "answer": 1,
+      "hint": "Observa si el fragmento solo cuenta de qué trata la obra o si además la juzga. Busca adjetivos valorativos y lo que se dice al final.",
       "explanation": "Resume la obra y además emite un juicio de valor («final apresurado», «lectura imprescindible»). Resumir y valorar es lo característico de una reseña.",
       "difficulty": "facil"
     },
@@ -107,6 +117,7 @@
       "text": "¿Qué tipo de texto es y cómo se organiza su información?",
       "options": ["Ensayo; con la tesis al final", "Cuento; con nudo y desenlace", "Nota informativa; con lo más importante al inicio (pirámide invertida)"],
       "answer": 2,
+      "hint": "Comprueba qué preguntas básicas (qué, quién, cuándo, dónde) responde la primera oración y qué tipo de datos quedan para el final.",
       "explanation": "El primer párrafo responde qué, quién, cuándo, dónde y cuánto, y los detalles posteriores son secundarios: es una nota informativa con estructura de pirámide invertida.",
       "difficulty": "facil"
     },
@@ -117,6 +128,7 @@
       "text": "¿Cuál de los siguientes equipos sería excluido del concurso?",
       "options": ["Un equipo de 3 integrantes registrado el 14 de noviembre", "Un equipo de 5 integrantes con promedio mínimo de 8.0", "Un equipo de 4 integrantes, uno de los cuales es de otra facultad"],
       "answer": 2,
+      "hint": "Lee con lupa los requisitos y las prohibiciones y revisa uno por uno a cada equipo: basta que falle una sola condición para quedar fuera.",
       "explanation": "La convocatoria prohíbe equipos con integrantes de otras facultades. Los demás equipos cumplen el tamaño, el promedio y las fechas de registro (el 14 de noviembre aún está dentro del plazo).",
       "difficulty": "media"
     },
@@ -127,6 +139,7 @@
       "text": "¿Cuál es la tesis del autor?",
       "options": ["La urgencia con que consumimos noticias empobrece nuestra capacidad de análisis.", "Las discusiones públicas se resuelven con frases ingeniosas.", "Hay que ver menos televisión."],
       "answer": 0,
+      "hint": "La tesis suele anunciarse con un verbo de postura en primera persona; distingue esa oración de los ejemplos y de la conclusión que la apoyan.",
       "explanation": "La tesis está introducida por «Sostengo que…»: la urgencia al consumir noticias empobrece el análisis. La observación sobre las discusiones públicas es un argumento que la apoya.",
       "difficulty": "media"
     },
@@ -136,6 +149,7 @@
       "text": "En un artículo de investigación, ¿en qué sección se presentan los hallazgos obtenidos del estudio?",
       "options": ["Resultados", "Introducción", "Método"],
       "answer": 0,
+      "hint": "Recuerda la estructura de un artículo de investigación y qué hace cada sección: plantear el problema, describir el procedimiento, mostrar lo obtenido o interpretarlo.",
       "explanation": "La sección de Resultados expone los datos y hallazgos. La Introducción plantea el problema, el Método describe cómo se hizo el estudio y la Discusión interpreta los resultados.",
       "difficulty": "facil"
     },
@@ -146,6 +160,7 @@
       "text": "¿Qué tipo de narrador tiene el texto?",
       "options": ["Narrador en primera persona, que es la protagonista", "Narrador en segunda persona, que se dirige a Marta", "Narrador en tercera persona, que conoce lo que siente el personaje"],
       "answer": 2,
+      "hint": "Fíjate en la persona gramatical de los verbos (abrió, supo, recorrió) y en si quien narra tiene acceso a lo que el personaje percibe por dentro.",
       "explanation": "El narrador usa la tercera persona («Marta abrió», «supo») y conoce los pensamientos del personaje («supo que algo no estaba bien»), por lo que es un narrador externo omnisciente.",
       "difficulty": "media"
     },
@@ -155,6 +170,7 @@
       "text": "¿En qué se diferencia una reseña de un resumen?",
       "options": ["La reseña solo contiene los datos de la ficha de la obra", "La reseña, además de sintetizar el contenido, incluye una valoración crítica", "La reseña no describe el contenido de la obra"],
       "answer": 1,
+      "hint": "Compara el propósito de ambos textos: uno solo condensa el contenido; ¿qué hace el otro con la obra además de describirla?",
       "explanation": "El resumen únicamente condensa; la reseña condensa y además valora la obra (la recomienda o la critica).",
       "difficulty": "facil"
     },
@@ -165,6 +181,7 @@
       "text": "¿Qué acompaña a cada técnica de estudio en el libro reseñado?",
       "options": ["Un experimento que explica por qué funciona", "Un ejercicio práctico para resolver en casa", "Un testimonio de estudiantes exitosos"],
       "answer": 0,
+      "hint": "Pregunta de identificar: localiza la oración que habla de la mayor virtud del libro y lee con atención qué se dice de cada técnica.",
       "explanation": "El texto dice que cada técnica «se acompaña de un experimento que explica por qué funciona». Los ejercicios y los testimonios no se mencionan.",
       "difficulty": "facil"
     },
@@ -175,6 +192,7 @@
       "text": "En el texto, «Sin embargo» introduce:",
       "options": ["Una consecuencia directa de lo dicho antes", "Una limitación que se presenta después de un elogio", "Un ejemplo que refuerza la virtud del libro"],
       "answer": 1,
+      "hint": "Analiza qué dice la oración anterior al conector y qué dice la siguiente: ¿siguen la misma línea de valoración o cambian de signo?",
       "explanation": "Antes se destaca la virtud del libro y después, con «Sin embargo», se señala una carencia: es un conector de contraste.",
       "difficulty": "media"
     },
@@ -185,6 +203,7 @@
       "text": "¿Para qué menciona el reseñista la poca atención a los estudiantes que trabajan?",
       "options": ["Para desaconsejar por completo la lectura del libro", "Para resumir el contenido del último capítulo", "Para valorar críticamente la obra señalando un límite de su aplicabilidad"],
       "answer": 2,
+      "hint": "Pregunta de evaluar: piensa qué papel tiene ese comentario en un texto que resume y valora, y fíjate en cómo cierra el reseñista su juicio.",
       "explanation": "La reseña combina descripción y juicio. Esa observación es una crítica puntual: el propio texto concluye que el libro sigue siendo útil.",
       "difficulty": "dificil"
     },
@@ -195,6 +214,7 @@
       "text": "¿Cómo se formaron los dos grupos del estudio?",
       "options": ["Al azar", "Según el promedio previo de cada estudiante", "Por elección de los propios participantes"],
       "answer": 0,
+      "hint": "Es un dato explícito: relee la oración que presenta a los 80 participantes y cómo se repartieron entre las dos condiciones.",
       "explanation": "El texto indica que los 80 estudiantes fueron «divididos al azar» en dos grupos.",
       "difficulty": "facil"
     },
@@ -205,6 +225,7 @@
       "text": "Cuando el texto dice que «se requieren estudios con muestras mayores», significa que:",
       "options": ["Los 80 participantes fueron demasiados para sacar conclusiones", "Convendría repetir el estudio con más participantes para confirmar el resultado", "Los resultados obtenidos son falsos"],
       "answer": 1,
+      "hint": "Interpreta la frase según su lugar en el texto: es una reserva que los autores añaden tras su conclusión. ¿Qué sugiere para investigaciones futuras?",
       "explanation": "Una muestra pequeña limita la generalización; los autores piden confirmar con más personas y más asignaturas.",
       "difficulty": "media"
     },
@@ -215,6 +236,7 @@
       "text": "¿Cuál de las siguientes afirmaciones está respaldada por el texto?",
       "options": ["La práctica espaciada garantiza mejores calificaciones en cualquier asignatura", "Estudiar cuatro horas seguidas es perjudicial para la memoria", "Con las mismas horas, distribuir el estudio mejoró la retención a dos semanas en este grupo"],
       "answer": 2,
+      "hint": "Elige la afirmación que no generaliza más allá de los datos: revisa quiénes participaron, qué se comparó y cuándo se midió.",
       "explanation": "Las otras dos opciones generalizan más allá de lo que mostró el estudio (una asignatura, una prueba, dos semanas).",
       "difficulty": "dificil"
     },
@@ -225,6 +247,7 @@
       "text": "¿En qué horarios se registraron los picos más altos de partículas?",
       "options": ["De 7:00 a 9:00 y de 18:00 a 20:00", "De 12:00 a 14:00", "Durante toda la madrugada"],
       "answer": 0,
+      "hint": "Dato explícito: busca la oración que menciona los picos de concentración y lee qué horarios la acompañan.",
       "explanation": "El texto lo indica de forma explícita: los picos coincidieron con las horas de mayor tráfico, de 7:00 a 9:00 y de 18:00 a 20:00.",
       "difficulty": "facil"
     },
@@ -235,6 +258,7 @@
       "text": "Cuando los autores «no descartan la influencia de la actividad industrial», quieren decir que:",
       "options": ["La industria es la causa principal del problema", "La industria es una posible causa adicional que todavía no se ha comprobado", "La industria no tiene ninguna relación con la contaminación"],
       "answer": 1,
+      "hint": "Interpreta la doble negación: «no descartar» no equivale a afirmar. Fíjate también en qué factor señalan los autores como el principal.",
       "explanation": "No descartar es dejar abierta una posibilidad. Los autores atribuyen la diferencia «principalmente» al tráfico.",
       "difficulty": "media"
     },
@@ -245,6 +269,7 @@
       "text": "¿Qué dato del texto respalda mejor la explicación de que el tráfico influye en la contaminación?",
       "options": ["Hay cinco estaciones de monitoreo en la ciudad", "El límite de la norma local es de 12 µg/m³", "Los picos coinciden con las horas de mayor tráfico"],
       "answer": 2,
+      "hint": "Evalúa la pertinencia: un dato respalda una explicación cuando conecta directamente la causa propuesta con el efecto observado.",
       "explanation": "Que los picos ocurran justo en las horas de más circulación vincula el fenómeno con el tráfico. Los otros datos no lo relacionan con esa causa.",
       "difficulty": "dificil"
     },
@@ -255,6 +280,7 @@
       "text": "¿A quiénes se recomienda sobre todo el libro?",
       "options": ["A quienes buscan una introducción histórica", "A especialistas en aprendizaje automático", "A quienes desean conocer productos comerciales"],
       "answer": 0,
+      "hint": "Información explícita: en una reseña la recomendación suele ir al cierre. Relee la última oración.",
       "explanation": "La última oración del texto lo dice: «se recomienda sobre todo a quienes buscan una introducción histórica».",
       "difficulty": "facil"
     },
@@ -265,6 +291,7 @@
       "text": "¿Qué se entiende por «carecen del análisis crítico que distingue a los primeros»?",
       "options": ["Que los primeros capítulos no tienen análisis", "Que los últimos capítulos son menos analíticos que los primeros", "Que todo el libro carece de análisis"],
       "answer": 1,
+      "hint": "Ubica el sujeto de «carecen» y a qué se refiere «los primeros»: la frase compara dos partes de la obra.",
       "explanation": "La frase compara las dos partes: el análisis crítico es lo que distingue a los capítulos iniciales y falta en los finales.",
       "difficulty": "media"
     },
@@ -275,6 +302,7 @@
       "text": "¿Cuál es la postura general del reseñista?",
       "options": ["Rechaza la obra por su falta de rigor", "Describe la obra sin emitir ningún juicio", "Valora en conjunto la obra, pero señala una debilidad en su parte final"],
       "answer": 2,
+      "hint": "Para la postura general pondera todo el texto: los elogios, el conector que introduce la crítica y la recomendación final.",
       "explanation": "Elogia la claridad y el recorrido histórico y critica los capítulos finales; por eso la valoración es positiva pero con reservas.",
       "difficulty": "dificil"
     },
@@ -285,6 +313,7 @@
       "text": "¿Qué porcentaje de quienes consumen tres o más bebidas con cafeína al día duerme menos de siete horas?",
       "options": ["73 %", "58 %", "312 %"],
       "answer": 0,
+      "hint": "Hay varias cifras en los resultados: distingue la que describe a todos los participantes de la que corresponde al subgrupo por el que se pregunta.",
       "explanation": "El texto señala que entre los consumidores de tres o más bebidas con cafeína el porcentaje «ascendió a 73 %». El 58 % corresponde a todos los participantes.",
       "difficulty": "facil"
     },
@@ -295,6 +324,7 @@
       "text": "¿Qué se puede inferir de los resultados?",
       "options": ["La cafeína es la única causa del sueño insuficiente", "Un mayor consumo de cafeína se asocia con dormir menos", "El teléfono no influye en el sueño"],
       "answer": 1,
+      "hint": "Una inferencia válida no dice más que los datos. Revisa qué grupos compara el estudio y desconfía de los absolutos.",
       "explanation": "Los datos muestran una asociación (58 % frente a 73 %). Las otras opciones afirman causas exclusivas que el texto no establece.",
       "difficulty": "media"
     },
@@ -305,6 +335,7 @@
       "text": "¿Qué limitación tiene concluir, con estos datos, que la cafeína causa el sueño corto?",
       "options": ["La muestra es de solo 20 estudiantes", "Las tres universidades son privadas", "El estudio solo describe porcentajes y no controla otras variables"],
       "answer": 2,
+      "hint": "Evalúa la solidez del razonamiento: relee el Método y piensa qué tipo de análisis permitiría afirmar una causa. Contrasta también cada opción con los datos de la muestra.",
       "explanation": "La estadística descriptiva solo resume lo observado; no demuestra causas. La muestra es de 312 estudiantes y las universidades son públicas.",
       "difficulty": "dificil"
     },
@@ -315,6 +346,7 @@
       "text": "¿Qué hacía el abuelo cada domingo?",
       "options": ["Daba cuerda al reloj descompuesto mientras contaba historias de su pueblo", "Llevaba el reloj a reparar", "Regalaba historias a sus vecinos"],
       "answer": 0,
+      "hint": "Pregunta de identificar: relee la segunda oración del cuento, donde se describe el ritual dominical del abuelo.",
       "explanation": "El texto lo dice: sacaba el reloj, le daba cuerda y lo dejaba sobre la mesa mientras contaba historias de su pueblo.",
       "difficulty": "facil"
     },
@@ -325,6 +357,7 @@
       "text": "¿Qué significa «no daba cuerda al aparato, sino a sus recuerdos»?",
       "options": ["Que el reloj se descomponía por los recuerdos", "Que el ritual mantenía vivos los recuerdos del abuelo", "Que el abuelo olvidaba las historias"],
       "answer": 1,
+      "hint": "Es lenguaje figurado: la frase no habla del mecanismo. Piensa qué representa el ritual del domingo y qué compartía el abuelo mientras lo hacía.",
       "explanation": "Es una imagen figurada: la cuerda simboliza avivar la memoria, no el mecanismo del reloj.",
       "difficulty": "media"
     },
@@ -335,6 +368,7 @@
       "text": "¿Qué tipo de narrador tiene el cuento?",
       "options": ["Narrador omnisciente en tercera persona", "Narrador testigo que no participa en la historia", "Narrador en primera persona: un adulto que recuerda su infancia"],
       "answer": 2,
+      "hint": "Fíjate en los pronombres de quien cuenta la historia y en los dos momentos de su vida que el texto contrapone.",
       "explanation": "Se usan verbos y pronombres como «mi abuelo», «yo», «comprendo»: el protagonista cuenta lo vivido.",
       "difficulty": "dificil"
     },
@@ -345,6 +379,7 @@
       "text": "¿Qué hizo Lucía al ver que el tren se alejaba?",
       "options": ["Se sentó en la banca y respiró hondo", "Corrió detrás del tren", "Llamó a alguien para que la esperara"],
       "answer": 0,
+      "hint": "Es un dato explícito: localiza la oración que sigue a la llegada de Lucía y revisa qué hace después de dejar la maleta.",
       "explanation": "El texto indica que, en lugar de maldecir, «se sentó en la banca vacía y respiró hondo».",
       "difficulty": "facil"
     },
@@ -355,6 +390,7 @@
       "text": "¿Por qué sonríe Lucía al final?",
       "options": ["Porque logra alcanzar el último tren", "Porque descubre una sensación de libertad al no tener horarios ni a nadie esperándola", "Porque el viento le gusta más que el tren"],
       "answer": 1,
+      "hint": "Interpreta el final a partir de la oración anterior: ¿qué cambia en su vida esa noche? La imagen de la puerta te orienta.",
       "explanation": "La sonrisa se relaciona con «por primera vez, nadie la esperaba» y con la imagen de la puerta abierta: la libertad.",
       "difficulty": "media"
     },
@@ -365,6 +401,7 @@
       "text": "¿Qué actitud muestra Lucía ante el contratiempo y cómo se sabe?",
       "options": ["Enojo: deja la maleta en el suelo", "Angustia: corre tras horarios ajenos", "Serenidad: no maldice, respira hondo y sonríe"],
       "answer": 2,
+      "hint": "La actitud de un personaje se deduce de sus acciones: fíjate en lo que Lucía hace y en lo que decide no hacer tras el contratiempo.",
       "explanation": "Las acciones del personaje (no maldecir, respirar, sonreír) revelan calma. Dejar la maleta no expresa enojo.",
       "difficulty": "dificil"
     },
@@ -375,6 +412,7 @@
       "text": "¿Cuál es la tesis del texto?",
       "options": ["La lectura no aísla: amplía el círculo de compañías", "Leer es un acto necesariamente solitario", "Los autobuses son el mejor lugar para leer"],
       "answer": 0,
+      "hint": "La primera oración plantea una idea común que luego se matiza. Ubica dónde el autor se posiciona en primera persona y qué defiende ahí.",
       "explanation": "La tesis se anuncia con «sostengo que la lectura no aísla, sino que amplía el círculo de nuestras compañías».",
       "difficulty": "facil"
     },
@@ -385,6 +423,7 @@
       "text": "«Lleva consigo una multitud invisible» significa que el lector:",
       "options": ["Viaja siempre entre mucha gente", "Está acompañado por los autores y personajes de lo que lee", "Imagina que no hay nadie a su alrededor"],
       "answer": 1,
+      "hint": "Interpreta la metáfora según la idea que ilustra, no en sentido literal: relaciónala con lo que, según el inicio, hace quien lee.",
       "explanation": "Es una metáfora: las voces del libro lo acompañan aunque no se vean.",
       "difficulty": "media"
     },
@@ -395,6 +434,7 @@
       "text": "¿Qué función cumple el ejemplo de quien lee en un autobús repleto?",
       "options": ["Presentar un dato estadístico", "Contradecir lo dicho al inicio", "Ilustrar la tesis con una imagen concreta"],
       "answer": 2,
+      "hint": "Pregunta de evaluar: relaciona el ejemplo con la tesis enunciada justo antes y pregúntate qué le aporta.",
       "explanation": "El ejemplo muestra cómo alguien aparentemente solo está «acompañado» al leer; sirve para apoyar la tesis.",
       "difficulty": "dificil"
     },
@@ -405,6 +445,7 @@
       "text": "Según el texto, ¿qué ignora quien recorre la ciudad en coche?",
       "options": ["Los detalles de las calles, como a qué huele la panadería de la calle lateral", "El tiempo que tarda en llegar a su destino", "Los nombres de las avenidas"],
       "answer": 0,
+      "hint": "Información explícita: relee la segunda oración, que contrapone lo que el conductor sabe con lo que desconoce.",
       "explanation": "El texto dice que quien va en coche «sabe cuánto tarda en llegar» y conoce las avenidas, pero ignora detalles como el olor de la panadería.",
       "difficulty": "facil"
     },
@@ -415,6 +456,7 @@
       "text": "¿Qué quiere decir «la ciudad no se atraviesa: se lee»?",
       "options": ["Que conviene leer libros mientras se camina", "Que hay que observarla con atención, como quien lee un texto", "Que las ciudades están escritas en letreros"],
       "answer": 1,
+      "hint": "Lenguaje figurado: interpreta «leer» según la idea que ilustra, apoyándote en lo que, según el autor, nos obliga a hacer el caminar.",
       "explanation": "La lectura es una metáfora de la observación detallada.",
       "difficulty": "media"
     },
@@ -425,6 +467,7 @@
       "text": "¿Qué recurso argumentativo organiza el texto?",
       "options": ["La cita de especialistas en urbanismo", "La comparación de datos de tráfico", "El contraste entre recorrer la ciudad en coche y hacerlo a pie"],
       "answer": 2,
+      "hint": "Revisa qué apoyos aparecen de verdad en el texto (citas, cifras, comparaciones) y observa cómo se organiza la segunda oración.",
       "explanation": "Todo el texto opone al conductor (que solo conoce avenidas y tiempos) con quien camina (que ve los detalles).",
       "difficulty": "dificil"
     },
@@ -435,6 +478,7 @@
       "text": "¿Cómo sostenía Mateo el mapa?",
       "options": ["Al revés", "Con una sola mano", "Doblado en cuatro partes"],
       "answer": 0,
+      "hint": "Dato explícito: la respuesta está en la primera línea de diálogo, en el inciso del narrador.",
       "explanation": "El primer renglón dice que Mateo preguntaba «sosteniendo el mapa al revés».",
       "difficulty": "facil"
     },
@@ -445,6 +489,7 @@
       "text": "¿Por qué Inés responde «Claro» aunque no reconocía los árboles?",
       "options": ["Porque conocía perfectamente el camino", "Para disimular que no sabía dónde estaban", "Porque quería burlarse de Mateo"],
       "answer": 1,
+      "hint": "Contrasta lo que Inés dice con lo que el narrador revela que ella sabía: la diferencia entre ambas cosas explica su respuesta.",
       "explanation": "El narrador aclara que ella no reconocía nada: su respuesta es una pose de seguridad.",
       "difficulty": "media"
     },
@@ -455,6 +500,7 @@
       "text": "¿Qué revelan los diálogos y las acciones sobre los personajes?",
       "options": ["Que Mateo es más experimentado que Inés", "Que los dos conocían bien la zona", "Que ambos aparentan seguridad por orgullo y no admiten que están perdidos"],
       "answer": 2,
+      "hint": "Las acciones y los diálogos revelan a los personajes: relee el comentario del narrador sobre ambos y su reacción al ver la luz.",
       "explanation": "El narrador lo dice: «ninguno quiso admitir que estaban perdidos; ambos fingían una seguridad».",
       "difficulty": "dificil"
     },
@@ -465,6 +511,7 @@
       "text": "¿Hasta qué fecha se reciben las solicitudes?",
       "options": ["Hasta el 21 de febrero", "Hasta el 3 de febrero", "Hasta el 6 de marzo"],
       "answer": 0,
+      "hint": "Hay varias fechas en la convocatoria; identifica a qué parte del proceso corresponde cada una antes de responder.",
       "explanation": "Las solicitudes se reciben «del 3 al 21 de febrero». El 6 de marzo es la fecha de publicación de resultados.",
       "difficulty": "facil"
     },
@@ -475,6 +522,7 @@
       "text": "¿Cuál de los siguientes estudiantes sería excluido de la convocatoria?",
       "options": ["Quien con promedio de 9.0 y 60 % de créditos entrega todo el 10 de febrero", "Quien con promedio de 8.7 entrega su expediente sin constancia de idioma", "Quien con promedio de 8.5 y 50 % de créditos entrega todo el 21 de febrero"],
       "answer": 1,
+      "hint": "Haz una lista de las condiciones (promedio, créditos, periodo y documentos) y revisa a cada estudiante contra todas; ojo con los casos límite.",
       "explanation": "No se aceptan expedientes incompletos: falta un documento exigido. Los otros dos casos cumplen requisitos y plazo.",
       "difficulty": "media"
     },
@@ -485,6 +533,7 @@
       "text": "¿Con qué propósito se redactó el texto?",
       "options": ["Informar los resultados de un proceso de selección", "Narrar la experiencia de un estudiante en el extranjero", "Invitar a participar y establecer requisitos, fechas y condiciones"],
       "answer": 2,
+      "hint": "Identifica el tipo de texto por su encabezado y sus partes; luego pregúntate qué espera el emisor que haga el lector.",
       "explanation": "Es una convocatoria: convoca, señala a quién va dirigida, qué documentos entregar, cuándo y dónde.",
       "difficulty": "dificil"
     },
@@ -495,6 +544,7 @@
       "text": "¿Cuántos kilómetros de carril confinado tiene la primera etapa?",
       "options": ["12 kilómetros", "30 kilómetros", "85 kilómetros"],
       "answer": 0,
+      "hint": "La nota ofrece varias cifras; asocia cada número con lo que mide antes de elegir.",
       "explanation": "El texto señala 12 kilómetros de carril confinado; 30 son los puntos de estacionamiento y 85 los millones de pesos.",
       "difficulty": "facil"
     },
@@ -505,6 +555,7 @@
       "text": "¿Qué se puede inferir de que las organizaciones ciclistas pidan más cruces seguros?",
       "options": ["Que rechazan la construcción de la ciclovía", "Que consideran insuficiente la seguridad en las intersecciones", "Que ya no habrá una segunda etapa"],
       "answer": 1,
+      "hint": "Una petición suele señalar una carencia: pregúntate qué consideran mejorable esas organizaciones, sin atribuirles más de lo que expresan.",
       "explanation": "La petición implica que, en su opinión, la seguridad en los cruces actuales es insuficiente.",
       "difficulty": "media"
     },
@@ -515,6 +566,7 @@
       "text": "¿Por qué el texto es una nota informativa?",
       "options": ["Argumenta una postura personal con una tesis y una conclusión", "Invita a la población a participar en un proceso", "Informa un hecho reciente de forma objetiva, con datos y declaraciones, y pone lo más importante al inicio"],
       "answer": 2,
+      "hint": "Repasa los rasgos de la nota informativa: qué contiene la primera oración, si hay opiniones del redactor y a quién se atribuyen las declaraciones.",
       "explanation": "Presenta qué, quién, cuándo y cuánto, con tono objetivo y estructura de pirámide invertida.",
       "difficulty": "dificil"
     },
@@ -525,6 +577,7 @@
       "text": "¿Cuántos carteles puede enviar cada participante?",
       "options": ["Uno solo", "Hasta tres", "Los que desee, si son originales"],
       "answer": 0,
+      "hint": "Dato explícito: busca la oración que indica qué y en qué formato debe enviar cada participante.",
       "explanation": "El texto señala que cada participante enviará «un solo cartel original».",
       "difficulty": "facil"
     },
@@ -535,6 +588,7 @@
       "text": "¿Quién NO podría participar en el concurso?",
       "options": ["Una persona de 25 años que vive en el municipio", "Una persona de 27 años que vive en el municipio", "Una persona de 15 años que vive en el municipio"],
       "answer": 1,
+      "hint": "Comprueba el rango de edad y la residencia que exige la convocatoria; fíjate en si los extremos del rango están incluidos.",
       "explanation": "El rango es de 15 a 25 años. Una persona de 27 años queda fuera aunque resida en el municipio.",
       "difficulty": "media"
     },
@@ -545,6 +599,7 @@
       "text": "¿Qué función cumple el último enunciado del texto?",
       "options": ["Establecer el monto de los premios", "Definir quiénes pueden participar", "Informar quién evaluará los trabajos y cuándo se conocerá el fallo"],
       "answer": 2,
+      "hint": "Relee la última oración e identifica qué datos aporta; compárala con el enunciado anterior, que trata otro aspecto del concurso.",
       "explanation": "Menciona la composición del jurado y la fecha de su fallo; el monto de los premios y los requisitos de edad se dan antes.",
       "difficulty": "dificil"
     },
@@ -555,6 +610,7 @@
       "text": "De acuerdo con la empresa, ¿cuál fue la causa de la falla?",
       "options": ["La sobrecarga de un transformador por las altas temperaturas", "Un accidente de tránsito en la zona oriente", "Una tormenta eléctrica"],
       "answer": 0,
+      "hint": "La pregunta atribuye la causa a una fuente concreta: busca la frase que cita a la empresa.",
       "explanation": "La empresa suministradora atribuyó el corte a la sobrecarga de un transformador debido al calor.",
       "difficulty": "facil"
     },
@@ -565,6 +621,7 @@
       "text": "«El servicio se restableció gradualmente» significa que:",
       "options": ["Se restableció de golpe en toda la zona", "No volvió a todos los hogares al mismo tiempo, sino poco a poco", "Nunca se restableció por completo"],
       "answer": 1,
+      "hint": "Deduce el sentido de «gradualmente» por el contexto: compara la hora en que comenzó a restablecerse con la hora en que todo estaba normalizado.",
       "explanation": "El texto agrega que empezó a las 21:00 y a las 23:30 estaba normalizado en toda la zona.",
       "difficulty": "media"
     },
@@ -575,6 +632,7 @@
       "text": "¿Con qué propósito incluye la nota la recomendación de Protección Civil?",
       "options": ["Explicar por qué ocurrió la falla", "Informar cuántos hogares se quedaron sin luz", "Prevenir daños en los aparatos cuando regrese la corriente"],
       "answer": 2,
+      "hint": "Evalúa la función de ese enunciado dentro de la nota: lee completa la recomendación, incluida la parte que expresa su finalidad.",
       "explanation": "La propia recomendación da el fin: desconectar aparatos sensibles «para evitar daños al regresar la corriente».",
       "difficulty": "dificil"
     },
@@ -585,6 +643,7 @@
       "text": "¿En qué horario se recibirán las donaciones?",
       "options": ["De 10:00 a 14:00 horas", "De 9:00 a 15:00 horas", "De 8:00 a 12:00 horas"],
       "answer": 0,
+      "hint": "Dato explícito: localiza la primera oración, donde se indican los días, el horario y el lugar de la campaña.",
       "explanation": "El horario indicado es de 10:00 a 14:00 horas, los días 12 y 13 de mayo.",
       "difficulty": "facil"
     },
@@ -595,6 +654,7 @@
       "text": "¿Cuál de las siguientes personas podría donar?",
       "options": ["Una persona de 45 años que se hizo un tatuaje hace seis meses", "Una persona de 30 años, de 65 kg, sana y que desayunó", "Una persona de 25 años con síntomas de gripe"],
       "answer": 1,
+      "hint": "Revisa a cada persona contra los requisitos y también contra las restricciones: alguien puede cumplir la edad y aun así quedar fuera.",
       "explanation": "Cumple todos los requisitos. Las otras dos personas entran en las restricciones: tatuaje reciente y síntomas de gripe.",
       "difficulty": "media"
     },
@@ -605,6 +665,7 @@
       "text": "¿Por qué el texto enumera requisitos y restricciones?",
       "options": ["Para convencer a la gente de que dar sangre es peligroso", "Para explicar cómo se almacena la sangre", "Para que los interesados verifiquen si pueden donar antes de acudir"],
       "answer": 2,
+      "hint": "Considera el propósito de una convocatoria y qué utilidad tienen para el lector las condiciones que establece.",
       "explanation": "Es una convocatoria: precisa quién puede participar y quién no, de modo que cada lector evalúe su caso.",
       "difficulty": "dificil"
     }
