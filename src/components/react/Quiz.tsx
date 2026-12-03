@@ -3,6 +3,7 @@ import { useStore } from '@nanostores/react';
 import { progress, recordExam } from '@/lib/progress';
 import { emitPracticeFinished } from '@/lib/practice-events';
 import CodeBlock from './CodeBlock';
+import HintToggle from './HintToggle';
 import RichText from './RichText';
 import { useShortcuts } from './useShortcuts';
 import { attemptsLeft, neededToPass, score, shuffle, type Question, type ScoreResult, MAX_ATTEMPTS_PER_HOUR } from '@/lib/scoring';
@@ -15,8 +16,13 @@ interface Props {
   graded?: boolean;
   /** use only N random questions per attempt */
   limit?: number;
-  /** called after each submission (used by the práctica mixta to record results) */
-  onFinish?: (questions: Question[], result: ScoreResult, answers: Record<string, number | undefined>) => void;
+  /** called after each submission (used by the práctica mixta to record results); `hintedIds`: answered with the hint */
+  onFinish?: (
+    questions: Question[],
+    result: ScoreResult,
+    answers: Record<string, number | undefined>,
+    hintedIds: string[],
+  ) => void;
 }
 
 const LETTERS = ['A', 'B', 'C'];
@@ -26,6 +32,8 @@ export default function Quiz({ sectionKey, title, questions, graded = true, limi
   const [run, setRun] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<ScoreResult | null>(null);
+  // practice only: questions whose hint (or lesson link) was used before submitting
+  const [hinted, setHinted] = useState<Record<string, true>>({});
   // deterministic on first render (avoids hydration mismatch); shuffled after mount and on every retry
   const [ordered, setOrdered] = useState<Question[]>(() => (limit ? questions.slice(0, limit) : questions));
 
@@ -37,6 +45,7 @@ export default function Quiz({ sectionKey, title, questions, graded = true, limi
   const record = p.exams[sectionKey];
   const left = attemptsLeft(record?.attempts ?? []);
   const answered = Object.keys(answers).length;
+  const hintedCount = ordered.filter((q) => hinted[q.id]).length;
 
   // Atajos: 1–4 responden la pregunta activa (la primera sin contestar). Solo mientras el quiz está a la vista,
   // para no contestar por accidente al leer la lección.
@@ -78,7 +87,7 @@ export default function Quiz({ sectionKey, title, questions, graded = true, limi
   function submit() {
     const r = score(ordered, answers);
     setResult(r);
-    onFinish?.(ordered, r, answers);
+    onFinish?.(ordered, r, answers, ordered.filter((q) => hinted[q.id]).map((q) => q.id));
     if (!graded) emitPracticeFinished({ sectionKey, correct: r.correct, total: r.total, passed: r.passed });
     if (graded) {
       const rightIds = ordered.filter((q) => !r.wrongIds.includes(q.id)).map((q) => q.id);
@@ -90,6 +99,7 @@ export default function Quiz({ sectionKey, title, questions, graded = true, limi
 
   function retry() {
     setAnswers({});
+    setHinted({});
     setResult(null);
     setRun((n) => n + 1);
   }
@@ -117,6 +127,11 @@ export default function Quiz({ sectionKey, title, questions, graded = true, limi
         >
           {result.passed ? '¡Aprobado!' : 'No superado'} ({result.correct}/{result.total}, necesitas {result.needed}).{' '}
           {graded && result.wrongIds.length > 0 && 'Las preguntas en rojo son las que fallaste; quedaron en tu Tabla de errores.'}
+          {!graded && hintedCount > 0 && (
+            <span className="block text-xs font-normal text-[color:var(--muted)]">
+              Usaste la pista en {hintedCount} {hintedCount === 1 ? 'pregunta' : 'preguntas'}: un acierto con pista no cuenta como dominado.
+            </span>
+          )}
         </div>
       )}
 
@@ -145,6 +160,9 @@ export default function Quiz({ sectionKey, title, questions, graded = true, limi
               )}
               {q.code && (
                 <CodeBlock code={q.code} lang={q.codeLang} />
+              )}
+              {!graded && !result && (
+                <HintToggle hint={q.hint} lesson={q.lesson} onUse={() => setHinted((h) => (h[q.id] ? h : { ...h, [q.id]: true }))} />
               )}
               <div className="mt-4 space-y-2">
                 {q.options.map((opt, oi) => {
@@ -175,6 +193,11 @@ export default function Quiz({ sectionKey, title, questions, graded = true, limi
               </div>
               {result && (
                 <p className="mt-3 rounded-lg bg-[color:var(--line)]/40 p-3 text-sm">
+                  {hinted[q.id] && (
+                    <span className="mr-2 inline-flex items-center rounded-full border border-[color:var(--line)] px-2 py-0.5 align-middle text-xs text-[color:var(--muted)]">
+                      💡 con pista
+                    </span>
+                  )}
                   <strong>{wrong ? 'Incorrecta.' : 'Correcta.'} Respuesta: {LETTERS[q.answer]}.</strong> <RichText>{q.explanation}</RichText>
                 </p>
               )}

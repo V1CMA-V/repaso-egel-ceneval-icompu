@@ -6,12 +6,16 @@ const HOUR = 3_600_000;
 
 export interface Question {
   id: string;
+  /** lesson id, e.g. "software/datos/02-complejidad-ordenamiento-busqueda" */
+  lesson?: string;
   text: string;
   passage?: string;
   code?: string;
   codeLang?: CodeLang;
   options: string[];
   answer: number;
+  /** what to look at, without giving the answer away (shown only in practice) */
+  hint?: string;
   explanation: string;
 }
 

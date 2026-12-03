@@ -24,6 +24,8 @@ export interface ErrorRecord {
   /** options picked when missing it, most recent last (max 5) */
   picks?: number[];
   cause?: ErrorCause;
+  /** added by a correct answer given with the hint (low severity: one clean hit when due clears it) */
+  hinted?: boolean;
 }
 
 /** Question as served to the Tabla de errores (bank entry with area/section derived from its lesson). */
@@ -72,6 +74,8 @@ function calendarDaysBetween(from: number, to: number): number {
  * A miss adds to `count`, resets the hits and schedules a review tomorrow.
  * A correct answer counts only when the review is due (at most once per day): it schedules the next review further away and,
  * after HITS_TO_CLEAR hits on distinct days, clears the error.
+ * A correct answer given with the hint (`hintedIds`) is not mastery and never counts as a hit: a question already in the
+ * table stays untouched; one that was not is added as a low-severity error (review tomorrow, one clean hit clears it).
  */
 export function applyErrors(
   prev: Record<string, ErrorRecord>,
@@ -79,15 +83,18 @@ export function applyErrors(
   rightIds: string[],
   now: number,
   picks: Record<string, number | undefined> = {},
+  hintedIds: string[] = [],
 ): Record<string, ErrorRecord> {
   const errors = { ...prev };
   const today = dayKey(now);
+  const hinted = new Set(hintedIds);
   for (const id of wrongIds) {
     const e = errors[id];
     const pick = picks[id];
     const prevPicks = e?.picks ?? [];
     const rest: Partial<ErrorRecord> = { ...e };
     delete rest.hitDay;
+    delete rest.hinted;
     errors[id] = {
       ...rest,
       count: (e?.count ?? 0) + 1,
@@ -99,6 +106,10 @@ export function applyErrors(
   }
   for (const id of rightIds) {
     const e = errors[id];
+    if (hinted.has(id)) {
+      if (!e) errors[id] = { count: 1, last: now, hits: HITS_TO_CLEAR - 1, due: startOfDayIn(now, reviewDays(0)), hinted: true };
+      continue;
+    }
     // Only a hit when the review is due counts: right after seeing the solution, the answer is still fresh.
     if (!e || e.hitDay === today || !isDue(e, now)) continue;
     const hits = (e.hits ?? 0) + 1;

@@ -55,13 +55,15 @@ export default function PracticeMixta() {
     setRun({ id: Date.now(), questions: sample(pool, count) });
   }
 
-  // `answers` (option picked per question id) is passed by Quiz as a third argument.
-  function onFinish(qs: Question[], r: ScoreResult, answers: Record<string, number | undefined> = {}) {
+  // `answers`: option picked per question id; `hintedIds`: answered with the hint open (a hit with hint is not mastery).
+  function onFinish(qs: Question[], r: ScoreResult, answers: Record<string, number | undefined> = {}, hintedIds: string[] = []) {
+    const hinted = new Set(hintedIds);
     const areas: Record<string, { correct: number; total: number }> = {};
     const bySection: Record<string, { correct: number; total: number }> = {};
     for (const q of qs) {
       const bq = byId.get(q.id);
-      const ok = !r.wrongIds.includes(q.id);
+      // with the hint it counts in the total but not as correct, so the termómetro is not inflated
+      const ok = !r.wrongIds.includes(q.id) && !hinted.has(q.id);
       const s = (areas[bq?.area ?? 'otros'] ??= { correct: 0, total: 0 });
       s.total++;
       if (ok) s.correct++;
@@ -79,6 +81,7 @@ export default function PracticeMixta() {
       picks,
       // Rounds of only my errors are harder on purpose: they would understate the termómetro.
       onlyErrors ? {} : bySection,
+      hintedIds,
     );
   }
 

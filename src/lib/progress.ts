@@ -150,13 +150,17 @@ export function recordExam(
 const sectionResults = (bySection: Record<string, AreaScore>, at: number, source: ResultSource): ResultEntry[] =>
   Object.entries(bySection).map(([section, s]) => ({ at, section, correct: s.correct, total: s.total, source }));
 
-/** `bySection`: score per subárea for the termómetro; omit it for rounds that should not count (e.g. only errors). */
+/**
+ * `bySection`: score per subárea for the termómetro; omit it for rounds that should not count (e.g. only errors).
+ * `hintedIds`: questions answered with the hint open (a correct one is not mastery, see applyErrors).
+ */
 export function recordPractice(
   areas: Record<string, AreaScore>,
   wrongIds: string[],
   rightIds: string[],
   picks: Picks = {},
   bySection: Record<string, AreaScore> = {},
+  hintedIds: string[] = [],
 ) {
   const p = progress.get();
   const now = Date.now();
@@ -169,7 +173,7 @@ export function recordPractice(
     ...p,
     practice,
     results: appendResults(p.results, sectionResults(bySection, now, 'practice')),
-    errors: applyErrors(p.errors, wrongIds, rightIds, now, picks),
+    errors: applyErrors(p.errors, wrongIds, rightIds, now, picks, hintedIds),
   });
 }
 
@@ -203,11 +207,11 @@ export function togglePlanTask(id: string) {
   progress.set({ ...p, planDone });
 }
 
-/** Retry of a question from the Tabla de errores itself. */
-export function retryError(id: string, chosen: number, correct: boolean) {
+/** Retry of a question from the Tabla de errores itself. A correct answer with the hint does not count towards clearing it. */
+export function retryError(id: string, chosen: number, correct: boolean, hinted = false) {
   const p = progress.get();
   const errors = correct
-    ? applyErrors(p.errors, [], [id], Date.now())
+    ? applyErrors(p.errors, [], [id], Date.now(), {}, hinted ? [id] : [])
     : applyErrors(p.errors, [id], [], Date.now(), { [id]: chosen });
   progress.set({ ...p, errors });
 }

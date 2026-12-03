@@ -3,6 +3,7 @@ import { useStore } from '@nanostores/react';
 import { progress, retryError, setErrorCause } from '@/lib/progress';
 import { ERROR_CAUSES, isDue, type ErrorCause, type ErrorQuestion, type ErrorRecord, type LessonTips } from '@/lib/errors';
 import CodeBlock from './CodeBlock';
+import HintToggle from './HintToggle';
 import RichText from './RichText';
 
 const LETTERS = ['A', 'B', 'C'];
@@ -19,6 +20,8 @@ interface Attempt {
   chosen: number;
   question: ErrorQuestion;
   before: ErrorRecord | undefined;
+  /** answered with the hint (or lesson link) used: a correct answer then does not count */
+  hinted: boolean;
 }
 
 function formatDate(ts: number) {
@@ -55,6 +58,7 @@ export default function ErrorRetry({ question, tips }: { question: ErrorQuestion
   const rec = p.errors[question.id];
   const [open, setOpen] = useState(false);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
+  const [hintUsed, setHintUsed] = useState(false);
 
   // after a correct answer the record may be gone: fall back to the snapshot
   const shownRec = rec ?? attempt?.before;
@@ -66,8 +70,13 @@ export default function ErrorRetry({ question, tips }: { question: ErrorQuestion
   function pick(idx: number) {
     if (attempt) return;
     const before = progress.get().errors[q.id];
-    setAttempt({ chosen: idx, question: q, before });
-    retryError(q.id, idx, idx === q.answer);
+    setAttempt({ chosen: idx, question: q, before, hinted: hintUsed });
+    retryError(q.id, idx, idx === q.answer, hintUsed);
+  }
+
+  function retry() {
+    setAttempt(null);
+    setHintUsed(false);
   }
 
   const correct = attempt ? attempt.chosen === q.answer : false;
@@ -90,6 +99,9 @@ export default function ErrorRetry({ question, tips }: { question: ErrorQuestion
           {shownRec.cause && (
             <span className="rounded-full border border-[color:var(--line)] px-2 py-0.5">{ERROR_CAUSES[shownRec.cause]}</span>
           )}
+          {shownRec.hinted && (
+            <span className="rounded-full border border-[color:var(--line)] px-2 py-0.5">💡 Acertada con pista</span>
+          )}
           <span className={due ? 'font-semibold text-accent' : ''}>
             {due ? 'Repaso pendiente' : `Próximo repaso: ${formatDate(shownRec.due!)}`}
           </span>
@@ -105,6 +117,9 @@ export default function ErrorRetry({ question, tips }: { question: ErrorQuestion
           )}
           {q.code && (
             <CodeBlock code={q.code} lang={q.codeLang} className="mb-2" />
+          )}
+          {!attempt && (
+            <HintToggle hint={q.hint} lesson={q.lesson} lessonTitle={tips?.title} onUse={() => setHintUsed(true)} />
           )}
 
           <div className="mt-3 space-y-2">
@@ -148,6 +163,11 @@ export default function ErrorRetry({ question, tips }: { question: ErrorQuestion
                   {correct ? 'Correcta.' : 'Incorrecta.'} Respuesta: {LETTERS[q.answer]}.
                   {cleared && ' ¡Quitada de la tabla!'}
                 </p>
+                {correct && attempt.hinted && (
+                  <p className="mt-1 text-xs text-[color:var(--muted)]">
+                    💡 Correcto, pero con pista: no cuenta para sacarla de la tabla. Reinténtala sin pista en tu próximo repaso.
+                  </p>
+                )}
                 <p className="mt-1"><RichText>{q.explanation}</RichText></p>
                 {prevPicks.length > 0 && (
                   <p className="mt-2 text-xs text-[color:var(--muted)]">Antes elegiste: {prevPicks.join(', ')}</p>
@@ -200,7 +220,7 @@ export default function ErrorRetry({ question, tips }: { question: ErrorQuestion
               {!cleared && (
                 <button
                   type="button"
-                  onClick={() => setAttempt(null)}
+                  onClick={retry}
                   className="mt-4 rounded-lg bg-accent px-4 py-2 text-sm font-bold text-white"
                 >
                   Reintentar

@@ -26,6 +26,8 @@ export const questionSchema = z.object({
   // el examen real usa reactivos de opción múltiple con tres opciones (guía EGEL Plus ICOMPU)
   options: z.array(z.string()).length(3),
   answer: z.number().int().min(0).max(2),
+  /** pista: a qué fijarse, sin revelar la respuesta */
+  hint: z.string().optional(),
   explanation: z.string(),
   difficulty: z.enum(['facil', 'media', 'dificil']).default('media'),
 });

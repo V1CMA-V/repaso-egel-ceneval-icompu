@@ -116,6 +116,49 @@ describe('applyErrors: aciertos', () => {
   });
 });
 
+describe('applyErrors: aciertos con pista', () => {
+  const missed = (d: number) => applyErrors({}, ['q1'], [], at(d), { q1: 1 });
+
+  it('una pregunta nueva acertada con pista entra como error leve: repaso mañana y un acierto limpio la saca', () => {
+    const r = applyErrors({}, [], ['q1'], at(10, 18), {}, ['q1']);
+    expect(r.q1).toEqual({ count: 1, last: at(10, 18), hits: HITS_TO_CLEAR - 1, due: midnight(11), hinted: true });
+    expect(isDue(r.q1, at(10, 23))).toBe(false);
+    expect(applyErrors(r, [], ['q1'], at(11)).q1).toBeUndefined();
+  });
+
+  it('con pista no suma acierto ni la saca de la tabla aunque toque repaso', () => {
+    const m = missed(10);
+    expect(applyErrors(m, [], ['q1'], at(11), {}, ['q1'])).toEqual(m);
+    const once = applyErrors(m, [], ['q1'], at(11));
+    expect(applyErrors(once, [], ['q1'], at(14), {}, ['q1'])).toEqual(once);
+  });
+
+  it('acertar con pista otra vez no la reprograma', () => {
+    const r = applyErrors({}, [], ['q1'], at(10), {}, ['q1']);
+    expect(applyErrors(r, [], ['q1'], at(12), {}, ['q1'])).toEqual(r);
+  });
+
+  it('un fallo posterior la convierte en error normal (sin la marca de pista)', () => {
+    const r = applyErrors({}, [], ['q1'], at(10), {}, ['q1']);
+    const miss = applyErrors(r, ['q1'], [], at(11), { q1: 2 });
+    expect(miss.q1).toMatchObject({ count: 2, hits: 0, due: midnight(12), picks: [2] });
+    expect('hinted' in miss.q1).toBe(false);
+  });
+
+  it('fallar con pista cuenta como fallo normal', () => {
+    const r = applyErrors({}, ['q1'], [], at(10), { q1: 0 }, ['q1']);
+    expect(r.q1).toEqual({ count: 1, last: at(10), hits: 0, due: midnight(11), picks: [0] });
+  });
+
+  it('solo afecta a las preguntas con pista', () => {
+    const prev = { ...missed(1), q2: applyErrors({}, ['q2'], [], at(1)).q2 };
+    const r = applyErrors(prev, [], ['q1', 'q2', 'q3'], at(5), {}, ['q2', 'q3']);
+    expect(r.q1.hits).toBe(1);
+    expect(r.q2).toEqual(prev.q2);
+    expect(r.q3).toMatchObject({ hinted: true, hits: HITS_TO_CLEAR - 1 });
+  });
+});
+
 describe('nextReviewLabel', () => {
   const rec = (due?: number): ErrorRecord => ({ count: 1, last: at(1), due });
 
