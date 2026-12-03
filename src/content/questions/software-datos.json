@@ -68,6 +68,7 @@
       "lesson": "software/datos/02-complejidad-ordenamiento-busqueda",
       "text": "¿Cuál es la complejidad temporal del siguiente fragmento de pseudocódigo?",
       "code": "para i desde 1 hasta n:\n    para j desde 1 hasta i:\n        hacer_algo()",
+      "codeLang": "pseudocodigo",
       "options": ["O(n)", "O(n log n)", "O(n²)"],
       "answer": 2,
       "explanation": "La instrucción interna se ejecuta 1 + 2 + … + n = n(n+1)/2 veces, que es O(n²). Aunque el ciclo interno depende de i, el orden de crecimiento sigue siendo cuadrático.",
@@ -78,6 +79,7 @@
       "lesson": "software/datos/02-complejidad-ordenamiento-busqueda",
       "text": "¿Cuál es la complejidad del siguiente ciclo?",
       "code": "i = 1\nmientras i < n:\n    i = i * 2",
+      "codeLang": "pseudocodigo",
       "options": ["O(n)", "O(log n)", "O(n²)"],
       "answer": 1,
       "explanation": "El contador se duplica en cada vuelta, así que llega a n en log₂(n) iteraciones. Cuando el contador se multiplica o divide por una constante, la complejidad es logarítmica.",
@@ -129,10 +131,44 @@
       "difficulty": "media"
     },
     {
+      "id": "sw-dat-0208",
+      "lesson": "software/datos/02-complejidad-ordenamiento-busqueda",
+      "text": "Al buscar 5 en el arreglo ordenado [1, 3, 5], la siguiente búsqueda binaria devuelve -1. ¿En qué línea está el error?",
+      "code": "def busqueda_binaria(a, x):\n    izq, der = 0, len(a) - 1\n    while izq < der:\n        medio = (izq + der) // 2\n        if a[medio] == x:\n            return medio\n        elif a[medio] < x:\n            izq = medio + 1\n        else:\n            der = medio - 1\n    return -1",
+      "codeLang": "python",
+      "options": ["Línea 4: el medio debe calcularse como (izq + der + 1) // 2", "Línea 3: la condición debe ser izq <= der", "Línea 8: debe ser izq = medio en lugar de medio + 1"],
+      "answer": 1,
+      "explanation": "Con izq < der el ciclo termina cuando queda un solo candidato (izq == der) sin revisarlo; en el ejemplo izq y der llegan a 2 y nunca se compara a[2]. Redondear el medio hacia arriba no cambia la condición de paro (el ejemplo sigue devolviendo -1), y usar izq = medio puede provocar un ciclo infinito.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-dat-0209",
+      "lesson": "software/datos/02-complejidad-ordenamiento-busqueda",
+      "text": "El siguiente pseudocódigo realiza una sola pasada del ordenamiento de burbuja (j toma los valores 0, 1, 2 y 3). ¿Qué imprime?",
+      "code": "A = [5, 1, 4, 2, 8]\nn = 5\npara j desde 0 hasta n - 2:\n    si A[j] > A[j + 1]:\n        intercambiar(A[j], A[j + 1])\nimprimir A",
+      "codeLang": "pseudocodigo",
+      "options": ["[1, 2, 4, 5, 8]", "[1, 5, 4, 2, 8]", "[1, 4, 2, 5, 8]"],
+      "answer": 2,
+      "explanation": "En una pasada el 5 se intercambia con 1, con 4 y con 2 hasta quedar junto al 8: [1, 4, 2, 5, 8]. Una pasada solo garantiza que el mayor quede al final; el arreglo totalmente ordenado requiere más pasadas, y [1, 5, 4, 2, 8] equivale a detenerse tras la primera comparación.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-dat-0210",
+      "lesson": "software/datos/02-complejidad-ordenamiento-busqueda",
+      "text": "¿Qué instrucción completa correctamente el siguiente ordenamiento por inserción?",
+      "code": "static void insercion(int[] a) {\n    for (int i = 1; i < a.length; i++) {\n        int clave = a[i];\n        int j = i - 1;\n        while (j >= 0 && a[j] > clave) {\n            a[j + 1] = a[j];\n            j--;\n        }\n        ____;\n    }\n}",
+      "codeLang": "java",
+      "options": ["a[j + 1] = clave", "a[j] = clave", "a[i] = clave"],
+      "answer": 0,
+      "explanation": "El while desplaza a la derecha los mayores que clave y se detiene en el primer a[j] <= clave (o en j = -1), así que el hueco libre es j + 1. Escribir en a[j] sobrescribe un elemento ya acomodado, y a[i] deja la clave donde estaba.",
+      "difficulty": "media"
+    },
+    {
       "id": "sw-dat-0301",
       "lesson": "software/datos/03-recursion-tecnicas-grafos",
       "text": "Se define la siguiente función recursiva y se invoca f(5). ¿Qué ocurre?",
       "code": "f(n):\n    devolver n * f(n - 1)",
+      "codeLang": "pseudocodigo",
       "options": ["Devuelve 120", "Se produce un desbordamiento de pila porque no tiene caso base", "Devuelve 0"],
       "answer": 1,
       "explanation": "Toda recursión necesita un caso base que la detenga. Sin él, la función se llama indefinidamente hasta agotar la pila de llamadas (stack overflow). Para factorial, el caso base sería n ≤ 1.",
@@ -476,10 +512,44 @@
       "difficulty": "media"
     },
     {
+      "id": "sw-dat-0408",
+      "lesson": "software/datos/04-sql",
+      "text": "Dada la tabla ventas que se muestra en los comentarios, ¿qué devuelve la consulta?",
+      "code": "-- ventas(vendedor, monto):\n-- (Ana, 100), (Luis, 50), (Ana, 200), (Eva, 300), (Luis, 120)\n\nSELECT vendedor, SUM(monto) AS total\nFROM ventas\nWHERE monto > 60\nGROUP BY vendedor\nHAVING SUM(monto) > 150;",
+      "codeLang": "sql",
+      "options": ["Ana 300, Luis 170 y Eva 300", "Ana 300 y Eva 300", "Ana 300, Luis 120 y Eva 300"],
+      "answer": 1,
+      "explanation": "WHERE descarta primero la fila (Luis, 50); al agrupar, Luis suma 120, que no pasa el HAVING (> 150), y solo quedan Ana y Eva con 300. Incluir a Luis con 170 es ignorar que WHERE filtra filas antes de GROUP BY.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-dat-0409",
+      "lesson": "software/datos/04-sql",
+      "text": "La siguiente consulta produce un error en un motor que sigue el estándar SQL. ¿En qué línea está el error?",
+      "code": "SELECT depto, nombre, AVG(salario)\nFROM empleados\nWHERE activo = 1\nGROUP BY depto;",
+      "codeLang": "sql",
+      "options": ["Línea 3: WHERE no puede usarse en una consulta con GROUP BY", "Línea 4: GROUP BY debe incluir también la columna salario", "Línea 1: nombre no está en el GROUP BY ni dentro de una agregación"],
+      "answer": 2,
+      "explanation": "Toda columna del SELECT que no esté dentro de una función de agregación debe aparecer en el GROUP BY; cada departamento tiene muchos nombres y el motor no sabe cuál mostrar. WHERE sí se permite junto con GROUP BY (filtra filas antes de agrupar), y salario no necesita agruparse porque va dentro de AVG.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-dat-0410",
+      "lesson": "software/datos/04-sql",
+      "text": "Con los datos de los comentarios, se quiere obtener solo a Beto, el único alumno sin inscripciones. ¿Qué completa correctamente la consulta?",
+      "code": "-- alumnos(id, nombre): (1, Ana), (2, Beto), (3, Caro)\n-- inscripciones(alumno_id, materia): (1, BD), (1, Redes), (3, BD)\n\nSELECT a.nombre\nFROM alumnos a\n____ inscripciones i ON i.alumno_id = a.id\nWHERE i.alumno_id IS NULL;",
+      "codeLang": "sql",
+      "options": ["LEFT JOIN", "INNER JOIN", "RIGHT JOIN"],
+      "answer": 0,
+      "explanation": "LEFT JOIN conserva a todos los alumnos y rellena con NULL a quien no tiene inscripción; el filtro IS NULL deja solo a Beto. Con INNER JOIN Beto desaparece antes del filtro y la consulta no devuelve filas; RIGHT JOIN conserva las inscripciones, que siempre tienen alumno.",
+      "difficulty": "facil"
+    },
+    {
       "id": "sw-dat-0307",
       "lesson": "software/datos/03-recursion-tecnicas-grafos",
       "text": "Analice el siguiente fragmento, aplicado a la matriz de distancias D de un grafo con n vértices. ¿A qué algoritmo corresponde?",
       "code": "para k = 1 hasta n\n  para i = 1 hasta n\n    para j = 1 hasta n\n      D[i][j] = min(D[i][j], D[i][k] + D[k][j])",
+      "codeLang": "pseudocodigo",
       "options": ["Bellman-Ford", "Floyd-Warshall", "Dijkstra"],
       "answer": 1,
       "explanation": "Floyd-Warshall calcula los caminos mínimos entre todos los pares probando cada vértice k como intermedio; los tres ciclos anidados dan O(n³). Bellman-Ford relaja aristas desde un solo origen y Dijkstra usa una cola de prioridad desde un origen.",
@@ -553,6 +623,39 @@
       "difficulty": "facil"
     },
     {
+      "id": "sw-dat-0314",
+      "lesson": "software/datos/03-recursion-tecnicas-grafos",
+      "text": "¿Qué valor devuelve f(7) según el siguiente pseudocódigo?",
+      "code": "f(n):\n    si n <= 1:\n        devolver 1\n    devolver n * f(n - 2)",
+      "codeLang": "pseudocodigo",
+      "options": ["5040", "35", "105"],
+      "answer": 2,
+      "explanation": "La recursión baja de dos en dos: f(7) = 7 · f(5) = 7 · 5 · f(3) = 7 · 5 · 3 · f(1) = 105, porque f(1) es el caso base y devuelve 1. 5040 es 7!, que resultaría de restar 1 en lugar de 2.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-dat-0315",
+      "lesson": "software/datos/03-recursion-tecnicas-grafos",
+      "text": "Se invoca suma(5) con la siguiente función en C. ¿Qué ocurre?",
+      "code": "int suma(int n) {\n    if (n == 0)\n        return 0;\n    return n + suma(n - 2);\n}",
+      "codeLang": "c",
+      "options": ["Devuelve 9, es decir, 5 + 3 + 1", "Se desborda la pila: con n impar nunca se llega a n == 0", "Devuelve 15, es decir, 5 + 4 + 3 + 2 + 1"],
+      "answer": 1,
+      "explanation": "Las llamadas son suma(5), suma(3), suma(1), suma(-1), suma(-3)…: el argumento salta el 0 y el caso base nunca se cumple, así que la recursión no termina (stack overflow). Para obtener 9 el caso base debería ser n <= 0.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-dat-0316",
+      "lesson": "software/datos/03-recursion-tecnicas-grafos",
+      "text": "¿Qué imprime el siguiente recorrido en Python sobre el grafo dirigido dado por listas de adyacencia?",
+      "code": "from collections import deque\nadj = {\"A\": [\"D\", \"B\"], \"B\": [\"E\"], \"C\": [\"F\"],\n       \"D\": [\"C\", \"E\"], \"E\": [\"F\"], \"F\": []}\ncola = deque([\"A\"])\nvisitado = {\"A\"}\nwhile cola:\n    v = cola.popleft()\n    print(v, end=\" \")\n    for w in adj[v]:\n        if w not in visitado:\n            visitado.add(w)\n            cola.append(w)",
+      "codeLang": "python",
+      "options": ["A D B C E F", "A D C F E B", "A B D C E F"],
+      "answer": 0,
+      "explanation": "Es un BFS: usa una cola y visita por niveles respetando el orden de las listas: A; luego D y B; luego C y E (descubiertos desde D); al final F. A D C F E B es el orden de un DFS, que baja por una rama antes de retroceder.",
+      "difficulty": "media"
+    },
+    {
       "id": "sw-dat-0108",
       "lesson": "software/datos/01-estructuras-de-datos",
       "text": "En un árbol binario de búsqueda, el recorrido ______ entrega las claves en orden ascendente.",
@@ -560,6 +663,39 @@
       "answer": 2,
       "explanation": "Inorden visita subárbol izquierdo, raíz y subárbol derecho; como en un ABB todo lo de la izquierda es menor y todo lo de la derecha mayor, el resultado sale ordenado. Preorden pone la raíz primero y postorden al final.",
       "difficulty": "facil"
+    },
+    {
+      "id": "sw-dat-0109",
+      "lesson": "software/datos/01-estructuras-de-datos",
+      "text": "¿Qué imprime el siguiente código en Python, que usa una cola (deque) y una pila (lista)?",
+      "code": "from collections import deque\ncola = deque()\npila = []\nfor x in [1, 2, 3, 4]:\n    cola.append(x)\n    pila.append(x)\ncola.popleft()\npila.pop()\nprint(cola[0], pila[-1])",
+      "codeLang": "python",
+      "options": ["2 3", "3 2", "1 3"],
+      "answer": 0,
+      "explanation": "La cola es FIFO: popleft() saca el 1 y el frente queda en 2. La pila es LIFO: pop() saca el 4 y el tope queda en 3. Responder 3 2 es invertir el comportamiento de ambas estructuras.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-dat-0110",
+      "lesson": "software/datos/01-estructuras-de-datos",
+      "text": "El siguiente método debe insertar un valor al inicio de una lista ligada simple. ¿Cuál es el error?",
+      "code": "class Lista {\n    Nodo cabeza;\n    void insertarInicio(int valor) {\n        Nodo nuevo = new Nodo(valor);\n        cabeza = nuevo;\n        nuevo.sig = cabeza;\n    }\n}",
+      "codeLang": "java",
+      "options": ["Falta recorrer la lista hasta el último nodo antes de enlazar el nuevo", "Las líneas 5 y 6 están invertidas: el nuevo nodo se apunta a sí mismo y se pierde la lista", "El nuevo nodo debe enlazarse con nuevo.sig = null antes de asignarlo a cabeza"],
+      "answer": 1,
+      "explanation": "Primero hay que enlazar el nuevo nodo con la cabeza actual (nuevo.sig = cabeza) y después moverla (cabeza = nuevo). En el orden mostrado, nuevo.sig apunta a sí mismo y el resto de la lista queda inaccesible. Recorrer hasta el final sería insertar al final, no al inicio (que es O(1)).",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-dat-0111",
+      "lesson": "software/datos/01-estructuras-de-datos",
+      "text": "La siguiente pila implementada con un arreglo en C inicia con tope = -1. ¿Qué instrucción completa correctamente la operación push?",
+      "code": "#define MAX 100\nint pila[MAX];\nint tope = -1;\n\nvoid push(int x) {\n    if (tope == MAX - 1) return;  /* pila llena */\n    ____;\n}\n\nint pop(void) {\n    return pila[tope--];\n}",
+      "codeLang": "c",
+      "options": ["pila[tope++] = x", "pila[tope] = x", "pila[++tope] = x"],
+      "answer": 2,
+      "explanation": "tope señala al último elemento guardado, así que primero se incrementa y luego se escribe: pila[++tope] = x, simétrico con pop (pila[tope--]). Con pila[tope++] = x el primer push escribiría en pila[-1], fuera del arreglo.",
+      "difficulty": "media"
     },
     {
       "id": "sw-dat-0509",
