@@ -662,6 +662,28 @@
       "difficulty": "facil"
     },
     {
+      "id": "sw-ing-0223",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "En el siguiente código, la Casa crea sus propias habitaciones y ninguna otra clase las recibe ni las conserva. ¿Qué relación UML existe entre Casa y Habitacion?",
+      "code": "class Casa {\n    private final List<Habitacion> habitaciones = new ArrayList<>();\n\n    Casa(int numHabitaciones) {\n        for (int i = 0; i < numHabitaciones; i++) {\n            habitaciones.add(new Habitacion(i + 1));\n        }\n    }\n}",
+      "codeLang": "java",
+      "options": ["Agregación (rombo vacío)", "Composición (rombo lleno)", "Dependencia (flecha punteada)"],
+      "answer": 1,
+      "explanation": "Las habitaciones se crean dentro de la Casa y viven solo mientras ella existe: si se destruye el todo, desaparecen las partes, así que es composición. Sería agregación si las habitaciones llegaran desde fuera y pudieran existir por separado.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0224",
+      "lesson": "software/ingenieria/02-requerimientos-uml",
+      "text": "¿Qué relación UML existe entre Reporte e Impresora según el siguiente código?",
+      "code": "class Reporte {\n    private String contenido;\n\n    void imprimir(Impresora impresora) {\n        impresora.enviar(contenido);\n    }\n}",
+      "codeLang": "java",
+      "options": ["Dependencia (flecha punteada)", "Agregación (rombo vacío)", "Herencia (triángulo vacío)"],
+      "answer": 0,
+      "explanation": "Reporte no guarda a Impresora como atributo: solo la recibe como parámetro y la usa durante la llamada. Ese uso temporal es una dependencia; para agregación tendría que conservarla como parte de su estado.",
+      "difficulty": "media"
+    },
+    {
       "id": "sw-ing-0310",
       "lesson": "software/ingenieria/03-arquitectura-patrones-solid",
       "text": "La autoridad fiscal cambia la forma de calcular la retención del ISR y una empresa modifica su sistema de nómina para cumplir con la nueva disposición. El sistema no tenía errores y los usuarios no pidieron mejoras. ¿Qué tipo de mantenimiento se realizó?",
@@ -726,6 +748,50 @@
       "answer": 2,
       "explanation": "Primero se hace el inventario de aplicaciones para elegir candidatas; después se reestructuran los documentos, se aplica ingeniería inversa para recuperar el diseño, se reestructuran el código y los datos, y al final la ingeniería directa reconstruye el sistema. No se puede empezar por los documentos sin saber qué sistemas se van a tratar.",
       "difficulty": "dificil"
+    },
+    {
+      "id": "sw-ing-0315",
+      "lesson": "software/ingenieria/03-arquitectura-patrones-solid",
+      "text": "Cada vez que el sistema soporta una figura nueva hay que editar el siguiente método y agregar otra rama. ¿Qué principio SOLID viola?",
+      "code": "class CalculadoraArea {\n    double area(Figura f) {\n        if (f.tipo.equals(\"circulo\")) {\n            return Math.PI * f.radio * f.radio;\n        } else if (f.tipo.equals(\"rectangulo\")) {\n            return f.ancho * f.alto;\n        } else if (f.tipo.equals(\"triangulo\")) {\n            return f.base * f.altura / 2;\n        }\n        throw new IllegalArgumentException(\"Figura desconocida\");\n    }\n}",
+      "codeLang": "java",
+      "options": ["Sustitución de Liskov", "Segregación de interfaces", "Abierto/cerrado"],
+      "answer": 2,
+      "explanation": "La clase no está cerrada a modificación: extenderla con una figura nueva obliga a cambiar su código. Se corrige con una interfaz Figura con un método area() que cada figura implementa.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0316",
+      "lesson": "software/ingenieria/03-arquitectura-patrones-solid",
+      "text": "Un método recibe un objeto Ave y llama a volar(); cuando se le pasa un Pinguino, el programa falla. ¿Qué principio SOLID viola el diseño?",
+      "code": "class Ave {\n    void volar() {\n        System.out.println(\"Volando\");\n    }\n}\n\nclass Pinguino extends Ave {\n    @Override\n    void volar() {\n        throw new UnsupportedOperationException(\"No puedo volar\");\n    }\n}",
+      "codeLang": "java",
+      "options": ["Sustitución de Liskov", "Abierto/cerrado", "Inversión de dependencias"],
+      "answer": 0,
+      "explanation": "La subclase Pinguino no puede sustituir a su superclase Ave sin romper el programa, que es justo lo que exige el principio de Liskov. Volar no debería ser un comportamiento de todas las aves.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0317",
+      "lesson": "software/ingenieria/03-arquitectura-patrones-solid",
+      "text": "¿Qué patrón de diseño implementa el siguiente código?",
+      "code": "public class Configuracion {\n    private static Configuracion instancia;\n\n    private Configuracion() { }\n\n    public static Configuracion getInstancia() {\n        if (instancia == null) {\n            instancia = new Configuracion();\n        }\n        return instancia;\n    }\n}",
+      "codeLang": "java",
+      "options": ["Factory", "Singleton", "Facade"],
+      "answer": 1,
+      "explanation": "El constructor privado impide crear objetos desde fuera, y getInstancia() siempre devuelve la misma instancia estática: es un Singleton. Una Factory crea objetos nuevos de distintas clases concretas.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-ing-0318",
+      "lesson": "software/ingenieria/03-arquitectura-patrones-solid",
+      "text": "¿Qué patrón de diseño implementa el siguiente código?",
+      "code": "class Canal {\n    private List<Suscriptor> suscriptores = new ArrayList<>();\n\n    void suscribir(Suscriptor s) {\n        suscriptores.add(s);\n    }\n\n    void publicarVideo(String titulo) {\n        for (Suscriptor s : suscriptores) {\n            s.notificar(titulo);\n        }\n    }\n}",
+      "codeLang": "java",
+      "options": ["Strategy", "Adapter", "Observer"],
+      "answer": 2,
+      "explanation": "Canal mantiene una lista de suscriptores y les avisa a todos cuando cambia su estado (publica un video): es el patrón Observer. Strategy intercambia un algoritmo y Adapter compatibiliza interfaces.",
+      "difficulty": "media"
     },
     {
       "id": "sw-ing-0408",
@@ -858,6 +924,50 @@
       "answer": 1,
       "explanation": "En una revisión formal los errores se señalan y registran, pero no se resuelven durante la reunión, que debe durar menos de dos horas. Además se revisa el producto, no al productor, por lo que evaluar al autor contradice las reglas.",
       "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0418",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "¿Cuál es la complejidad ciclomática V(G) del siguiente método?",
+      "code": "int calcularPrecio(int edad, boolean estudiante) {\n    int precio = 100;\n    if (edad < 12) {\n        precio = 50;\n    } else if (edad >= 65) {\n        precio = 60;\n    }\n    if (estudiante) {\n        precio = precio - 20;\n    }\n    return precio;\n}",
+      "codeLang": "java",
+      "options": ["3", "4", "5"],
+      "answer": 1,
+      "explanation": "Hay tres decisiones simples: edad < 12, edad >= 65 y estudiante. Con V(G) = decisiones + 1 resulta 3 + 1 = 4, así que hay 4 caminos independientes.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0419",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "¿Cuántos casos de prueba se necesitan como mínimo para lograr cobertura de ramas (decisiones) del siguiente algoritmo?",
+      "code": "funcion f(a, b):\n    si a > 0 entonces\n        x = 1\n    si no\n        x = 2\n    fin si\n    si b > 0 entonces\n        x = x * 10\n    fin si\n    devolver x",
+      "codeLang": "pseudocodigo",
+      "options": ["2", "3", "4"],
+      "answer": 0,
+      "explanation": "Cada decisión debe tomar su rama verdadera y su rama falsa al menos una vez: (a = 1, b = 1) cubre ambas verdaderas y (a = 0, b = 0) ambas falsas. 3 es V(G) (2 decisiones + 1) y 4 son todos los caminos posibles, más de lo que pide la cobertura de ramas.",
+      "difficulty": "dificil"
+    },
+    {
+      "id": "sw-ing-0420",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "El requisito dice que una persona es mayor de edad a partir de los 18 años. ¿Qué caso de prueba detecta el defecto de la función?",
+      "code": "def es_mayor_de_edad(edad):\n    if edad < 0:\n        raise ValueError(\"Edad invalida\")\n    if edad > 18:\n        return True\n    return False",
+      "codeLang": "python",
+      "options": ["edad = 17, resultado esperado False", "edad = 18, resultado esperado True", "edad = 30, resultado esperado True"],
+      "answer": 1,
+      "explanation": "La función usa > en lugar de >=, así que con 18 devuelve False cuando debería devolver True. Con 17 y con 30 el resultado es correcto, por eso solo el valor límite 18 revela el error.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-ing-0421",
+      "lesson": "software/ingenieria/04-pruebas-calidad",
+      "text": "El método sumar de Calculadora funciona correctamente, pero la siguiente prueba unitaria falla. ¿En qué línea está el error?",
+      "code": "public class CalculadoraTest {\n    @Test\n    public void sumaDosPositivos() {\n        Calculadora c = new Calculadora();\n        int resultado = c.sumar(2, 3);\n        assertEquals(6, resultado);\n    }\n}",
+      "codeLang": "java",
+      "options": ["Línea 4", "Línea 5", "Línea 6"],
+      "answer": 2,
+      "explanation": "La aserción de la línea 6 espera 6, pero 2 + 3 = 5: el defecto está en el valor esperado de la prueba, no en el código probado. Debe ser assertEquals(5, resultado).",
+      "difficulty": "facil"
     },
     {
       "id": "sw-ing-0510",
