@@ -1,3 +1,5 @@
+import type { CodeLang } from './code';
+
 export const PASS_RATIO = 0.7;
 export const MAX_ATTEMPTS_PER_HOUR = 5;
 const HOUR = 3_600_000;
@@ -7,6 +9,7 @@ export interface Question {
   text: string;
   passage?: string;
   code?: string;
+  codeLang?: CodeLang;
   options: string[];
   answer: number;
   explanation: string;

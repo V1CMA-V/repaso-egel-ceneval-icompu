@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { progress, retryError, setErrorCause } from '@/lib/progress';
 import { ERROR_CAUSES, isDue, type ErrorCause, type ErrorQuestion, type ErrorRecord, type LessonTips } from '@/lib/errors';
+import CodeBlock from './CodeBlock';
 import RichText from './RichText';
 
 const LETTERS = ['A', 'B', 'C'];
@@ -103,9 +104,7 @@ export default function ErrorRetry({ question, tips }: { question: ErrorQuestion
             </blockquote>
           )}
           {q.code && (
-            <pre className="mb-2 overflow-x-auto rounded-lg border border-[color:var(--line)] bg-black/20 p-3 text-sm">
-              <code>{q.code}</code>
-            </pre>
+            <CodeBlock code={q.code} lang={q.codeLang} className="mb-2" />
           )}
 
           <div className="mt-3 space-y-2">

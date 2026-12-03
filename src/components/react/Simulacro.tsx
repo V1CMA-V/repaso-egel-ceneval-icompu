@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { loadBank, type BankQuestion } from '@/lib/bank';
+import CodeBlock from './CodeBlock';
 import RichText from './RichText';
 import { useShortcuts } from './useShortcuts';
 import { AREAS } from '@/lib/curriculum';
@@ -209,9 +210,7 @@ export default function Simulacro() {
                   {q.passage && <blockquote className="mt-2 whitespace-pre-line border-l-4 border-accent pl-3 text-sm text-[color:var(--muted)]"><RichText>{q.passage}</RichText></blockquote>}
                   <p className="mt-2 font-display font-semibold"><RichText>{q.text}</RichText></p>
                   {q.code && (
-                    <pre className="mt-2 overflow-x-auto rounded-lg border border-[color:var(--line)] bg-black/20 p-3 text-sm">
-                      <code>{q.code}</code>
-                    </pre>
+                    <CodeBlock code={q.code} lang={q.codeLang} className="mt-2" />
                   )}
                   <ul className="mt-2 space-y-1 text-sm">
                     {q.options.map((o, oi) => (
@@ -305,9 +304,7 @@ export default function Simulacro() {
             <blockquote className="mt-3 whitespace-pre-line rounded-lg border-l-4 border-accent bg-[color:var(--line)]/30 p-3 text-sm leading-relaxed"><RichText>{q.passage}</RichText></blockquote>
           )}
           {q.code && (
-            <pre className="mt-3 overflow-x-auto rounded-lg border border-[color:var(--line)] bg-black/20 p-3 text-sm">
-              <code>{q.code}</code>
-            </pre>
+            <CodeBlock code={q.code} lang={q.codeLang} />
           )}
           <div className="mt-4 space-y-2">
             {q.options.map((opt, oi) => (

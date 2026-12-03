@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CODE_LANGS } from './lib/code';
 
 const lessons = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/lessons' }),
@@ -20,6 +21,8 @@ export const questionSchema = z.object({
   /** reading passage shown above the question (comprensión lectora) */
   passage: z.string().optional(),
   code: z.string().optional(),
+  /** language of `code`, shown as a label above the snippet */
+  codeLang: z.enum(CODE_LANGS).optional(),
   // el examen real usa reactivos de opción múltiple con tres opciones (guía EGEL Plus ICOMPU)
   options: z.array(z.string()).length(3),
   answer: z.number().int().min(0).max(2),

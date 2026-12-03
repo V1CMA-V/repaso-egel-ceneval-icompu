@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { progress, recordExam } from '@/lib/progress';
 import { emitPracticeFinished } from '@/lib/practice-events';
+import CodeBlock from './CodeBlock';
 import RichText from './RichText';
 import { useShortcuts } from './useShortcuts';
 import { attemptsLeft, neededToPass, score, shuffle, type Question, type ScoreResult, MAX_ATTEMPTS_PER_HOUR } from '@/lib/scoring';
@@ -143,9 +144,7 @@ export default function Quiz({ sectionKey, title, questions, graded = true, limi
                 </blockquote>
               )}
               {q.code && (
-                <pre className="mt-3 overflow-x-auto rounded-lg border border-[color:var(--line)] bg-black/20 p-3 text-sm">
-                  <code>{q.code}</code>
-                </pre>
+                <CodeBlock code={q.code} lang={q.codeLang} />
               )}
               <div className="mt-4 space-y-2">
                 {q.options.map((opt, oi) => {
