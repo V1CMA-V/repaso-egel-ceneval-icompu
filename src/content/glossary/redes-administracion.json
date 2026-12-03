@@ -1,0 +1,274 @@
+{
+  "terms": [
+    {
+      "id": "lease",
+      "term": "lease",
+      "definition": "Arrendamiento DHCP: tiempo durante el cual el servidor presta una dirección IP a un equipo; el cliente debe renovarlo antes de que expire."
+    },
+    {
+      "id": "puerta-de-enlace",
+      "term": "puerta de enlace",
+      "aliases": [
+        "gateway"
+      ],
+      "definition": "Router por el que un equipo envía el tráfico destinado a otras redes, como Internet.",
+      "note": "Si falla el gateway hay comunicación en la red local, pero no hacia otras redes."
+    },
+    {
+      "id": "apipa",
+      "term": "APIPA",
+      "definition": "Dirección 169.254.x.x que el equipo se asigna solo cuando no recibe respuesta de un servidor DHCP; únicamente sirve dentro de la red local."
+    },
+    {
+      "id": "cache-local",
+      "term": "caché local",
+      "definition": "Memoria temporal del propio equipo donde se guardan respuestas DNS recientes para no volver a consultarlas mientras su TTL siga vigente."
+    },
+    {
+      "id": "servidor-dns-recursivo",
+      "term": "servidor DNS recursivo",
+      "definition": "Servidor DNS que, en nombre del cliente, consulta a la raíz, al TLD y al servidor autoritativo hasta obtener la respuesta final."
+    },
+    {
+      "id": "tld",
+      "term": "TLD",
+      "definition": "Dominio de nivel superior: la última parte del nombre (.com, .mx, .org); sus servidores indican qué servidor autoritativo atiende cada dominio."
+    },
+    {
+      "id": "servidor-autoritativo",
+      "term": "servidor autoritativo",
+      "aliases": [
+        "autoritativo"
+      ],
+      "definition": "Servidor DNS que guarda los registros oficiales de un dominio y da la respuesta definitiva sobre él."
+    },
+    {
+      "id": "ttl",
+      "term": "TTL",
+      "definition": "Tiempo de vida (Time To Live). En DNS, cuánto se guarda una respuesta en caché; en IP, cuántos saltos puede dar un paquete antes de descartarse."
+    },
+    {
+      "id": "transferencia-de-zona",
+      "term": "transferencia de zona",
+      "aliases": [
+        "transferencias de zona"
+      ],
+      "definition": "Copia completa de los registros de un dominio desde un servidor DNS a otro secundario; por su tamaño usa TCP 53."
+    },
+    {
+      "id": "resolucion-de-nombres",
+      "term": "resolución de nombres",
+      "aliases": [
+        "resuelve nombres",
+        "resolver nombres"
+      ],
+      "definition": "Proceso de obtener la dirección IP que corresponde a un nombre de dominio; es la tarea del DNS."
+    },
+    {
+      "id": "ip-publica",
+      "term": "IP pública",
+      "definition": "Dirección única y enrutable en Internet, asignada por el proveedor; las privadas solo valen dentro de una red y requieren NAT para salir."
+    },
+    {
+      "id": "reenvio-de-puertos",
+      "term": "reenvío de puertos",
+      "definition": "Regla de NAT que dirige el tráfico que llega a un puerto de la IP pública hacia un equipo interno concreto, como un servidor web."
+    },
+    {
+      "id": "pat",
+      "term": "PAT",
+      "aliases": [
+        "NAT con sobrecarga",
+        "NAT overload"
+      ],
+      "definition": "Variante de NAT en la que muchas IP privadas salen con una sola IP pública, distinguidas por número de puerto.",
+      "note": "No confundir con NAT estático, que asocia una privada con una pública fija (1 a 1)."
+    },
+    {
+      "id": "segmentacion",
+      "term": "segmentación",
+      "definition": "Dividir una red en partes aisladas (VLAN, subredes, zonas) para reducir el broadcast, ordenar la administración y limitar el avance de un atacante.",
+      "note": "No confundir con la segmentación de memoria de los sistemas operativos."
+    },
+    {
+      "id": "troncal",
+      "term": "troncal",
+      "aliases": [
+        "trunk"
+      ],
+      "definition": "Enlace o puerto que transporta el tráfico de varias VLAN entre switches o hacia un router, etiquetando cada trama con 802.1Q.",
+      "note": "Un puerto de acceso pertenece a una sola VLAN; el troncal lleva varias."
+    },
+    {
+      "id": "8021q",
+      "term": "802.1Q",
+      "definition": "Estándar IEEE que agrega a cada trama una etiqueta con el número de VLAN para que pueda viajar por un enlace troncal."
+    },
+    {
+      "id": "router-on-a-stick",
+      "term": "router-on-a-stick",
+      "definition": "Router conectado al switch por un único enlace troncal, con una subinterfaz por VLAN, para enrutar el tráfico entre VLAN."
+    },
+    {
+      "id": "bucle-de-capa-2",
+      "term": "bucle de capa 2",
+      "definition": "Camino circular entre switches por el que las tramas giran sin fin y saturan la red; STP lo evita bloqueando enlaces redundantes."
+    },
+    {
+      "id": "puente-raiz",
+      "term": "puente raíz",
+      "aliases": [
+        "root bridge"
+      ],
+      "definition": "Switch que STP elige como referencia central; desde él se calculan los mejores caminos y se bloquean los enlaces redundantes."
+    },
+    {
+      "id": "acl",
+      "term": "ACL",
+      "aliases": [
+        "listas de acceso"
+      ],
+      "definition": "Lista de reglas de permitir o denegar tráfico en un router o switch; se evalúa de arriba abajo y termina con un «denegar todo» implícito."
+    },
+    {
+      "id": "redundancia",
+      "term": "redundancia",
+      "aliases": [
+        "redundante"
+      ],
+      "definition": "Duplicar enlaces, equipos o datos de respaldo para que el servicio siga funcionando si uno de ellos falla."
+    },
+    {
+      "id": "tolerancia-a-fallos",
+      "term": "tolerancia a fallos",
+      "definition": "Capacidad de un sistema o red de seguir funcionando aunque falle algún componente, gracias a la redundancia."
+    },
+    {
+      "id": "tabla-de-rutas",
+      "term": "tabla de rutas",
+      "definition": "Lista que guarda el router con las redes que conoce y la interfaz o el siguiente salto para llegar a cada una."
+    },
+    {
+      "id": "distancia-administrativa",
+      "term": "distancia administrativa",
+      "definition": "Valor que indica qué tan confiable es el origen de una ruta; si hay varias rutas a la misma red, gana la de menor valor.",
+      "note": "No es la métrica: la AD compara orígenes o protocolos; la métrica compara rutas de un mismo protocolo."
+    },
+    {
+      "id": "vector-distancia",
+      "term": "vector distancia",
+      "definition": "Tipo de protocolo de enrutamiento en el que cada router conoce la distancia y la dirección hacia cada red según lo que le anuncian sus vecinos (ej. RIP)."
+    },
+    {
+      "id": "estado-de-enlace",
+      "term": "estado de enlace",
+      "definition": "Tipo de protocolo de enrutamiento en el que cada router conoce el mapa completo de la red y calcula las mejores rutas con Dijkstra (ej. OSPF)."
+    },
+    {
+      "id": "dijkstra",
+      "term": "Dijkstra",
+      "definition": "Algoritmo que calcula el camino de menor costo desde un nodo hacia todos los demás; OSPF lo usa para elegir rutas."
+    },
+    {
+      "id": "convergencia",
+      "term": "convergencia",
+      "aliases": [
+        "converge"
+      ],
+      "definition": "Estado en que todos los routers tienen tablas de rutas consistentes tras un cambio; converger rápido significa adaptarse pronto a una falla."
+    },
+    {
+      "id": "sistema-autonomo",
+      "term": "sistema autónomo",
+      "aliases": [
+        "sistemas autónomos"
+      ],
+      "definition": "Conjunto de redes administradas por una misma organización (por ejemplo, un ISP) con una política de enrutamiento común."
+    },
+    {
+      "id": "isp",
+      "term": "ISP",
+      "definition": "Proveedor de servicios de Internet: empresa que da conexión a Internet a hogares y organizaciones."
+    },
+    {
+      "id": "hub-and-spoke",
+      "term": "hub-and-spoke",
+      "definition": "Topología con un sitio central (hub) conectado a varias sucursales (spokes) que solo se comunican entre sí a través de él."
+    },
+    {
+      "id": "nbma",
+      "term": "NBMA",
+      "definition": "Red multiacceso sin broadcast, como Frame Relay: varios equipos comparten la red, pero no pueden enviar un mensaje a todos a la vez."
+    },
+    {
+      "id": "subinterfaz",
+      "term": "subinterfaz",
+      "aliases": [
+        "subinterfaces"
+      ],
+      "definition": "Interfaz lógica creada sobre una interfaz física; permite atender varias redes o VLAN desde un solo puerto del router."
+    },
+    {
+      "id": "autosumarizacion",
+      "term": "autosumarización",
+      "definition": "Función de algunos protocolos de enrutamiento que anuncia automáticamente varias subredes agrupadas en un solo prefijo más grande."
+    },
+    {
+      "id": "patch-panel",
+      "term": "patch panel",
+      "definition": "Panel con puertos donde terminan los cables horizontales, para conectarlos a los switches mediante cordones cortos."
+    },
+    {
+      "id": "ponchado",
+      "term": "ponchado",
+      "definition": "Fijar los hilos del cable en un jack o patch panel con una herramienta de impacto, o colocar un conector RJ-45 con pinzas."
+    },
+    {
+      "id": "atenuacion",
+      "term": "atenuación",
+      "definition": "Pérdida de fuerza de la señal a medida que recorre el cable; es una de las razones del límite de longitud de cada tramo."
+    },
+    {
+      "id": "certificador",
+      "term": "certificador",
+      "definition": "Equipo de prueba que verifica que un enlace de cableado cumple la norma (mapa de cableado, longitud, atenuación, diafonía) y genera un reporte."
+    },
+    {
+      "id": "auto-mdix",
+      "term": "Auto-MDIX",
+      "definition": "Función de los puertos que detecta el tipo de cable y ajusta los pares de envío y recepción, por lo que ya no hace falta el cable cruzado."
+    },
+    {
+      "id": "nms",
+      "term": "NMS",
+      "definition": "Sistema de gestión de red: software central de SNMP que consulta a los agentes de los dispositivos y recibe sus alertas (traps)."
+    },
+    {
+      "id": "alcanzabilidad",
+      "term": "alcanzabilidad",
+      "definition": "Posibilidad de que un equipo llegue a otro por la red; ping la comprueba enviando mensajes ICMP y esperando respuesta."
+    },
+    {
+      "id": "latencia",
+      "term": "latencia",
+      "definition": "Tiempo que tarda un paquete en ir del origen al destino (o en ir y volver).",
+      "note": "No confundir con el ancho de banda: un enlace con mucha capacidad puede tener alta latencia."
+    },
+    {
+      "id": "jitter",
+      "term": "jitter",
+      "definition": "Variación de la latencia de un paquete a otro; si es alta, la voz y el video se entrecortan aunque haya ancho de banda."
+    },
+    {
+      "id": "ancho-de-banda",
+      "term": "ancho de banda",
+      "definition": "Capacidad máxima de datos por segundo (bps) que puede transportar un enlace.",
+      "note": "No es el rendimiento (throughput), que es la velocidad real lograda."
+    },
+    {
+      "id": "pila-tcp-ip",
+      "term": "pila TCP/IP",
+      "definition": "Conjunto de protocolos de red implementado en el sistema operativo; un ping a 127.0.0.1 comprueba que funciona."
+    }
+  ]
+}

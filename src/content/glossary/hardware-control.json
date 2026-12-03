@@ -1,0 +1,266 @@
+{
+  "terms": [
+    {
+      "id": "planta",
+      "term": "planta",
+      "definition": "El sistema físico cuya variable se quiere controlar, como un horno, un motor o un tanque; recibe la acción del actuador y produce la salida."
+    },
+    {
+      "id": "consigna",
+      "term": "consigna",
+      "aliases": [
+        "referencia"
+      ],
+      "definition": "Valor deseado que debe alcanzar la variable controlada; el controlador lo compara con la salida medida para calcular el error."
+    },
+    {
+      "id": "actuador",
+      "term": "actuador",
+      "definition": "Dispositivo que convierte la orden del controlador en una acción física sobre la planta, como una válvula, una resistencia calefactora o un motor."
+    },
+    {
+      "id": "perturbacion",
+      "term": "perturbación",
+      "definition": "Influencia externa no deseada que desvía la salida de su valor, como abrir la puerta de un horno; solo el lazo cerrado puede compensarla."
+    },
+    {
+      "id": "realimentacion",
+      "term": "realimentación",
+      "definition": "Llevar la medición de la salida de vuelta a la entrada del controlador; si es negativa, se resta de la referencia para obtener el error y corregirlo.",
+      "note": "La realimentación negativa no garantiza estabilidad: con demasiada ganancia el sistema puede volverse inestable."
+    },
+    {
+      "id": "lazo-abierto",
+      "term": "lazo abierto",
+      "definition": "Esquema de control que actúa sin medir el resultado, por ejemplo un tostador que solo cuenta tiempo; es simple pero no corrige perturbaciones."
+    },
+    {
+      "id": "lazo-cerrado",
+      "term": "lazo cerrado",
+      "definition": "Esquema de control que mide la salida con un sensor y ajusta la acción según el error, como un termostato; corrige perturbaciones pero puede inestabilizarse."
+    },
+    {
+      "id": "funcion-de-transferencia",
+      "term": "función de transferencia",
+      "definition": "Cociente entre la transformada de Laplace de la salida y la de la entrada, G(s), de un sistema lineal; resume cómo responde a cualquier entrada."
+    },
+    {
+      "id": "polo",
+      "term": "polo",
+      "definition": "Valor de s que anula el denominador de la función de transferencia; el signo de su parte real indica si el sistema es estable.",
+      "note": "No confundir con los ceros, que son las raíces del numerador y no deciden la estabilidad."
+    },
+    {
+      "id": "escalon",
+      "term": "escalón",
+      "definition": "En control, entrada que salta de golpe a un valor y se mantiene, usada para medir la respuesta; en ladder, cada línea (renglón) del programa.",
+      "note": "El mismo término tiene dos sentidos: entrada de prueba en control y renglón de lógica en un PLC."
+    },
+    {
+      "id": "constante-de-tiempo",
+      "term": "constante de tiempo",
+      "definition": "Tiempo τ que tarda un sistema de primer orden en alcanzar el 63 % de su valor final; en unas 4τ ya está prácticamente estabilizado."
+    },
+    {
+      "id": "amortiguamiento",
+      "term": "amortiguamiento",
+      "aliases": [
+        "factor de amortiguamiento"
+      ],
+      "definition": "Qué tanto se frenan las oscilaciones de un sistema de segundo orden; se mide con ζ: valores bajos oscilan mucho y ζ ≥ 1 no oscila.",
+      "note": "Más sobreimpulso significa menos amortiguamiento, no más."
+    },
+    {
+      "id": "subamortiguado",
+      "term": "subamortiguado",
+      "definition": "Sistema de segundo orden con 0 < ζ < 1: llega rápido al valor final pero lo rebasa y oscila un poco antes de asentarse."
+    },
+    {
+      "id": "sobreimpulso",
+      "term": "sobreimpulso",
+      "definition": "Cuánto rebasa la respuesta su valor final antes de estabilizarse, expresado en porcentaje; crece cuando el amortiguamiento disminuye."
+    },
+    {
+      "id": "tiempo-de-subida",
+      "term": "tiempo de subida",
+      "definition": "Tiempo que tarda la respuesta a un escalón en pasar del 10 % al 90 % de su valor final; indica qué tan rápido reacciona el sistema.",
+      "note": "No es el tiempo de establecimiento, que mide cuándo la respuesta deja de oscilar."
+    },
+    {
+      "id": "tiempo-de-establecimiento",
+      "term": "tiempo de establecimiento",
+      "definition": "Tiempo a partir del cual la respuesta entra y se queda dentro de una banda (típicamente ±2 %) alrededor de su valor final."
+    },
+    {
+      "id": "error-en-estado-estable",
+      "term": "error en estado estable",
+      "definition": "Diferencia que queda entre la referencia y la salida cuando la respuesta ya se asentó; el término integral del PID la elimina."
+    },
+    {
+      "id": "pid",
+      "term": "PID",
+      "definition": "Controlador que suma tres acciones sobre el error: proporcional (error actual), integral (error acumulado) y derivativa (rapidez de cambio)."
+    },
+    {
+      "id": "windup",
+      "term": "windup",
+      "aliases": [
+        "anti-windup"
+      ],
+      "definition": "Acumulación excesiva del término integral mientras el actuador está saturado; provoca un gran sobreimpulso. El anti-windup limita o congela la integral."
+    },
+    {
+      "id": "ziegler-nichols",
+      "term": "Ziegler–Nichols",
+      "definition": "Método empírico para sintonizar un PID: se sube la ganancia P hasta que la salida oscila de forma sostenida y con esa ganancia y periodo se calculan Kp, Ti y Td."
+    },
+    {
+      "id": "histeresis",
+      "term": "histéresis",
+      "definition": "Uso de dos umbrales distintos para encender y apagar; crea una banda muerta que evita conmutar a cada instante a costa de que la variable oscile dentro de ella."
+    },
+    {
+      "id": "chattering",
+      "term": "chattering",
+      "definition": "Encendido y apagado muy rápido y repetido de un actuador cuando la variable ronda un único umbral; desgasta el equipo y se evita con histéresis."
+    },
+    {
+      "id": "diagrama-de-bode",
+      "term": "diagrama de Bode",
+      "definition": "Par de gráficas de la magnitud y la fase de un sistema contra la frecuencia, en escala logarítmica; sirve para leer los márgenes de estabilidad."
+    },
+    {
+      "id": "margen-de-ganancia",
+      "term": "margen de ganancia",
+      "definition": "Cuánto puede multiplicarse la ganancia del lazo antes de que el sistema en lazo cerrado se vuelva inestable; si es positivo, el sistema es estable."
+    },
+    {
+      "id": "margen-de-fase",
+      "term": "margen de fase",
+      "definition": "Retraso de fase adicional que tolera el lazo antes de volverse inestable; suele buscarse entre 30° y 60° para tener una respuesta robusta."
+    },
+    {
+      "id": "ancho-de-banda",
+      "term": "ancho de banda",
+      "definition": "Rango de frecuencias que un sistema deja pasar o que contiene una señal; más ancho de banda da respuesta más rápida pero más sensibilidad al ruido."
+    },
+    {
+      "id": "plc",
+      "term": "PLC",
+      "aliases": [
+        "controlador lógico programable"
+      ],
+      "definition": "Computadora industrial robusta que lee sensores y botones, ejecuta un programa (por ejemplo en ladder) y acciona salidas como contactores y válvulas."
+    },
+    {
+      "id": "ciclo-de-escaneo",
+      "term": "ciclo de escaneo",
+      "definition": "Rutina que repite el PLC sin parar: lee todas las entradas, ejecuta el programa escalón por escalón y al final actualiza las salidas.",
+      "note": "Los escalones no se ejecutan en paralelo: se evalúan en orden y las salidas cambian al terminar el ciclo."
+    },
+    {
+      "id": "ladder",
+      "term": "ladder",
+      "aliases": [
+        "diagrama de escalera"
+      ],
+      "definition": "Lenguaje gráfico de PLC que imita un circuito de relevadores: contactos en serie (AND) o en paralelo (OR) que activan bobinas de salida."
+    },
+    {
+      "id": "relevador",
+      "term": "relevador",
+      "definition": "Interruptor accionado por una bobina electromagnética; la lógica ladder se inspira en los antiguos tableros de control hechos con ellos."
+    },
+    {
+      "id": "enclavamiento",
+      "term": "enclavamiento",
+      "aliases": [
+        "seal-in",
+        "autorretención"
+      ],
+      "definition": "Circuito en el que un contacto de la propia salida, en paralelo con el botón de arranque, la mantiene activa aunque se suelte el botón, hasta pulsar paro."
+    },
+    {
+      "id": "flanco",
+      "term": "flanco",
+      "definition": "Instante en que una señal digital cambia de estado: de 0 a 1 (flanco de subida) o de 1 a 0 (de bajada). Los contadores cuentan flancos, no niveles."
+    },
+    {
+      "id": "grafcet",
+      "term": "Grafcet",
+      "aliases": [
+        "SFC"
+      ],
+      "definition": "Lenguaje gráfico de PLC que describe un proceso como etapas unidas por transiciones; ideal para secuencias como llenar, mezclar, calentar y vaciar."
+    },
+    {
+      "id": "lti",
+      "term": "LTI",
+      "definition": "Sistema lineal e invariante en el tiempo: cumple superposición y responde igual sin importar cuándo llega la entrada; se analiza con Fourier y Laplace."
+    },
+    {
+      "id": "offset",
+      "term": "offset",
+      "definition": "Término constante sumado a la salida, como el +2 en y = 3x + 2; hace que con entrada 0 la salida no sea 0, por lo que el sistema ya no es lineal."
+    },
+    {
+      "id": "armonico",
+      "term": "armónico",
+      "definition": "Componente senoidal cuya frecuencia es múltiplo entero de la frecuencia fundamental de una señal periódica; una onda cuadrada solo tiene armónicos impares."
+    },
+    {
+      "id": "cuantizacion",
+      "term": "cuantización",
+      "aliases": [
+        "cuantizada"
+      ],
+      "definition": "Paso de la digitalización que redondea cada muestra a uno de un número finito de niveles (2ⁿ para n bits), introduciendo un pequeño error."
+    },
+    {
+      "id": "aliasing",
+      "term": "aliasing",
+      "aliases": [
+        "antialiasing"
+      ],
+      "definition": "Error de muestrear por debajo del doble de la frecuencia máxima: las frecuencias altas aparecen como otras falsas más bajas. Se evita con un filtro pasa bajas previo."
+    },
+    {
+      "id": "fft",
+      "term": "FFT",
+      "definition": "Transformada rápida de Fourier: algoritmo eficiente que obtiene el espectro de frecuencias de N muestras; su resolución es fs ÷ N."
+    },
+    {
+      "id": "fir",
+      "term": "FIR",
+      "definition": "Filtro digital de respuesta al impulso finita: su salida solo depende de entradas actuales y pasadas, sin realimentación, por lo que siempre es estable."
+    },
+    {
+      "id": "iir",
+      "term": "IIR",
+      "definition": "Filtro digital de respuesta al impulso infinita: reutiliza salidas anteriores (realimentación); necesita menos coeficientes que un FIR pero puede ser inestable."
+    },
+    {
+      "id": "convolucion",
+      "term": "convolución",
+      "definition": "Operación que recorre una señal o imagen y en cada punto suma los valores vecinos ponderados por un kernel; así se aplican filtros FIR, suavizado y detección de bordes."
+    },
+    {
+      "id": "promedio-movil",
+      "term": "promedio móvil",
+      "definition": "Filtro que reemplaza cada muestra por el promedio de las últimas N; suaviza el ruido porque deja pasar variaciones lentas y atenúa las rápidas."
+    },
+    {
+      "id": "pasa-bajas",
+      "term": "pasa bajas",
+      "aliases": [
+        "pasa-bajas"
+      ],
+      "definition": "Filtro que deja pasar las frecuencias bajas y atenúa las altas; se usa para quitar ruido y, antes del ADC, para evitar aliasing."
+    },
+    {
+      "id": "kernel",
+      "term": "kernel",
+      "definition": "Pequeña matriz de pesos (por ejemplo 3×3) que se desliza sobre la imagen en una convolución; sus valores deciden si suaviza, resalta bordes, etc."
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "terms": [
+    {
+      "id": "inferencia",
+      "term": "inferencia",
+      "definition": "En programación lógica, mecanismo que deduce nuevas conclusiones aplicando reglas a los hechos conocidos para responder una consulta."
+    },
+    {
+      "id": "funcion-pura",
+      "term": "función pura",
+      "aliases": ["funciones puras"],
+      "definition": "Función que siempre devuelve el mismo resultado para los mismos argumentos y no tiene efectos secundarios (no modifica variables externas ni hace E/S)."
+    },
+    {
+      "id": "inmutabilidad",
+      "term": "inmutabilidad",
+      "definition": "Propiedad de los datos que no se modifican una vez creados: para «cambiarlos» se crea un valor nuevo. Es central en la programación funcional."
+    },
+    {
+      "id": "instancia",
+      "term": "instancia",
+      "aliases": ["instanciar"],
+      "definition": "Objeto concreto creado a partir de una clase; instanciar es crear ese objeto, con sus propios valores de atributos.",
+      "note": "Calco del inglés instance (ejemplar, caso); no tiene relación con «instancia» como solicitud o tribunal."
+    },
+    {
+      "id": "subclase",
+      "term": "subclase",
+      "definition": "Clase que hereda atributos y métodos de otra más general (la superclase o clase padre) y puede agregarlos o redefinirlos."
+    },
+    {
+      "id": "sobrecarga",
+      "term": "sobrecarga",
+      "definition": "En POO, definir varios métodos con el mismo nombre y distintos parámetros. En SO, tiempo extra que el sistema gasta en tareas de control sin trabajo útil.",
+      "note": "Overloading (POO) se resuelve al compilar; overhead (SO) es costo extra, como el del cambio de contexto. Mismo nombre, ideas distintas."
+    },
+    {
+      "id": "bytecode",
+      "term": "bytecode",
+      "definition": "Código intermedio, independiente del procesador, que genera el compilador de Java y que luego ejecuta una máquina virtual (la JVM)."
+    },
+    {
+      "id": "jvm",
+      "term": "JVM",
+      "definition": "Java Virtual Machine: programa que ejecuta el bytecode de Java en cada plataforma, interpretándolo o compilándolo a código máquina."
+    },
+    {
+      "id": "jit",
+      "term": "JIT",
+      "definition": "Just-In-Time: compilación del código intermedio a código máquina durante la ejecución, justo cuando se necesita, para acelerar el programa."
+    },
+    {
+      "id": "front-end",
+      "term": "front-end",
+      "definition": "En un compilador, la fase de análisis (léxico, sintáctico y semántico) que entiende el código fuente y depende del lenguaje de origen.",
+      "note": "En compiladores no es la interfaz web: es la parte de análisis."
+    },
+    {
+      "id": "back-end",
+      "term": "back-end",
+      "definition": "En un compilador, la fase de síntesis que optimiza y genera el código objeto para la máquina destino.",
+      "note": "En compiladores no es el servidor web: es la parte que genera el código."
+    },
+    {
+      "id": "lexico",
+      "term": "léxico",
+      "definition": "Primera fase del compilador: lee los caracteres del código fuente y los agrupa en tokens (palabras clave, identificadores, números, operadores)."
+    },
+    {
+      "id": "semantico",
+      "term": "semántico",
+      "definition": "Fase del compilador que revisa el significado: tipos compatibles, variables declaradas y uso correcto de los identificadores.",
+      "note": "Un error de tipos es semántico, no sintáctico: la estructura puede ser válida y aun así no tener sentido."
+    },
+    {
+      "id": "token",
+      "term": "token",
+      "definition": "Unidad mínima con significado que reconoce el analizador léxico, como una palabra reservada, un identificador, un número o un operador."
+    },
+    {
+      "id": "expresion-regular",
+      "term": "expresión regular",
+      "aliases": ["expresiones regulares"],
+      "definition": "Notación que describe un patrón de cadenas con operadores como unión, concatenación y repetición; equivale a un autómata finito."
+    },
+    {
+      "id": "cerradura-de-kleene",
+      "term": "cerradura de Kleene",
+      "definition": "Operador * de las expresiones regulares: repetir un símbolo o patrón cero o más veces, incluida la cadena vacía."
+    },
+    {
+      "id": "gramatica-libre-de-contexto",
+      "term": "gramática libre de contexto",
+      "aliases": ["gramáticas libres de contexto", "libre de contexto"],
+      "definition": "Gramática cuyas reglas reemplazan un solo símbolo no terminal sin importar lo que lo rodea; describe la sintaxis de los lenguajes de programación."
+    },
+    {
+      "id": "arbol-de-derivacion",
+      "term": "árbol de derivación",
+      "definition": "Árbol que muestra cómo se genera una cadena aplicando las reglas de una gramática, desde el símbolo inicial hasta los terminales."
+    },
+    {
+      "id": "bnf",
+      "term": "BNF",
+      "definition": "Backus-Naur Form: notación para escribir las reglas de una gramática libre de contexto, como <expr> ::= <expr> + <term>."
+    },
+    {
+      "id": "automata-de-pila",
+      "term": "autómata de pila",
+      "definition": "Autómata finito con una pila como memoria extra, lo que le permite contar o equilibrar símbolos; reconoce los lenguajes libres de contexto."
+    },
+    {
+      "id": "maquina-de-turing",
+      "term": "máquina de Turing",
+      "definition": "Modelo teórico de cómputo con una cinta infinita que se lee y escribe; puede realizar cualquier cálculo que un algoritmo pueda describir."
+    },
+    {
+      "id": "llamada-al-sistema",
+      "term": "llamada al sistema",
+      "aliases": ["llamadas al sistema", "system calls"],
+      "definition": "Petición que hace un programa al kernel para usar un servicio protegido (leer un archivo, crear un proceso), pasando de modo usuario a modo kernel."
+    },
+    {
+      "id": "quantum",
+      "term": "quantum",
+      "definition": "Intervalo máximo de tiempo de CPU que el planificador concede a un proceso antes de quitárselo y pasarlo al final de la cola."
+    },
+    {
+      "id": "expropiacion",
+      "term": "expropiación",
+      "aliases": ["expropiar", "expropian"],
+      "definition": "Quitar al proceso la CPU o un recurso antes de que lo libere por sí mismo, por ejemplo cuando se le acaba el quantum (preemption)."
+    },
+    {
+      "id": "fcfs",
+      "term": "FCFS",
+      "definition": "First Come, First Served: planificación que atiende los procesos en orden de llegada, sin interrumpirlos; un proceso largo hace esperar a todos."
+    },
+    {
+      "id": "sjf",
+      "term": "SJF",
+      "definition": "Shortest Job First: planificación que ejecuta primero el proceso con la ráfaga de CPU más corta; minimiza la espera promedio."
+    },
+    {
+      "id": "round-robin",
+      "term": "Round Robin",
+      "definition": "Planificación por turnos: cada proceso usa la CPU durante un quantum y, si no termina, vuelve al final de la cola de listos."
+    },
+    {
+      "id": "exclusion-mutua",
+      "term": "exclusión mutua",
+      "definition": "Garantía de que solo un proceso o hilo a la vez use un recurso compartido o ejecute su sección crítica."
+    },
+    {
+      "id": "mutex",
+      "term": "mutex",
+      "definition": "Cerrojo de exclusión mutua: el hilo que lo adquiere entra a la sección crítica y los demás esperan hasta que lo libere."
+    },
+    {
+      "id": "semaforo",
+      "term": "semáforo",
+      "definition": "Variable entera de sincronización que solo se modifica con dos operaciones atómicas: wait (decrementa o espera) y signal (incrementa y despierta)."
+    },
+    {
+      "id": "deadlock",
+      "term": "deadlock",
+      "definition": "Interbloqueo: dos o más procesos quedan bloqueados para siempre porque cada uno espera un recurso que tiene otro del grupo.",
+      "note": "No confundir con inanición: en el deadlock nadie del grupo avanza; en la inanición el sistema sí avanza."
+    },
+    {
+      "id": "algoritmo-del-banquero",
+      "term": "algoritmo del banquero",
+      "definition": "Algoritmo de Dijkstra que evita el deadlock: solo concede un recurso si, después, el sistema sigue en un estado seguro."
+    },
+    {
+      "id": "inanicion",
+      "term": "inanición",
+      "definition": "Situación en que un proceso espera indefinidamente porque otros siempre tienen preferencia, aunque el resto del sistema sigue avanzando (starvation)."
+    },
+    {
+      "id": "convoy",
+      "term": "convoy",
+      "definition": "Efecto de FCFS en el que muchos procesos cortos quedan formados detrás de uno largo, lo que eleva el tiempo de espera promedio."
+    },
+    {
+      "id": "envejecimiento",
+      "term": "envejecimiento",
+      "definition": "Técnica que aumenta poco a poco la prioridad de los procesos que llevan mucho tiempo esperando, para evitar la inanición (aging)."
+    },
+    {
+      "id": "compactacion",
+      "term": "compactación",
+      "definition": "Mover los bloques ocupados de memoria para juntarlos y reunir los huecos libres en uno solo contiguo; combate la fragmentación externa."
+    },
+    {
+      "id": "marco",
+      "scope": "section",
+      "term": "marco",
+      "definition": "Bloque de tamaño fijo de la memoria física (RAM) donde se carga una página de un proceso (frame).",
+      "note": "Página = bloque de la memoria lógica del proceso; marco = bloque de la memoria física que la aloja."
+    },
+    {
+      "id": "paginacion",
+      "term": "paginación",
+      "definition": "Técnica que divide la memoria lógica en páginas y la física en marcos del mismo tamaño fijo, para cargar un proceso en espacios no contiguos."
+    },
+    {
+      "id": "segmentacion",
+      "term": "segmentación",
+      "definition": "Técnica que divide la memoria de un proceso en segmentos de tamaño variable según su función lógica (código, datos, pila)."
+    },
+    {
+      "id": "hiperpaginacion",
+      "term": "hiperpaginación",
+      "aliases": ["thrashing"],
+      "definition": "Estado en que hay tantos fallos de página que el sistema pasa más tiempo intercambiando páginas con el disco que ejecutando procesos."
+    },
+    {
+      "id": "fifo",
+      "term": "FIFO",
+      "definition": "First In, First Out: el primero en entrar es el primero en salir. Como reemplazo de páginas, expulsa la página que lleva más tiempo en memoria."
+    },
+    {
+      "id": "lru",
+      "term": "LRU",
+      "definition": "Least Recently Used: algoritmo de reemplazo que expulsa la página que lleva más tiempo sin usarse."
+    },
+    {
+      "id": "anomalia-de-belady",
+      "term": "anomalía de Belady",
+      "definition": "Fenómeno en que, con FIFO, dar más marcos a un proceso produce más fallos de página en lugar de menos."
+    },
+    {
+      "id": "i-nodo",
+      "term": "i-nodo",
+      "definition": "Estructura de los sistemas de archivos Unix que guarda los datos de un archivo (permisos, tamaño, dueño, fechas y ubicación de sus bloques), excepto el nombre."
+    },
+    {
+      "id": "interrupcion",
+      "term": "interrupción",
+      "aliases": ["interrupciones"],
+      "definition": "Señal de un dispositivo o programa que detiene momentáneamente a la CPU para que atienda un evento, como el fin de una operación de E/S."
+    },
+    {
+      "id": "mnemonico",
+      "term": "mnemónico",
+      "definition": "Abreviatura fácil de recordar que representa una instrucción de máquina en ensamblador, como MOV o ADD."
+    },
+    {
+      "id": "pila",
+      "term": "pila",
+      "definition": "Estructura LIFO (el último en entrar es el primero en salir). En x86 guarda datos temporales y direcciones de retorno, y crece hacia direcciones menores."
+    },
+    {
+      "id": "bandera",
+      "term": "bandera",
+      "definition": "Bit del registro de estado del procesador que indica una condición del último resultado (cero, acarreo, signo, desbordamiento); lo usan los saltos condicionales."
+    },
+    {
+      "id": "sin-estado",
+      "term": "sin estado",
+      "definition": "En REST, el servidor no guarda información de la sesión entre peticiones: cada solicitud debe incluir todo lo necesario para atenderla (stateless)."
+    },
+    {
+      "id": "autenticado",
+      "term": "autenticado",
+      "definition": "Usuario cuya identidad ya fue comprobada, por ejemplo con usuario y contraseña o un token válido.",
+      "note": "Autenticar = comprobar quién eres (401); autorizar = comprobar qué puedes hacer (403)."
+    }
+  ]
+}

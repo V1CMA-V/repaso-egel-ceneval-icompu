@@ -1,0 +1,98 @@
+---
+// Behavior of the glossary cards that src/lib/rehype-glossary.ts adds to lessons (styles in global.css).
+// Hover and keyboard focus open the card with CSS alone; this script adds tap to open/close,
+// Escape, tap outside to close, and keeps the card inside the viewport.
+---
+
+<script>
+  // Bundled scripts run once per visit even with the ClientRouter, so every listener is delegated
+  // on document/window (registered a single time) and per-page state is reset on astro:page-load.
+  const MARGIN = 8;
+
+  const glossOf = (target: EventTarget | null) => (target instanceof Element ? target.closest<HTMLElement>('.gloss') : null);
+
+  /** Flip above/below and shift left/right so the card stays inside the viewport. */
+  function place(gloss: HTMLElement) {
+    const card = gloss.querySelector<HTMLElement>('.gloss-card');
+    if (!card) return;
+    requestAnimationFrame(() => {
+      if (getComputedStyle(card).display === 'none') return;
+      card.style.setProperty('--gloss-shift', '0px');
+      gloss.removeAttribute('data-place');
+      const term = gloss.getBoundingClientRect();
+      let rect = card.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - MARGIN && term.top - rect.height - MARGIN > 0) {
+        gloss.setAttribute('data-place', 'top');
+        rect = card.getBoundingClientRect();
+      }
+      let shift = 0;
+      if (rect.right > window.innerWidth - MARGIN) shift = window.innerWidth - MARGIN - rect.right;
+      if (rect.left + shift < MARGIN) shift = MARGIN - rect.left;
+      card.style.setProperty('--gloss-shift', `${Math.round(shift)}px`);
+    });
+  }
+
+  function closeAll(except?: HTMLElement | null) {
+    document.querySelectorAll<HTMLElement>('.gloss[data-open]').forEach((g) => {
+      if (g !== except) g.removeAttribute('data-open');
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const gloss = glossOf(e.target);
+    if (!gloss) return closeAll();
+    if (!(e.target instanceof Element) || !e.target.closest('.gloss-term')) return; // click inside the card (e.g. its link)
+    closeAll(gloss);
+    if (gloss.hasAttribute('data-open')) {
+      // Second tap closes it even though the button keeps focus/hover (which would otherwise show it).
+      gloss.removeAttribute('data-open');
+      gloss.setAttribute('data-dismissed', '');
+    } else {
+      gloss.removeAttribute('data-dismissed');
+      gloss.setAttribute('data-open', '');
+      place(gloss);
+    }
+  });
+
+  document.addEventListener('mouseover', (e) => {
+    const gloss = glossOf(e.target);
+    if (gloss && !gloss.contains(e.relatedTarget as Node | null)) place(gloss);
+  });
+  document.addEventListener('focusin', (e) => {
+    const gloss = glossOf(e.target);
+    if (gloss) place(gloss);
+  });
+
+  // A dismissed card (Escape) stays hidden until the pointer leaves or focus moves out.
+  document.addEventListener('mouseout', (e) => {
+    const gloss = glossOf(e.target);
+    if (gloss && !gloss.contains(e.relatedTarget as Node | null) && gloss !== glossOf(document.activeElement)) {
+      gloss.removeAttribute('data-dismissed');
+    }
+  });
+  document.addEventListener('focusout', (e) => {
+    const gloss = glossOf(e.target);
+    if (gloss && !gloss.contains(e.relatedTarget as Node | null)) {
+      gloss.removeAttribute('data-dismissed');
+      gloss.removeAttribute('data-open');
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const visible = [...document.querySelectorAll<HTMLElement>('.gloss')].filter(
+      (g) => g.hasAttribute('data-open') || g.matches(':hover') || g.matches(':focus-within'),
+    );
+    for (const g of visible) {
+      g.removeAttribute('data-open');
+      g.setAttribute('data-dismissed', '');
+      // Focus was on the card's link: return it to the word so the keyboard position is kept.
+      if (g.matches(':focus-within')) g.querySelector<HTMLElement>('.gloss-term')?.focus();
+    }
+  });
+
+  // Reposition an open card when the layout changes (the card moves with the text on scroll).
+  window.addEventListener('resize', () => document.querySelectorAll<HTMLElement>('.gloss[data-open]').forEach(place), { passive: true });
+
+  document.addEventListener('astro:page-load', () => closeAll());
+</script>

@@ -44,4 +44,25 @@ const flashcards = defineCollection({
   }),
 });
 
-export const collections = { lessons, questions, flashcards };
+// One file per section: src/content/glossary/<area>-<section>.json (also read with fs by src/lib/rehype-glossary.ts).
+export const glossaryTermSchema = z.object({
+  /** slug, unique inside the file; used as the anchor in /glosario */
+  id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  term: z.string().min(1),
+  aliases: z.array(z.string().min(1)).optional(),
+  definition: z.string().min(1),
+  note: z.string().optional(),
+  /** only mark it in lessons of its own section (common word elsewhere in the area, e.g. «malla», «marco») */
+  scope: z.literal('section').optional(),
+});
+
+const glossary = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/glossary' }),
+  schema: z.object({
+    terms: z.array(glossaryTermSchema).refine((ts) => new Set(ts.map((t) => t.id)).size === ts.length, {
+      message: 'Glossary term ids must be unique within a file',
+    }),
+  }),
+});
+
+export const collections = { lessons, questions, flashcards, glossary };

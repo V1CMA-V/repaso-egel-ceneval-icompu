@@ -1,0 +1,272 @@
+{
+  "terms": [
+    {
+      "id": "backlog",
+      "term": "backlog",
+      "definition": "Lista ordenada por prioridad del trabajo pendiente de un producto (funciones, mejoras, correcciones). En Scrum la prioriza el Product Owner."
+    },
+    {
+      "id": "cuello-de-botella",
+      "term": "cuello de botella",
+      "aliases": ["cuellos de botella"],
+      "definition": "Etapa de un flujo de trabajo donde se acumulan tareas porque avanza más lento que las demás y frena todo el proceso."
+    },
+    {
+      "id": "integracion-continua",
+      "term": "integración continua",
+      "aliases": ["CI"],
+      "definition": "Práctica de unir con frecuencia los cambios de cada desarrollador al código común, compilándolos y probándolos automáticamente en cada integración."
+    },
+    {
+      "id": "refactorizacion",
+      "term": "refactorización",
+      "aliases": ["refactorizar"],
+      "definition": "Reorganizar el código para mejorar su estructura interna y legibilidad sin cambiar lo que hace hacia fuera.",
+      "note": "No es corregir errores ni agregar funciones: el comportamiento externo debe quedar idéntico."
+    },
+    {
+      "id": "elicitacion",
+      "term": "elicitación",
+      "definition": "Obtención de requerimientos: descubrir, con técnicas como entrevistas u observación, lo que los usuarios y el negocio necesitan del sistema.",
+      "note": "Viene del inglés elicitation (sacar a la luz); no tiene que ver con «licitación»."
+    },
+    {
+      "id": "etnografia",
+      "term": "etnografía",
+      "definition": "Técnica de obtención de requerimientos en la que el analista observa a los usuarios en su entorno real para entender cómo trabajan de verdad."
+    },
+    {
+      "id": "trazabilidad",
+      "term": "trazabilidad",
+      "definition": "Capacidad de seguir cada requerimiento desde su origen hasta el diseño, el código y las pruebas que lo cumplen, y saber a qué afecta un cambio."
+    },
+    {
+      "id": "caja-negra",
+      "term": "caja negra",
+      "definition": "Enfoque que trata al sistema solo por sus entradas y salidas, sin ver su código interno. En pruebas, los casos se diseñan a partir de la especificación."
+    },
+    {
+      "id": "caja-blanca",
+      "term": "caja blanca",
+      "definition": "Pruebas diseñadas mirando el código interno: buscan recorrer los caminos, ramas y condiciones del programa.",
+      "note": "También se llaman de caja de cristal o estructurales; la complejidad ciclomática pertenece a este enfoque."
+    },
+    {
+      "id": "multiplicidad",
+      "term": "multiplicidad",
+      "definition": "En un diagrama de clases UML, indica cuántos objetos de una clase pueden relacionarse con un objeto de la otra (1, 0..1, 1..*, *)."
+    },
+    {
+      "id": "dfd",
+      "term": "DFD",
+      "definition": "Diagrama de flujo de datos: modelo del análisis estructurado que muestra cómo la información entra, se transforma en procesos, se almacena y sale del sistema.",
+      "note": "No es un diagrama de flujo de algoritmos ni forma parte de UML."
+    },
+    {
+      "id": "top-down",
+      "term": "top-down",
+      "definition": "Diseño descendente: se parte del problema general y se divide en módulos cada vez más pequeños y detallados."
+    },
+    {
+      "id": "cohesion",
+      "term": "cohesión",
+      "definition": "Grado en que las responsabilidades de un módulo están relacionadas entre sí. Alta cohesión significa que el módulo hace una sola cosa bien definida.",
+      "note": "No confundir con acoplamiento: la cohesión se busca alta y el acoplamiento, bajo."
+    },
+    {
+      "id": "acoplamiento",
+      "term": "acoplamiento",
+      "definition": "Grado de dependencia entre módulos. Un bajo acoplamiento permite cambiar un módulo sin romper los demás."
+    },
+    {
+      "id": "hipo",
+      "term": "HIPO",
+      "definition": "Hierarchy plus Input-Process-Output: técnica del diseño estructurado que combina un diagrama jerárquico de módulos con tablas de entrada, proceso y salida."
+    },
+    {
+      "id": "interoperabilidad",
+      "term": "interoperabilidad",
+      "definition": "Capacidad de sistemas distintos (otras plataformas, lenguajes o proveedores) para comunicarse e intercambiar datos usando estándares comunes."
+    },
+    {
+      "id": "soa",
+      "term": "SOA",
+      "definition": "Arquitectura orientada a servicios: el sistema se construye con servicios reutilizables que se comunican mediante contratos e interfaces estándar."
+    },
+    {
+      "id": "esb",
+      "term": "ESB",
+      "aliases": ["bus de servicios"],
+      "definition": "Enterprise Service Bus: intermediario de una SOA que enruta y transforma los mensajes entre servicios para que consumidor y proveedor no dependan uno del otro."
+    },
+    {
+      "id": "microservicio",
+      "term": "microservicio",
+      "definition": "Arquitectura en la que la aplicación se divide en servicios pequeños e independientes, cada uno con su función, que se despliegan y escalan por separado."
+    },
+    {
+      "id": "monolito",
+      "term": "monolito",
+      "definition": "Aplicación construida y desplegada como una sola unidad, donde todos los módulos comparten el mismo código y proceso."
+    },
+    {
+      "id": "mvc",
+      "term": "MVC",
+      "definition": "Modelo-Vista-Controlador: patrón que separa los datos y reglas (modelo), la presentación (vista) y el manejo de las acciones del usuario (controlador)."
+    },
+    {
+      "id": "abierto-cerrado",
+      "term": "abierto/cerrado",
+      "definition": "Principio SOLID: una clase debe estar abierta a la extensión (agregar comportamiento) pero cerrada a la modificación de su código ya probado."
+    },
+    {
+      "id": "inversion-de-dependencias",
+      "term": "inversión de dependencias",
+      "definition": "Principio SOLID: los módulos de alto nivel no deben depender de clases concretas, sino de abstracciones (interfaces).",
+      "note": "No es lo mismo que la inyección de dependencias, que es una técnica para aplicarlo."
+    },
+    {
+      "id": "artefacto",
+      "term": "artefacto",
+      "definition": "Cualquier producto tangible del desarrollo: documentos, modelos, código, ejecutables, planes o listas como el backlog.",
+      "note": "En software no significa «aparato»: es cualquier entregable o archivo generado durante el proceso."
+    },
+    {
+      "id": "despliegue",
+      "term": "despliegue",
+      "aliases": ["desplegar"],
+      "definition": "Instalar y poner en funcionamiento el software en su entorno real (servidores, equipos de los usuarios) para que pueda usarse."
+    },
+    {
+      "id": "complejidad-ciclomatica",
+      "term": "complejidad ciclomática",
+      "definition": "Métrica de McCabe que cuenta los caminos independientes de un programa a partir de su grafo de flujo; indica el mínimo de casos de prueba para cubrirlos."
+    },
+    {
+      "id": "cobertura",
+      "term": "cobertura",
+      "definition": "Porcentaje del código (líneas, ramas o caminos) que ejecutan las pruebas. Una cobertura alta no garantiza que no haya errores."
+    },
+    {
+      "id": "cmmi",
+      "term": "CMMI",
+      "definition": "Capability Maturity Model Integration: modelo que evalúa la madurez de los procesos de una organización en cinco niveles, de inicial a en optimización.",
+      "note": "Evalúa el proceso, no la calidad del producto (eso lo hace ISO 25010)."
+    },
+    {
+      "id": "dmaic",
+      "term": "DMAIC",
+      "definition": "Ciclo de Seis Sigma para mejorar un proceso que ya existe: Definir, Medir, Analizar, Mejorar (Improve) y Controlar."
+    },
+    {
+      "id": "dmadv",
+      "term": "DMADV",
+      "definition": "Variante de Seis Sigma para crear un proceso o producto nuevo: Definir, Medir, Analizar, Diseñar y Verificar."
+    },
+    {
+      "id": "pert",
+      "term": "PERT",
+      "definition": "Program Evaluation and Review Technique: estima la duración de las tareas con tres valores (optimista, más probable y pesimista) y analiza sus dependencias."
+    },
+    {
+      "id": "cpm",
+      "term": "CPM",
+      "definition": "Critical Path Method (método de la ruta crítica): calcula la secuencia más larga de tareas dependientes, que fija la duración mínima del proyecto."
+    },
+    {
+      "id": "cocomo",
+      "term": "COCOMO",
+      "definition": "Constructive Cost Model: modelo de Boehm que estima esfuerzo, tiempo y personal a partir del tamaño del software en miles de líneas de código."
+    },
+    {
+      "id": "kloc",
+      "term": "KLOC",
+      "definition": "Miles de líneas de código (kilo lines of code); medida del tamaño del software usada en modelos de estimación como COCOMO."
+    },
+    {
+      "id": "persona-mes",
+      "term": "persona-mes",
+      "definition": "Unidad de esfuerzo: el trabajo que hace una persona durante un mes. 12 personas-mes pueden ser 1 persona por 12 meses o 4 personas por 3 meses.",
+      "note": "Esfuerzo no es duración: duplicar el personal no reduce el tiempo a la mitad (ley de Brooks)."
+    },
+    {
+      "id": "planning-poker",
+      "term": "Planning Poker",
+      "definition": "Técnica ágil de estimación: cada miembro del equipo muestra a la vez una carta con su estimación y se discuten las diferencias hasta llegar a un consenso."
+    },
+    {
+      "id": "roi",
+      "term": "ROI",
+      "definition": "Retorno de la inversión (Return On Investment): ganancia obtenida en relación con lo invertido, calculada como (beneficio − costo) / costo."
+    },
+    {
+      "id": "benchmarking",
+      "term": "benchmarking",
+      "definition": "Comparación del rendimiento real de varias alternativas ejecutando en todas la misma carga de trabajo bajo las mismas condiciones."
+    },
+    {
+      "id": "arrendamiento-financiero",
+      "term": "arrendamiento financiero",
+      "definition": "Forma de adquirir equipo pagando rentas periódicas durante un plazo, con la opción de comprarlo al final (leasing)."
+    },
+    {
+      "id": "implantacion",
+      "term": "implantación",
+      "definition": "Etapa en que el sistema nuevo se pone en operación: instalación, capacitación, migración de datos y cambio del sistema anterior al nuevo.",
+      "note": "No confundir con «implementación», que suele referirse a programar o codificar el sistema."
+    },
+    {
+      "id": "scm",
+      "term": "SCM",
+      "definition": "Sigla con dos usos: Software Configuration Management (gestión de la configuración del software) o Supply Chain Management (gestión de la cadena de suministro).",
+      "note": "Sigla engañosa: en calidad de software es gestión de configuración; entre sistemas empresariales (ERP, CRM) es cadena de suministro."
+    },
+    {
+      "id": "ubicuidad",
+      "term": "ubicuidad",
+      "definition": "Característica del comercio electrónico: se puede comprar y vender desde cualquier lugar y en cualquier momento, no solo en un local físico."
+    },
+    {
+      "id": "pmbok",
+      "term": "PMBOK",
+      "definition": "Project Management Body of Knowledge: guía del PMI (Project Management Institute) que reúne las buenas prácticas reconocidas para dirigir proyectos."
+    },
+    {
+      "id": "interesado",
+      "term": "interesado",
+      "definition": "Persona, grupo u organización que participa en el proyecto o se ve afectada por él (cliente, usuarios, patrocinador, equipo); en inglés, stakeholder.",
+      "note": "No significa «persona con curiosidad»: es un término técnico de la dirección de proyectos."
+    },
+    {
+      "id": "acta-de-constitucion",
+      "term": "acta de constitución",
+      "definition": "Documento que autoriza formalmente el inicio de un proyecto, nombra a su director y fija los objetivos y el alcance general (project charter)."
+    },
+    {
+      "id": "cpi",
+      "term": "CPI",
+      "definition": "Índice de desempeño del costo: valor ganado entre costo real (EV ÷ AC). Menor que 1 indica que se ha gastado más de lo planeado."
+    },
+    {
+      "id": "spi",
+      "term": "SPI",
+      "definition": "Índice de desempeño del cronograma: valor ganado entre valor planeado (EV ÷ PV). Menor que 1 indica que el proyecto va retrasado."
+    },
+    {
+      "id": "heuristica",
+      "term": "heurística",
+      "definition": "Regla general basada en la experiencia que orienta una evaluación; las heurísticas de Nielsen son 10 principios para revisar la usabilidad de una interfaz."
+    },
+    {
+      "id": "wcag",
+      "term": "WCAG",
+      "definition": "Web Content Accessibility Guidelines: pautas del W3C para que el contenido web sea accesible para personas con discapacidad."
+    },
+    {
+      "id": "eficacia",
+      "term": "eficacia",
+      "definition": "Grado en que el usuario logra por completo y con exactitud el objetivo que buscaba; en ISO 9241-11 es uno de los tres componentes de la usabilidad.",
+      "note": "Eficacia = lograr el objetivo; eficiencia = lograrlo con pocos recursos (tiempo, esfuerzo)."
+    }
+  ]
+}

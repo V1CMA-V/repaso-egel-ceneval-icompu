@@ -1,0 +1,265 @@
+{
+  "terms": [
+    {
+      "id": "triada-cia",
+      "term": "tríada CIA",
+      "definition": "Modelo con los tres pilares de la seguridad de la información: confidencialidad, integridad y disponibilidad (iniciales en inglés)."
+    },
+    {
+      "id": "no-repudio",
+      "term": "no repudio",
+      "definition": "Garantía de que el autor de un mensaje o acción no puede negar después haberlo hecho; se logra con la firma digital."
+    },
+    {
+      "id": "vulnerar",
+      "term": "vulnerar",
+      "aliases": [
+        "vulnera",
+        "vulneró",
+        "vulneraría"
+      ],
+      "definition": "Romper o dañar una propiedad de seguridad; por ejemplo, el sniffing vulnera la confidencialidad."
+    },
+    {
+      "id": "sniffing",
+      "term": "sniffing",
+      "definition": "Captura del tráfico que circula por la red para leer su contenido, como contraseñas enviadas sin cifrar."
+    },
+    {
+      "id": "mitm",
+      "term": "MitM",
+      "definition": "Ataque de intermediario: el atacante se interpone entre dos partes para leer o modificar lo que se envían sin que lo noten."
+    },
+    {
+      "id": "phishing",
+      "term": "phishing",
+      "definition": "Engaño, normalmente por correo o sitio web falso, para que la víctima entregue credenciales o datos personales."
+    },
+    {
+      "id": "ddos",
+      "term": "DDoS",
+      "definition": "Denegación de servicio distribuida: muchos equipos (una botnet) saturan un servicio con peticiones hasta dejarlo inaccesible.",
+      "note": "Un DoS proviene de una sola fuente; el DDoS, de muchas."
+    },
+    {
+      "id": "botnet",
+      "term": "botnet",
+      "definition": "Red de equipos infectados que un atacante controla a distancia, por ejemplo para lanzar ataques DDoS."
+    },
+    {
+      "id": "ransomware",
+      "term": "ransomware",
+      "definition": "Malware que cifra los datos de la víctima y pide un rescate para devolverlos; afecta la disponibilidad."
+    },
+    {
+      "id": "malware",
+      "term": "malware",
+      "definition": "Software malicioso en general: virus, gusanos, troyanos, ransomware, spyware, etc."
+    },
+    {
+      "id": "radius",
+      "term": "RADIUS",
+      "definition": "Protocolo y servidor que centraliza la autenticación, autorización y registro (AAA) de usuarios, por ejemplo en Wi-Fi Enterprise o VPN."
+    },
+    {
+      "id": "8021x",
+      "term": "802.1X",
+      "definition": "Estándar IEEE de control de acceso por puerto: cada usuario debe autenticarse (normalmente contra RADIUS) antes de usar la red."
+    },
+    {
+      "id": "falso-positivo",
+      "term": "falso positivo",
+      "aliases": [
+        "falsos positivos"
+      ],
+      "definition": "Resultado que indica que algo está presente cuando no lo está; en un IDS, una alerta de ataque ante tráfico que en realidad es legítimo."
+    },
+    {
+      "id": "tunel",
+      "term": "túnel",
+      "definition": "Canal lógico que encapsula un tráfico dentro de otro; en una VPN además va cifrado para cruzar Internet de forma segura."
+    },
+    {
+      "id": "ipsec",
+      "term": "IPsec",
+      "definition": "Conjunto de protocolos que autentica y cifra los paquetes IP en la capa 3; muy usado para VPN entre sitios."
+    },
+    {
+      "id": "tls",
+      "term": "TLS",
+      "definition": "Protocolo que cifra y autentica la comunicación entre cliente y servidor; es la base de HTTPS.",
+      "note": "SSL es su predecesor y está obsoleto."
+    },
+    {
+      "id": "aes",
+      "term": "AES",
+      "definition": "Estándar actual de cifrado simétrico: cifra bloques de 128 bits con claves de 128, 192 o 256 bits."
+    },
+    {
+      "id": "rsa",
+      "term": "RSA",
+      "definition": "Algoritmo de cifrado asimétrico basado en un par de claves pública y privada; se usa en firmas digitales e intercambio de claves."
+    },
+    {
+      "id": "ecc",
+      "term": "ECC",
+      "definition": "Criptografía de curva elíptica: cifrado asimétrico que logra la misma seguridad que RSA con claves más cortas."
+    },
+    {
+      "id": "sha-256",
+      "term": "SHA-256",
+      "definition": "Función hash vigente que produce una huella de 256 bits; sustituye a MD5 y SHA-1, que son obsoletos."
+    },
+    {
+      "id": "clave-de-sesion",
+      "term": "clave de sesión",
+      "aliases": [
+        "claves de sesión"
+      ],
+      "definition": "Clave simétrica temporal que se acuerda al iniciar una conexión (por ejemplo, en TLS) y se descarta al terminar."
+    },
+    {
+      "id": "sal",
+      "term": "sal",
+      "aliases": [
+        "salt"
+      ],
+      "definition": "Valor aleatorio, distinto por usuario, que se agrega a la contraseña antes de calcular su hash para que contraseñas iguales den hashes distintos.",
+      "note": "La sal no es secreta: se guarda junto al hash."
+    },
+    {
+      "id": "tabla-arcoiris",
+      "term": "tabla arcoíris",
+      "aliases": [
+        "tablas arcoíris"
+      ],
+      "definition": "Tabla precalculada de hashes de contraseñas comunes que permite revertirlos por búsqueda; la sal la vuelve inútil."
+    },
+    {
+      "id": "bcrypt",
+      "term": "bcrypt",
+      "definition": "Algoritmo de hash lento y con sal incluida, diseñado para guardar contraseñas; Argon2 y PBKDF2 cumplen el mismo fin."
+    },
+    {
+      "id": "x509",
+      "term": "X.509",
+      "definition": "Formato estándar de los certificados digitales: identidad del titular, clave pública, vigencia, emisor y firma de la CA."
+    },
+    {
+      "id": "revocacion",
+      "term": "revocación",
+      "aliases": [
+        "revocar"
+      ],
+      "definition": "Anulación de un certificado o acceso antes de que venza, por ejemplo si se robó la clave; los certificados revocados se consultan con CRL u OCSP."
+    },
+    {
+      "id": "dnssec",
+      "term": "DNSSEC",
+      "definition": "Extensión de DNS que firma digitalmente las respuestas para comprobar que son auténticas.",
+      "note": "DNSSEC no cifra las consultas; solo las autentica."
+    },
+    {
+      "id": "wep",
+      "term": "WEP",
+      "definition": "Primer protocolo de seguridad Wi-Fi, basado en RC4 con vectores de inicialización cortos; está roto y se descifra en minutos."
+    },
+    {
+      "id": "wpa2",
+      "term": "WPA2",
+      "definition": "Protocolo de seguridad Wi-Fi con cifrado AES-CCMP; es seguro con claves robustas, en modo Personal o Enterprise."
+    },
+    {
+      "id": "wpa3",
+      "term": "WPA3",
+      "definition": "Versión más reciente de la seguridad Wi-Fi; su autenticación SAE resiste ataques de diccionario fuera de línea."
+    },
+    {
+      "id": "psk",
+      "term": "PSK",
+      "definition": "Clave precompartida: una misma contraseña de Wi-Fi para todos los usuarios (modo Personal).",
+      "note": "El modo Enterprise usa credenciales individuales con 802.1X y RADIUS."
+    },
+    {
+      "id": "logs",
+      "term": "logs",
+      "definition": "Registro de eventos que genera un equipo o aplicación (accesos, errores, alertas); sirve para auditar y detectar incidentes."
+    },
+    {
+      "id": "correlacionar",
+      "term": "correlacionar",
+      "aliases": [
+        "correlaciona"
+      ],
+      "definition": "Relacionar eventos de distintas fuentes para descubrir un patrón, como un ataque que deja rastros en varios equipos."
+    },
+    {
+      "id": "mitigar",
+      "term": "mitigar",
+      "definition": "Reducir la probabilidad o el impacto de un riesgo aplicando controles de seguridad."
+    },
+    {
+      "id": "dispositivo-restringido",
+      "term": "dispositivo restringido",
+      "definition": "Equipo con poca CPU, memoria y energía, como un sensor IoT o una etiqueta RFID, que necesita algoritmos criptográficos ligeros."
+    },
+    {
+      "id": "iot",
+      "term": "IoT",
+      "definition": "Internet de las cosas: objetos cotidianos y sensores conectados a la red que envían y reciben datos."
+    },
+    {
+      "id": "rfid",
+      "term": "RFID",
+      "definition": "Identificación por radiofrecuencia: etiquetas pequeñas que se leen sin contacto, usadas en inventarios y control de acceso."
+    },
+    {
+      "id": "nist",
+      "term": "NIST",
+      "definition": "Instituto Nacional de Estándares y Tecnología de EE. UU.; publica estándares criptográficos como AES y Ascon."
+    },
+    {
+      "id": "ssid",
+      "term": "SSID",
+      "definition": "Nombre de una red Wi-Fi que anuncia el punto de acceso.",
+      "note": "Ocultar el SSID no da seguridad real: se descubre con facilidad."
+    },
+    {
+      "id": "punto-de-acceso",
+      "term": "punto de acceso",
+      "definition": "Dispositivo que conecta a los clientes inalámbricos con la red cableada y anuncia la red Wi-Fi."
+    },
+    {
+      "id": "desautenticacion",
+      "term": "desautenticación",
+      "aliases": [
+        "deauth"
+      ],
+      "definition": "Ataque que envía mensajes falsos para desconectar a los clientes Wi-Fi y forzarlos a reconectarse, por ejemplo para capturar el handshake."
+    },
+    {
+      "id": "wps",
+      "term": "WPS",
+      "definition": "Función para conectar dispositivos al Wi-Fi con un PIN o un botón; es vulnerable y conviene desactivarla."
+    },
+    {
+      "id": "firmware",
+      "term": "firmware",
+      "definition": "Software interno grabado en un dispositivo (router, punto de acceso) que controla su hardware; actualizarlo corrige fallas de seguridad."
+    },
+    {
+      "id": "explotar",
+      "term": "explotar",
+      "aliases": [
+        "explota",
+        "explotación"
+      ],
+      "definition": "Aprovechar una vulnerabilidad para obtener acceso o control no autorizado de un sistema."
+    },
+    {
+      "id": "parche",
+      "term": "parche",
+      "definition": "Actualización del fabricante que corrige una falla o vulnerabilidad del software."
+    }
+  ]
+}

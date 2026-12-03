@@ -1,0 +1,178 @@
+{
+  "terms": [
+    {
+      "id": "comprension-lectora",
+      "term": "comprensión lectora",
+      "definition": "Capacidad de entender un texto: localizar su información, interpretar lo que sugiere y evaluar su forma y contenido. En el EGEL es una sección de 30 reactivos."
+    },
+    {
+      "id": "reactivo",
+      "term": "reactivo",
+      "definition": "Cada pregunta o ítem de un examen estandarizado como el EGEL; suele constar de un enunciado y varias opciones de respuesta."
+    },
+    {
+      "id": "multirreactivo",
+      "term": "multirreactivo",
+      "definition": "Conjunto de reactivos que se responden a partir de un mismo texto o caso; por ejemplo, un texto seguido de preguntas de identificar, interpretar y evaluar."
+    },
+    {
+      "id": "idea-principal",
+      "term": "idea principal",
+      "definition": "Lo más importante que el autor afirma sobre el tema; resume todo el párrafo o texto y abarca a las demás ideas.",
+      "note": "No es lo mismo que el tema: el tema dice de qué trata el texto (una frase corta); la idea principal es una oración completa."
+    },
+    {
+      "id": "idea-secundaria",
+      "term": "idea secundaria",
+      "aliases": ["ideas secundarias"],
+      "definition": "Idea que apoya, desarrolla o ejemplifica la idea principal mediante datos, ejemplos o explicaciones; por sí sola no resume el texto."
+    },
+    {
+      "id": "deductivo",
+      "term": "deductivo",
+      "definition": "Dicho de un párrafo o texto: el que presenta la idea principal al inicio y después la desarrolla con ideas secundarias.",
+      "note": "No confundir con el inductivo, que deja la idea principal al final."
+    },
+    {
+      "id": "inductivo",
+      "term": "inductivo",
+      "definition": "Dicho de un párrafo o texto: el que parte de datos y ejemplos y presenta la idea principal al final, a modo de conclusión."
+    },
+    {
+      "id": "sintetizante",
+      "term": "sintetizante",
+      "definition": "Dicho de un párrafo o texto cuya idea principal no está en una sola oración, sino repartida a lo largo de él; el lector debe reunirla."
+    },
+    {
+      "id": "explicito",
+      "term": "explícito",
+      "aliases": ["explícita"],
+      "definition": "Que está dicho de forma clara y directa en el texto, sin necesidad de deducirlo; su contrario es implícito."
+    },
+    {
+      "id": "inferencia",
+      "term": "inferencia",
+      "definition": "Conclusión que el lector obtiene a partir de pistas del texto, aunque no esté escrita en él de forma explícita.",
+      "note": "Una inferencia válida se apoya en el texto; si añade lo que el texto no sustenta, es una suposición."
+    },
+    {
+      "id": "lenguaje-figurado",
+      "term": "lenguaje figurado",
+      "definition": "Uso de las palabras con un sentido distinto del literal para expresar una idea de forma sugerente, como en la metáfora, la ironía o la hipérbole."
+    },
+    {
+      "id": "metafora",
+      "term": "metáfora",
+      "definition": "Figura que nombra una cosa con el nombre de otra con la que guarda semejanza, como «el tiempo es oro»."
+    },
+    {
+      "id": "ironia",
+      "term": "ironía",
+      "definition": "Figura que da a entender lo contrario de lo que se dice, como exclamar «¡Qué puntual!» ante alguien que llega tarde."
+    },
+    {
+      "id": "hiperbole",
+      "term": "hipérbole",
+      "definition": "Exageración intencional para enfatizar una idea, como «te lo he dicho mil veces»."
+    },
+    {
+      "id": "sentido-literal",
+      "term": "sentido literal",
+      "definition": "Significado propio y directo de las palabras, sin interpretación figurada: «romper el hielo», en sentido literal, sería quebrar hielo.",
+      "note": "Ante una metáfora, el examen pide la idea que ilustra, no su sentido literal."
+    },
+    {
+      "id": "tesis",
+      "term": "tesis",
+      "definition": "Idea central que el autor defiende en un texto argumentativo, como un ensayo, y que sostiene con argumentos y evidencias."
+    },
+    {
+      "id": "pertinencia",
+      "term": "pertinencia",
+      "aliases": ["pertinente"],
+      "definition": "Cualidad de un argumento o dato que tiene relación directa con la tesis que pretende apoyar."
+    },
+    {
+      "id": "suficiencia",
+      "term": "suficiencia",
+      "definition": "Cualidad de la evidencia cuando basta para sostener una conclusión; un solo caso aislado no es evidencia suficiente."
+    },
+    {
+      "id": "falacia",
+      "term": "falacia",
+      "definition": "Razonamiento que parece válido pero no lo es, como atacar a la persona en lugar de su argumento (ad hominem) o generalizar a partir de un solo caso."
+    },
+    {
+      "id": "anecdotico",
+      "term": "anecdótico",
+      "aliases": ["anecdótica"],
+      "definition": "Que se basa en un caso particular o una experiencia personal, no en datos sistemáticos; una fuente anecdótica no basta para generalizar."
+    },
+    {
+      "id": "valorativo",
+      "term": "valorativo",
+      "aliases": ["valorativa"],
+      "definition": "Que expresa un juicio del autor, como los adjetivos «excelente», «lamentable» o «mejor»; es señal de opinión, no de hecho."
+    },
+    {
+      "id": "expositivo",
+      "term": "expositivo",
+      "aliases": ["expositiva"],
+      "definition": "Dicho de un texto: el que informa o explica un tema de forma objetiva, como un artículo de divulgación o una definición."
+    },
+    {
+      "id": "argumentativo",
+      "term": "argumentativo",
+      "aliases": ["argumentativa"],
+      "definition": "Dicho de un texto: el que busca convencer al lector de una tesis mediante razones y evidencias, como el ensayo o el editorial."
+    },
+    {
+      "id": "nota-informativa",
+      "term": "nota informativa",
+      "definition": "Texto periodístico breve que informa de un hecho reciente de forma objetiva, sin opinar; sigue la estructura de pirámide invertida.",
+      "note": "No confundir con el editorial, que sí opina sobre un tema."
+    },
+    {
+      "id": "piramide-invertida",
+      "term": "pirámide invertida",
+      "definition": "Estructura de la nota informativa que ordena la información de lo más a lo menos importante: lo esencial va en el primer párrafo."
+    },
+    {
+      "id": "lead",
+      "term": "lead",
+      "definition": "Primer párrafo o entrada de una nota informativa; resume el hecho al responder qué, quién, cuándo, dónde, cómo y por qué."
+    },
+    {
+      "id": "omnisciente",
+      "term": "omnisciente",
+      "definition": "Dicho del narrador en tercera persona que lo sabe todo sobre la historia, incluso lo que piensan y sienten los personajes."
+    },
+    {
+      "id": "desenlace",
+      "term": "desenlace",
+      "definition": "Parte final de un cuento en la que se resuelve el conflicto planteado en el nudo."
+    },
+    {
+      "id": "absoluto",
+      "term": "absoluto",
+      "definition": "Palabra que no admite excepciones, como «siempre», «nunca», «todos» o «únicamente»; en una opción, suele indicar que exagera lo que dice el texto."
+    },
+    {
+      "id": "muestra",
+      "term": "muestra",
+      "definition": "En un estudio, grupo de casos o personas que se analiza para sacar conclusiones sobre un conjunto mayor; si es pequeña, no permite generalizar."
+    },
+    {
+      "id": "generalizacion",
+      "term": "generalización",
+      "definition": "Conclusión que extiende a todos los casos lo observado en algunos; solo es válida si los datos la sustentan.",
+      "note": "La generalización apresurada es una falacia: concluye algo general a partir de uno o pocos casos."
+    },
+    {
+      "id": "asociacion",
+      "term": "asociación",
+      "definition": "Relación en la que dos fenómenos aparecen juntos o varían a la vez, como más cafeína y menos sueño; no demuestra que uno cause el otro.",
+      "note": "Asociación no es causa: puede haber otros factores que expliquen la relación."
+    }
+  ]
+}

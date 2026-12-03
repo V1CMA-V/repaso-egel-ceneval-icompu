@@ -1,0 +1,224 @@
+{
+  "terms": [
+    {
+      "id": "encapsulamiento",
+      "term": "encapsulamiento",
+      "aliases": [
+        "desencapsulamiento"
+      ],
+      "definition": "Proceso por el que cada capa agrega su propio encabezado a los datos de la capa superior antes de enviarlos; al recibir, los encabezados se quitan en orden inverso.",
+      "note": "No confundir con el encapsulamiento de la programación orientada a objetos (ocultar los datos de una clase)."
+    },
+    {
+      "id": "pdu",
+      "term": "PDU",
+      "definition": "Unidad de datos de protocolo: nombre que recibe el bloque de información en cada capa (bits, trama, paquete, segmento o datos)."
+    },
+    {
+      "id": "trama",
+      "term": "trama",
+      "definition": "PDU de la capa de enlace de datos: el paquete envuelto con un encabezado que incluye las direcciones MAC de origen y destino.",
+      "note": "Trama (capa 2) ≠ paquete (capa 3) ≠ segmento (capa 4)."
+    },
+    {
+      "id": "handshake",
+      "term": "handshake",
+      "definition": "Intercambio inicial de mensajes para establecer una conexión o negociar parámetros; en TCP son tres pasos: SYN, SYN-ACK y ACK."
+    },
+    {
+      "id": "syn",
+      "term": "SYN",
+      "definition": "Bandera de TCP con la que un equipo pide iniciar una conexión y sincronizar los números de secuencia; es el primer mensaje del handshake."
+    },
+    {
+      "id": "ack",
+      "term": "ACK",
+      "definition": "Confirmación (acknowledgment) que envía el receptor en TCP para indicar que recibió correctamente los datos o el mensaje anterior."
+    },
+    {
+      "id": "efimero",
+      "term": "efímero",
+      "definition": "Dicho de un puerto: temporal (rango 49152–65535) que el sistema asigna al cliente para una conexión y libera al terminarla."
+    },
+    {
+      "id": "broadcast",
+      "term": "broadcast",
+      "definition": "Envío de un mensaje a todos los equipos de la red local a la vez; también, la última dirección de una subred, reservada para ese fin.",
+      "note": "IPv6 no tiene broadcast: usa multicast y anycast."
+    },
+    {
+      "id": "multicast",
+      "term": "multicast",
+      "definition": "Envío de un mensaje a un grupo de equipos suscritos, no a todos ni a uno solo; por ejemplo, video IPTV."
+    },
+    {
+      "id": "anycast",
+      "term": "anycast",
+      "definition": "Envío al miembro más cercano de un grupo de equipos que comparten la misma dirección, como los servidores DNS raíz."
+    },
+    {
+      "id": "loopback",
+      "term": "loopback",
+      "definition": "Dirección que apunta al propio equipo (127.0.0.1 en IPv4, ::1 en IPv6); sirve para probar la pila de red local sin salir a la red."
+    },
+    {
+      "id": "full-duplex",
+      "term": "full-duplex",
+      "definition": "Modo en que un enlace transmite y recibe al mismo tiempo; con un switch en full-duplex ya no hay colisiones.",
+      "note": "En half-duplex se transmite o se recibe, pero no a la vez."
+    },
+    {
+      "id": "dominio-de-colision",
+      "term": "dominio de colisión",
+      "definition": "Zona de la red donde, si dos equipos transmiten a la vez, sus señales chocan; un hub forma uno solo y un switch crea uno por puerto."
+    },
+    {
+      "id": "dominio-de-broadcast",
+      "term": "dominio de broadcast",
+      "definition": "Conjunto de equipos que reciben un mismo mensaje de broadcast; solo los routers o las VLAN lo dividen.",
+      "note": "Un switch sin VLAN no separa dominios de broadcast."
+    },
+    {
+      "id": "punto-unico-de-falla",
+      "term": "punto único de falla",
+      "definition": "Componente cuya falla deja sin servicio a todo el sistema, como el switch central en una topología de estrella."
+    },
+    {
+      "id": "rj-45",
+      "term": "RJ-45",
+      "definition": "Conector de 8 pines que se coloca en los extremos de los cables UTP de Ethernet."
+    },
+    {
+      "id": "interferencia-electromagnetica",
+      "term": "interferencia electromagnética",
+      "definition": "Ruido que motores, cables eléctricos y otros equipos inducen en los cables de cobre y que degrada la señal; la fibra óptica es inmune a ella."
+    },
+    {
+      "id": "monomodo",
+      "term": "monomodo",
+      "definition": "Fibra óptica de núcleo muy delgado por la que viaja un solo haz de luz láser; alcanza kilómetros.",
+      "note": "Monomodo = largo alcance (entre edificios); multimodo = cientos de metros."
+    },
+    {
+      "id": "multimodo",
+      "term": "multimodo",
+      "definition": "Fibra óptica de núcleo más grueso que admite varios haces de luz (LED o láser corto); alcanza cientos de metros, dentro de edificios o campus."
+    },
+    {
+      "id": "coaxial",
+      "term": "coaxial",
+      "definition": "Cable de cobre con un conductor central rodeado de aislante y una malla metálica; hoy se usa en TV e Internet por cable."
+    },
+    {
+      "id": "traslape",
+      "term": "traslape",
+      "aliases": [
+        "traslapar",
+        "traslapan"
+      ],
+      "definition": "Superposición: en Wi-Fi, canales cuyas frecuencias se pisan e interfieren; en subneteo, rangos de direcciones que se enciman."
+    },
+    {
+      "id": "octeto",
+      "term": "octeto",
+      "definition": "Grupo de 8 bits; una dirección IPv4 se escribe como cuatro octetos en decimal (0 a 255) separados por puntos."
+    },
+    {
+      "id": "mascara-de-subred",
+      "term": "máscara de subred",
+      "aliases": [
+        "máscara"
+      ],
+      "definition": "Número de 32 bits que indica qué parte de una dirección IPv4 identifica a la red (bits en 1) y qué parte al host (bits en 0)."
+    },
+    {
+      "id": "cidr",
+      "term": "CIDR",
+      "definition": "Notación que escribe la máscara como prefijo con el número de bits de red (por ejemplo, /24) y permite máscaras de cualquier longitud, sin clases."
+    },
+    {
+      "id": "rfc",
+      "term": "RFC",
+      "definition": "Documento oficial que publica los estándares de Internet; el RFC 1918 define los rangos de direcciones IPv4 privadas."
+    },
+    {
+      "id": "nat",
+      "term": "NAT",
+      "definition": "Traducción de direcciones: el router cambia las IP privadas por una pública al salir a Internet, porque las privadas no se enrutan allí.",
+      "note": "NAT no cifra el tráfico; solo traduce direcciones."
+    },
+    {
+      "id": "punto-a-punto",
+      "term": "punto a punto",
+      "definition": "Enlace que conecta directamente solo dos dispositivos; entre dos routers basta una subred /30, que tiene 2 hosts útiles."
+    },
+    {
+      "id": "agotamiento-de-ipv4",
+      "term": "agotamiento de IPv4",
+      "definition": "Falta de direcciones IPv4 públicas libres, porque 32 bits solo dan unos 4300 millones; NAT lo atenúa e IPv6 lo resuelve."
+    },
+    {
+      "id": "hexadecimal",
+      "term": "hexadecimal",
+      "definition": "Sistema numérico de base 16 (dígitos 0–9 y letras a–f); cada dígito representa 4 bits, por eso se usa, por ejemplo, para escribir direcciones IPv6."
+    },
+    {
+      "id": "link-local",
+      "term": "link-local",
+      "definition": "Dirección IPv6 (fe80::/10) válida solo dentro del enlace local; no se enruta y cada interfaz la genera automáticamente."
+    },
+    {
+      "id": "ula",
+      "term": "ULA",
+      "definition": "Dirección local única de IPv6 (fc00::/7); equivale a las direcciones privadas de IPv4 y no se enruta en Internet."
+    },
+    {
+      "id": "nat64",
+      "term": "NAT64",
+      "definition": "Mecanismo de transición que traduce entre IPv6 e IPv4 para que equipos que solo tienen IPv6 alcancen servicios IPv4."
+    },
+    {
+      "id": "doble-pila",
+      "term": "doble pila",
+      "definition": "Técnica de transición en la que un equipo o router tiene configurados IPv4 e IPv6 al mismo tiempo y usa el que admita el destino."
+    },
+    {
+      "id": "retransmision",
+      "term": "retransmisión",
+      "aliases": [
+        "retransmitir",
+        "retransmite",
+        "retransmitirlo"
+      ],
+      "definition": "Reenvío de datos que el receptor no confirmó; TCP lo hace para garantizar la entrega, mientras que UDP no retransmite."
+    },
+    {
+      "id": "fiabilidad",
+      "term": "fiabilidad",
+      "aliases": [
+        "fiable"
+      ],
+      "definition": "Capacidad de funcionar sin fallas; en transporte (TCP), garantía de que los datos llegan completos, sin errores y en orden gracias a confirmaciones."
+    },
+    {
+      "id": "voip",
+      "term": "VoIP",
+      "definition": "Voz sobre IP: llamadas telefónicas transportadas como paquetes por una red de datos; es muy sensible a la latencia y al jitter."
+    },
+    {
+      "id": "repetidor",
+      "term": "repetidor",
+      "definition": "Dispositivo de capa 1 que regenera y amplifica la señal para extender la distancia que puede cubrir un cable."
+    },
+    {
+      "id": "enrutable",
+      "term": "enrutable",
+      "definition": "Que puede reenviarse entre redes distintas mediante routers; las direcciones IP lo son, las MAC solo sirven dentro de la red local."
+    },
+    {
+      "id": "mnemotecnica",
+      "term": "mnemotécnica",
+      "definition": "Técnica o frase que ayuda a memorizar algo, como una oración cuyas iniciales coinciden con las capas del modelo OSI."
+    }
+  ]
+}

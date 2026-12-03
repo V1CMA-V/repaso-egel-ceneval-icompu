@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import { AREAS } from '@/lib/curriculum';
+import { buildEntries, type GlossaryEntry } from '@/lib/glossary';
+
+// Same entries/anchors as the lesson cards (src/lib/rehype-glossary.ts), so "Ver en el glosario" lands here.
+const files = await getCollection('glossary');
+const entries = buildEntries(files.map((f) => ({ fileId: f.id, terms: f.data.terms })));
+const byTerm = (a: GlossaryEntry, b: GlossaryEntry) => a.term.localeCompare(b.term, 'es', { sensitivity: 'base' });
+
+const known = new Set(AREAS.flatMap((a) => a.sections.map((s) => s.key)));
+const groups = AREAS.map((area) => ({
+  key: area.slug,
+  title: area.title,
+  sections: area.sections
+    .map((s) => ({ key: s.key, title: `${s.code} ${s.title}`, terms: entries.filter((e) => e.sectionKey === s.key).sort(byTerm) }))
+    .filter((s) => s.terms.length > 0),
+})).filter((a) => a.sections.length > 0);
+const others = entries.filter((e) => !known.has(e.sectionKey)).sort(byTerm);
+if (others.length > 0) groups.push({ key: 'otros', title: 'Otros', sections: [{ key: 'otros', title: 'Otros términos', terms: others }] });
+
+// Accent-insensitive search text (the lesson matching is accent-sensitive, the search box is forgiving).
+const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const searchText = (e: GlossaryEntry) => fold([e.term, ...(e.aliases ?? []), e.definition].join(' '));
+---
+
+<Base title="Glosario" description="Glosario de términos poco comunes de las lecciones del EGEL Plus ICOMPU.">
+  <h1 class="font-display text-4xl font-extrabold">Glosario</h1>
+  <p class="mt-2 text-sm text-[color:var(--muted)]">
+    Términos poco comunes de las lecciones. En cada lección, la primera aparición de un término se subraya: pasa el cursor o tócalo para ver su definición.
+  </p>
+
+  {entries.length === 0 ? (
+    <p class="panel mt-6 p-4 text-sm text-[color:var(--muted)]">Todavía no hay términos en el glosario.</p>
+  ) : (
+    <div data-glossary>
+      <input
+        type="search"
+        placeholder="> buscar término…"
+        aria-label="Buscar en el glosario"
+        aria-controls="glossary-list"
+        class="panel mt-6 w-full px-3 py-2"
+        data-glossary-search
+      />
+      <p class="mt-2 text-xs text-[color:var(--muted)]" aria-live="polite" data-glossary-count>{entries.length} términos</p>
+
+      <div id="glossary-list">
+        {groups.map((area) => (
+          <section class="mt-8" data-glossary-group>
+            <h2 class="text-xs font-bold uppercase tracking-widest text-accent">{area.title}</h2>
+            {area.sections.map((s) => (
+              <section class="mt-4" data-glossary-group>
+                <h3 class="border-b border-[color:var(--line)] pb-1 text-sm font-bold text-[color:var(--muted)]">{s.title}</h3>
+                <dl class="mt-2 grid gap-2">
+                  {s.terms.map((t) => (
+                    <div id={t.anchor} class="glossary-item scroll-mt-6 rounded-lg px-3 py-2" data-glossary-item data-search={searchText(t)}>
+                      <dt class="font-display font-bold">
+                        <a href={`#${t.anchor}`} class="hover:text-accent">{t.term}</a>
+                        {t.aliases && t.aliases.length > 0 && (
+                          <span class="ml-1 text-xs font-normal text-[color:var(--muted)]">({t.aliases.join(', ')})</span>
+                        )}
+                      </dt>
+                      <dd class="font-display mt-0.5 text-[0.95rem] leading-relaxed">{t.definition}</dd>
+                      {t.note && <dd class="font-display mt-1 text-sm italic text-[color:var(--muted)]">{t.note}</dd>}
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+          </section>
+        ))}
+      </div>
+      <p class="panel mt-6 p-4 text-sm text-[color:var(--muted)]" hidden data-glossary-empty>Sin resultados.</p>
+    </div>
+  )}
+</Base>
+
+<style>
+  .glossary-item:target { background: var(--color-accent-soft); outline: 1px solid var(--color-accent); }
+</style>
+
+<script>
+  // Runs once per visit with the ClientRouter: bind on every page load and drop the previous listeners.
+  let controller: AbortController | undefined;
+  const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+
+  document.addEventListener('astro:page-load', () => {
+    controller?.abort();
+    controller = undefined;
+    const root = document.querySelector<HTMLElement>('[data-glossary]');
+    const input = root?.querySelector<HTMLInputElement>('[data-glossary-search]');
+    if (!root || !input) return;
+    controller = new AbortController();
+    const items = [...root.querySelectorAll<HTMLElement>('[data-glossary-item]')];
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-glossary-group]')].reverse(); // sections before areas
+    const count = root.querySelector<HTMLElement>('[data-glossary-count]');
+    const empty = root.querySelector<HTMLElement>('[data-glossary-empty]');
+
+    const filter = () => {
+      const q = fold(input.value);
+      let shown = 0;
+      for (const item of items) {
+        const match = !q || (item.dataset.search ?? '').includes(q);
+        item.hidden = !match;
+        if (match) shown++;
+      }
+      for (const g of groups) g.hidden = !g.querySelector('[data-glossary-item]:not([hidden])');
+      if (count) count.textContent = `${shown} ${shown === 1 ? 'término' : 'términos'}`;
+      if (empty) empty.hidden = shown > 0;
+    };
+    input.addEventListener('input', filter, { signal: controller.signal });
+    if (input.value) filter();
+  });
+</script>

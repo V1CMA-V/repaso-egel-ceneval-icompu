@@ -166,3 +166,39 @@ html::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--color
 @media (min-width: 64rem) {
   :root:not(.sidebar-collapsed) .pomo-pill { display: none; }
 }
+
+/* Glossary terms in lessons (markup from src/lib/rehype-glossary.ts, behavior in GlossaryCards.astro).
+   The card is display:none while closed so it never enters text selection/copy or the page height. */
+.gloss { position: relative; }
+.gloss-term {
+  font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; margin: 0;
+  text-align: inherit; user-select: text; -webkit-user-select: text;
+  text-decoration: underline dotted color-mix(in srgb, var(--color-accent) 75%, transparent);
+  text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; cursor: help;
+}
+.gloss-term:hover, .gloss[data-open] .gloss-term { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+.gloss-card {
+  display: none; position: absolute; z-index: 25; top: calc(100% + 0.4rem); left: 0;
+  translate: var(--gloss-shift, 0px) 0;
+  width: max-content; max-width: min(20rem, calc(100vw - 1rem));
+  padding: 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--panel);
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.35), 0 2px 6px -2px rgb(0 0 0 / 0.12);
+  color: var(--ink); font-family: var(--font-display); font-size: 0.875rem; line-height: 1.45;
+  font-weight: 400; font-style: normal; text-align: left; text-transform: none; letter-spacing: normal; white-space: normal;
+  animation: var(--animate-reveal);
+}
+/* Invisible bridge over the gap so moving the pointer from the word to the card keeps it open. */
+.gloss-card::before { content: ''; position: absolute; left: 0; right: 0; top: -0.5rem; height: 0.5rem; }
+.gloss[data-place='top'] .gloss-card { top: auto; bottom: calc(100% + 0.4rem); }
+.gloss[data-place='top'] .gloss-card::before { top: auto; bottom: -0.5rem; }
+.gloss:hover .gloss-card, .gloss:focus-within .gloss-card, .gloss[data-open] .gloss-card { display: block; }
+.gloss[data-dismissed] .gloss-card { display: none; }
+.gloss-card > * { display: block; }
+.gloss-card-term { color: var(--color-accent); font-weight: 700; margin-bottom: 0.2rem; }
+.gloss-card-note { margin-top: 0.4rem; color: var(--muted); font-style: italic; }
+.prose-lesson .gloss-card .gloss-card-link, .gloss-card-link {
+  margin-top: 0.5rem; width: fit-content; color: var(--color-accent); font-size: 0.8rem; font-weight: 600; text-decoration: none;
+}
+.gloss-card-link:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .gloss-card { animation: none; } }
+@media print { .gloss-card { display: none !important; } .gloss-term { text-decoration: none; } }

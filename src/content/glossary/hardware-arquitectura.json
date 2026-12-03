@@ -1,0 +1,257 @@
+{
+  "terms": [
+    {
+      "id": "msb",
+      "term": "MSB",
+      "definition": "Bit más significativo (Most Significant Bit): el de mayor peso, situado más a la izquierda. En complemento a 2 indica el signo.",
+      "note": "No confundir con LSB, el bit menos significativo (el de la derecha)."
+    },
+    {
+      "id": "complemento-a-2",
+      "term": "complemento a 2",
+      "definition": "Forma estándar de representar enteros con signo: un negativo se obtiene invirtiendo los bits del positivo y sumando 1. Tiene un solo cero.",
+      "note": "Invertir sin sumar 1 es el complemento a 1, otra representación."
+    },
+    {
+      "id": "desbordamiento",
+      "term": "desbordamiento",
+      "aliases": ["overflow"],
+      "definition": "Situación en la que el resultado de una operación con signo no cabe en el rango representable con los bits disponibles y se lee un valor erróneo.",
+      "note": "No es lo mismo que el acarreo: el acarreo importa en números sin signo."
+    },
+    {
+      "id": "acarreo",
+      "term": "acarreo",
+      "aliases": ["carry"],
+      "definition": "Bit que \"se lleva\" a la siguiente posición cuando una suma de una columna excede 1. El acarreo final indica desborde solo en números sin signo."
+    },
+    {
+      "id": "bcd",
+      "term": "BCD",
+      "definition": "Decimal codificado en binario (Binary-Coded Decimal): cada dígito decimal se guarda por separado en 4 bits; 25 se escribe 0010 0101.",
+      "note": "No es lo mismo que convertir el número completo a binario (25 = 11001)."
+    },
+    {
+      "id": "punto-flotante",
+      "term": "punto flotante",
+      "definition": "Representación de números reales como signo, mantisa y exponente (notación científica en binario), lo que permite valores muy grandes o muy pequeños."
+    },
+    {
+      "id": "mantisa",
+      "term": "mantisa",
+      "definition": "Parte de un número en punto flotante que guarda sus dígitos significativos; en IEEE 754 se almacena solo la fracción después del 1 implícito."
+    },
+    {
+      "id": "sesgo",
+      "term": "sesgo",
+      "aliases": ["bias"],
+      "definition": "Valor fijo que se suma al exponente en IEEE 754 (127 en simple, 1023 en doble) para poder representar exponentes negativos sin signo.",
+      "note": "No es el sesgo estadístico: aquí es un desplazamiento numérico."
+    },
+    {
+      "id": "subnormal",
+      "term": "subnormal",
+      "definition": "Número en punto flotante con exponente todo en 0 y sin 1 implícito; permite representar valores muy cercanos a cero con menos precisión."
+    },
+    {
+      "id": "nan",
+      "term": "NaN",
+      "definition": "\"Not a Number\": valor especial de IEEE 754 (exponente todo en 1 y mantisa distinta de 0) que resulta de operaciones indefinidas como 0/0."
+    },
+    {
+      "id": "bandera",
+      "term": "bandera",
+      "aliases": ["flag"],
+      "definition": "Bit de un registro de estado que la CPU activa según el resultado de la última operación (cero, acarreo, signo, overflow); los saltos condicionales lo consultan."
+    },
+    {
+      "id": "dsp",
+      "term": "DSP",
+      "definition": "Procesador digital de señales (Digital Signal Processor): chip optimizado para cálculos repetitivos sobre señales como audio o video.",
+      "note": "También se usa DSP para la disciplina (procesamiento digital de señales), no solo para el chip."
+    },
+    {
+      "id": "opcode",
+      "term": "opcode",
+      "aliases": ["código de operación"],
+      "definition": "Campo de una instrucción de máquina que indica qué operación realizar (sumar, mover, saltar…); el resto de los campos son los operandos."
+    },
+    {
+      "id": "write-back",
+      "term": "write-back",
+      "definition": "En el pipeline, etapa final que escribe el resultado en el registro destino. En caché, política que escribe solo en la caché y actualiza la memoria al reemplazar el bloque.",
+      "note": "El mismo término nombra una etapa del pipeline y una política de escritura de caché."
+    },
+    {
+      "id": "pipeline",
+      "term": "pipeline",
+      "aliases": ["segmentación"],
+      "definition": "Técnica que divide la ejecución de instrucciones en etapas para que varias se procesen a la vez, solapadas, como una línea de ensamblaje."
+    },
+    {
+      "id": "latencia",
+      "term": "latencia",
+      "definition": "Tiempo que tarda una operación individual desde que se solicita hasta que termina (una instrucción, un acceso a memoria, la atención a un evento).",
+      "note": "No es el ancho de banda ni el throughput, que miden cantidad de trabajo por unidad de tiempo."
+    },
+    {
+      "id": "throughput",
+      "term": "throughput",
+      "definition": "Cantidad de trabajo completado por unidad de tiempo, por ejemplo instrucciones terminadas por ciclo. El pipeline lo aumenta sin reducir la latencia."
+    },
+    {
+      "id": "riesgo",
+      "term": "riesgo",
+      "aliases": ["hazard"],
+      "definition": "Situación en el pipeline que impide que la siguiente instrucción avance en su ciclo: dependencia de datos, salto (control) o conflicto por un recurso (estructural).",
+      "note": "No es un riesgo de seguridad: es un conflicto entre instrucciones solapadas."
+    },
+    {
+      "id": "forwarding",
+      "term": "forwarding",
+      "aliases": ["adelantamiento"],
+      "definition": "Técnica que envía el resultado de una instrucción directamente a la siguiente que lo necesita, sin esperar a que se escriba en el registro."
+    },
+    {
+      "id": "burbuja",
+      "term": "burbuja",
+      "aliases": ["stall"],
+      "definition": "Ciclo en que el pipeline se detiene o inserta una instrucción vacía para esperar a que se resuelva un riesgo; reduce el rendimiento."
+    },
+    {
+      "id": "cpi",
+      "term": "CPI",
+      "definition": "Ciclos por instrucción: número promedio de ciclos de reloj que tarda cada instrucción. Junto con la frecuencia y el número de instrucciones da el tiempo de CPU."
+    },
+    {
+      "id": "taxonomia-de-flynn",
+      "term": "taxonomía de Flynn",
+      "definition": "Clasificación de arquitecturas según cuántos flujos de instrucciones y de datos procesan a la vez: SISD, SIMD, MISD y MIMD."
+    },
+    {
+      "id": "localidad",
+      "term": "localidad",
+      "definition": "Tendencia de los programas a reutilizar datos recientes (temporal) y a acceder a direcciones cercanas (espacial). Es lo que hace eficaz a la caché."
+    },
+    {
+      "id": "sram",
+      "term": "SRAM",
+      "definition": "RAM estática: guarda cada bit en un circuito biestable, no necesita refresco y es muy rápida pero cara y voluminosa; se usa en cachés.",
+      "note": "No confundir con DRAM: la S es de estática, la D de dinámica."
+    },
+    {
+      "id": "dram",
+      "term": "DRAM",
+      "definition": "RAM dinámica: guarda cada bit como carga en un capacitor, por lo que debe refrescarse periódicamente; es densa y barata y forma la memoria principal."
+    },
+    {
+      "id": "refresco",
+      "term": "refresco",
+      "definition": "Relectura y reescritura periódica de cada celda de DRAM para reponer la carga que pierde su capacitor; sin ella los datos se borrarían.",
+      "note": "Nada que ver con la tasa de refresco de un monitor."
+    },
+    {
+      "id": "firmware",
+      "term": "firmware",
+      "definition": "Software grabado en una memoria no volátil de un dispositivo que controla su hardware a bajo nivel, como el BIOS/UEFI de la tarjeta madre."
+    },
+    {
+      "id": "bios",
+      "term": "BIOS",
+      "definition": "Sistema básico de entrada/salida: firmware de la tarjeta madre que hace el autodiagnóstico, inicializa el hardware y arranca el sistema operativo."
+    },
+    {
+      "id": "uefi",
+      "term": "UEFI",
+      "definition": "Interfaz de firmware extensible unificada: sucesor moderno del BIOS, con soporte para discos GPT de más de 2 TB, interfaz gráfica y Secure Boot."
+    },
+    {
+      "id": "cmos",
+      "term": "CMOS",
+      "definition": "Tecnología de transistores complementarios de bajo consumo. En la PC nombra la pequeña RAM, alimentada por una pila, que guarda la configuración y la hora.",
+      "note": "Si se pierde la hora al apagar, la culpable suele ser la pila CMOS, no el firmware."
+    },
+    {
+      "id": "etiqueta",
+      "term": "etiqueta",
+      "aliases": ["tag"],
+      "definition": "Parte alta de una dirección que se guarda junto a cada línea de caché para saber de qué bloque de memoria es copia y detectar aciertos."
+    },
+    {
+      "id": "dirty-bit",
+      "term": "dirty bit",
+      "aliases": ["bit sucio"],
+      "definition": "Bit que marca una línea de caché modificada que aún no se ha copiado a memoria; en write-back indica que hay que escribirla al reemplazarla."
+    },
+    {
+      "id": "tlb",
+      "term": "TLB",
+      "definition": "Translation Lookaside Buffer: pequeña caché que guarda traducciones recientes de página virtual a marco físico para no consultar siempre la tabla de páginas."
+    },
+    {
+      "id": "raid",
+      "term": "RAID",
+      "definition": "Arreglo redundante de discos independientes: combina varios discos para ganar velocidad, tolerancia a fallos o ambas, según el nivel.",
+      "note": "RAID no sustituye un respaldo: no protege contra borrados ni ransomware."
+    },
+    {
+      "id": "ancho-de-banda",
+      "term": "ancho de banda",
+      "definition": "Cantidad de datos que se pueden transferir por unidad de tiempo (por ejemplo GB/s) en una memoria, bus o enlace.",
+      "note": "No es la latencia: un enlace puede mover muchos datos por segundo y aun así tardar en responder."
+    },
+    {
+      "id": "modo-de-direccionamiento",
+      "term": "modo de direccionamiento",
+      "aliases": ["modos de direccionamiento"],
+      "definition": "Regla que indica cómo una instrucción localiza su operando: dentro de ella, en una dirección, en un registro o calculando base + índice, entre otras."
+    },
+    {
+      "id": "indexado",
+      "term": "indexado",
+      "definition": "Modo de direccionamiento en el que la dirección del dato se calcula sumando una dirección base y el valor de un registro índice; ideal para recorrer arreglos."
+    },
+    {
+      "id": "dma",
+      "term": "DMA",
+      "definition": "Acceso directo a memoria: un controlador copia bloques entre un periférico y la memoria sin que la CPU mueva cada dato; la CPU solo inicia y recibe aviso al final."
+    },
+    {
+      "id": "contexto",
+      "term": "contexto",
+      "definition": "Estado de la CPU necesario para reanudar un programa interrumpido: contador de programa, banderas y registros. Se guarda antes de la ISR y se restaura al salir.",
+      "note": "No es el sentido cotidiano de \"situación\": es un conjunto concreto de valores de registros."
+    },
+    {
+      "id": "vector-de-interrupciones",
+      "term": "vector de interrupciones",
+      "definition": "Tabla en memoria que asocia cada tipo de interrupción con la dirección de su rutina de servicio, para que la CPU sepa a dónde saltar."
+    },
+    {
+      "id": "enmascarable",
+      "term": "enmascarable",
+      "definition": "Se dice de la interrupción que el software puede desactivar temporalmente (enmascarar); las no enmascarables (NMI) siempre se atienden."
+    },
+    {
+      "id": "host",
+      "term": "host",
+      "definition": "En USB, el controlador anfitrión (normalmente la computadora) que administra el bus, asigna direcciones e inicia todas las transferencias."
+    },
+    {
+      "id": "handshake",
+      "term": "handshake",
+      "definition": "Intercambio de confirmación entre dos dispositivos; en USB son paquetes cortos (ACK, NAK, STALL) que indican si una transferencia se recibió bien."
+    },
+    {
+      "id": "crc",
+      "term": "CRC",
+      "definition": "Verificación de redundancia cíclica: código calculado sobre los datos y enviado con ellos para que el receptor detecte errores de transmisión."
+    },
+    {
+      "id": "reactivo",
+      "term": "reactivo",
+      "definition": "En exámenes como el EGEL de CENEVAL, cada pregunta o ítem que se debe responder.",
+      "note": "No es el reactivo químico ni el adjetivo \"que reacciona\"."
+    }
+  ]
+}

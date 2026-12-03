@@ -1,0 +1,273 @@
+{
+  "terms": [
+    {
+      "id": "tiempo-real",
+      "term": "tiempo real",
+      "definition": "Requisito de que la respuesta no solo sea correcta sino que llegue antes de un plazo; en tiempo real duro perder el plazo es una falla (frenos ABS)."
+    },
+    {
+      "id": "mcu",
+      "term": "MCU",
+      "aliases": [
+        "microcontrolador"
+      ],
+      "definition": "Chip que integra CPU, memoria y periféricos (GPIO, ADC, timers, UART); es barato y de bajo consumo, ideal para control dedicado.",
+      "note": "No es lo mismo que un microprocesador, que necesita memoria y periféricos externos."
+    },
+    {
+      "id": "divisor-de-voltaje",
+      "term": "divisor de voltaje",
+      "definition": "Dos resistencias en serie cuya unión entrega una fracción del voltaje de entrada; con un termistor o LDR convierte su cambio de resistencia en voltaje para el ADC."
+    },
+    {
+      "id": "fpga",
+      "term": "FPGA",
+      "definition": "Chip de lógica reconfigurable: en lugar de ejecutar instrucciones, se configura como circuito digital (con VHDL o Verilog) que opera realmente en paralelo."
+    },
+    {
+      "id": "asic",
+      "term": "ASIC",
+      "definition": "Circuito integrado diseñado a la medida para una sola aplicación; no se puede reprogramar, pero en producción masiva da el menor costo y consumo por unidad."
+    },
+    {
+      "id": "rtos",
+      "term": "RTOS",
+      "definition": "Sistema operativo de tiempo real: reparte el procesador entre tareas con prioridades mediante un planificador para garantizar tiempos de respuesta."
+    },
+    {
+      "id": "flotante",
+      "term": "flotante",
+      "definition": "Estado de una entrada digital que no está conectada a ningún nivel definido; capta ruido y lee 0 o 1 al azar, por eso se usa pull-up o pull-down."
+    },
+    {
+      "id": "pull-up",
+      "term": "pull-up",
+      "definition": "Resistencia que conecta una entrada a VCC para que en reposo lea 1; con un botón a tierra, al pulsarlo la entrada lee 0.",
+      "note": "Con pull-up la lógica es invertida: sin pulsar = 1, pulsado = 0."
+    },
+    {
+      "id": "pull-down",
+      "term": "pull-down",
+      "definition": "Resistencia que conecta una entrada a tierra para que en reposo lea 0 y solo pase a 1 cuando el botón la lleva a VCC."
+    },
+    {
+      "id": "rebote",
+      "term": "rebote",
+      "aliases": [
+        "bounce"
+      ],
+      "definition": "Serie de contactos y separaciones rápidas (5–20 ms) que produce un botón o interruptor mecánico al accionarse; puede contarse como varias pulsaciones."
+    },
+    {
+      "id": "antirrebote",
+      "term": "antirrebote",
+      "definition": "Técnica para ignorar los rebotes de un botón: por hardware (capacitor y disparador Schmitt) o por software (esperar unos ms y confirmar el estado)."
+    },
+    {
+      "id": "interrupcion",
+      "term": "interrupción",
+      "definition": "Señal que detiene momentáneamente el programa principal para ejecutar una rutina de atención ante un evento (pin, timer), y luego lo reanuda."
+    },
+    {
+      "id": "polling",
+      "term": "polling",
+      "definition": "Revisar periódicamente, dentro de un ciclo, si ocurrió un evento; es más simple que una interrupción pero gasta tiempo de CPU y puede reaccionar tarde."
+    },
+    {
+      "id": "adc",
+      "term": "ADC",
+      "definition": "Convertidor analógico-digital: mide un voltaje y lo traduce a un número entero entre 0 y 2ⁿ − 1, según sus n bits y su voltaje de referencia."
+    },
+    {
+      "id": "lsb",
+      "term": "LSB",
+      "definition": "Bit menos significativo; en un ADC, el cambio de voltaje que representa un paso del código: Vref ÷ 2ⁿ. Es su resolución."
+    },
+    {
+      "id": "pwm",
+      "term": "PWM",
+      "aliases": [
+        "modulación por ancho de pulso"
+      ],
+      "definition": "Técnica que conmuta un pin entre 0 y VCC a frecuencia fija variando el tiempo en alto; así entrega una potencia o voltaje promedio ajustable."
+    },
+    {
+      "id": "ciclo-de-trabajo",
+      "term": "ciclo de trabajo",
+      "definition": "Porcentaje de cada periodo PWM en que la señal está en alto; el voltaje promedio es ese porcentaje por VCC (30 % de 5 V = 1.5 V).",
+      "note": "La potencia la regula el ciclo de trabajo, no la frecuencia del PWM."
+    },
+    {
+      "id": "servomotor",
+      "term": "servomotor",
+      "aliases": [
+        "servo"
+      ],
+      "definition": "Motor con realimentación interna que se coloca en un ángulo (típico 0–180°) según el ancho de un pulso de 1 a 2 ms repetido cada 20 ms."
+    },
+    {
+      "id": "mosfet",
+      "term": "MOSFET",
+      "definition": "Transistor de efecto de campo usado como interruptor electrónico: con la débil señal de un pin conmuta cargas de DC de alta corriente, incluso con PWM."
+    },
+    {
+      "id": "diodo-de-rueda-libre",
+      "term": "diodo de rueda libre",
+      "aliases": [
+        "diodo flyback",
+        "flyback"
+      ],
+      "definition": "Diodo en paralelo con una carga inductiva (motor, bobina de relé) que da salida a la corriente al apagarla y absorbe el pico de voltaje que dañaría al circuito."
+    },
+    {
+      "id": "driver",
+      "term": "driver",
+      "definition": "Circuito intermedio (transistor, MOSFET, puente H, relé) que amplifica la señal de un pin del MCU para manejar una carga que pide más corriente o voltaje.",
+      "note": "Aquí es hardware, no el controlador de software de un sistema operativo."
+    },
+    {
+      "id": "puente-h",
+      "term": "puente H",
+      "definition": "Arreglo de cuatro interruptores (transistores) en forma de H que permite invertir la polaridad aplicada a un motor DC y así cambiar su sentido de giro."
+    },
+    {
+      "id": "rele",
+      "term": "relé",
+      "definition": "Interruptor electromecánico: una bobina mueve un contacto que conmuta cargas AC o DC altas y deja aislado eléctricamente al microcontrolador."
+    },
+    {
+      "id": "motor-a-pasos",
+      "term": "motor a pasos",
+      "aliases": [
+        "stepper",
+        "paso a paso"
+      ],
+      "definition": "Motor que avanza un ángulo fijo por cada pulso (por ejemplo 1.8°, 200 pasos por vuelta); permite posicionar con precisión en lazo abierto, sin sensor."
+    },
+    {
+      "id": "encoder",
+      "term": "encoder",
+      "definition": "Sensor acoplado a un eje que genera pulsos al girar; contándolos se obtiene la posición o velocidad del motor para realimentar el control."
+    },
+    {
+      "id": "baud-rate",
+      "term": "baud rate",
+      "aliases": [
+        "baud"
+      ],
+      "definition": "Velocidad de transmisión serial en símbolos (bits) por segundo; en UART ambos extremos deben configurar el mismo valor o se reciben datos basura."
+    },
+    {
+      "id": "uart",
+      "term": "UART",
+      "definition": "Periférico de comunicación serial asíncrona punto a punto: envía por TX y recibe por RX, sin reloj compartido, usando un baud rate acordado."
+    },
+    {
+      "id": "trama",
+      "term": "trama",
+      "definition": "Paquete con formato fijo en que se envían los datos; en UART 8N1 lleva un bit de inicio, 8 de datos y uno de paro (10 bits por byte)."
+    },
+    {
+      "id": "full-duplex",
+      "term": "full-duplex",
+      "aliases": [
+        "half-duplex"
+      ],
+      "definition": "Full-duplex: se puede enviar y recibir al mismo tiempo (UART, SPI). Half-duplex: ambos sentidos comparten la línea y se turnan (I2C)."
+    },
+    {
+      "id": "diferencial",
+      "term": "diferencial",
+      "definition": "Señal enviada por dos hilos con valores opuestos; el receptor mira su diferencia, así el ruido que afecta a ambos se cancela (RS-485, CAN)."
+    },
+    {
+      "id": "esclavo",
+      "term": "esclavo",
+      "aliases": [
+        "maestro"
+      ],
+      "definition": "En un bus, el maestro inicia la comunicación y genera el reloj; el esclavo solo responde cuando el maestro lo direcciona o lo selecciona."
+    },
+    {
+      "id": "ack",
+      "term": "ACK",
+      "definition": "Acuse de recibo: bit que el receptor envía en I2C tras cada byte para confirmar que lo recibió correctamente."
+    },
+    {
+      "id": "modbus",
+      "term": "Modbus",
+      "definition": "Protocolo de comunicación industrial maestro-esclavo muy extendido; su versión RTU suele viajar sobre RS-485."
+    },
+    {
+      "id": "can",
+      "term": "CAN",
+      "definition": "Bus diferencial multimaestro de dos hilos (CAN-H, CAN-L) con prioridad por identificador; es el estándar en automóviles por su robustez al ruido."
+    },
+    {
+      "id": "ble",
+      "term": "BLE",
+      "definition": "Bluetooth de bajo consumo: variante de Bluetooth para enviar pocos datos a decenas de metros gastando muy poca batería."
+    },
+    {
+      "id": "wearable",
+      "term": "wearable",
+      "definition": "Dispositivo electrónico que se lleva puesto, como un reloj o pulsera inteligente; necesita muy bajo consumo y suele usar BLE."
+    },
+    {
+      "id": "red-en-malla",
+      "term": "red en malla",
+      "aliases": [
+        "malla"
+      ],
+      "definition": "Red en la que cada nodo retransmite los mensajes de otros, de modo que la cobertura crece con cada dispositivo; la usan Zigbee y Thread."
+    },
+    {
+      "id": "termistor",
+      "term": "termistor",
+      "definition": "Resistencia cuyo valor cambia mucho con la temperatura; en uno NTC baja al calentarse. Se lee con un divisor de voltaje y el ADC."
+    },
+    {
+      "id": "imu",
+      "term": "IMU",
+      "definition": "Unidad de medición inercial: combina acelerómetro y giroscopio (6 ejes) y a veces magnetómetro (9 ejes) para estimar la orientación."
+    },
+    {
+      "id": "deriva",
+      "scope": "section",
+      "term": "deriva",
+      "definition": "Error que crece con el tiempo al integrar la lectura del giroscopio para obtener el ángulo, porque se acumulan pequeños errores de medición."
+    },
+    {
+      "id": "fusion-de-sensores",
+      "term": "fusión de sensores",
+      "aliases": [
+        "fusión",
+        "fusiona"
+      ],
+      "definition": "Combinar lecturas de varios sensores (por ejemplo con filtro complementario o de Kalman) para obtener una estimación mejor que la de cualquiera por separado."
+    },
+    {
+      "id": "nmea",
+      "term": "NMEA",
+      "definition": "Formato estándar de texto en que un receptor GPS envía, normalmente por UART, frases con posición, hora y velocidad."
+    },
+    {
+      "id": "trilateracion",
+      "term": "trilateración",
+      "definition": "Cálculo de una posición a partir de las distancias a puntos conocidos; el GPS usa 3 satélites para la posición y un cuarto para corregir su reloj."
+    },
+    {
+      "id": "efector-final",
+      "term": "efector final",
+      "aliases": [
+        "efector"
+      ],
+      "definition": "Herramienta en el extremo de un brazo robótico (pinza, soldador, ventosa); la cinemática calcula su posición a partir de los ángulos de las articulaciones."
+    },
+    {
+      "id": "broker",
+      "term": "broker",
+      "definition": "Servidor central de MQTT que recibe los mensajes publicados en cada tema y los reenvía a los clientes suscritos a ese tema."
+    }
+  ]
+}

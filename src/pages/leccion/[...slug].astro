@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import CompleteButton from '@/components/react/CompleteButton';
 import LessonPractice from '@/components/LessonPractice.astro';
+import GlossaryCards from '@/components/GlossaryCards.astro';
 import LessonToc from '@/components/LessonToc.astro';
 import ReadingProgress from '@/components/ReadingProgress.astro';
 import { getLessons } from '@/lib/content';
@@ -30,6 +31,7 @@ const toc = headings.filter((h) => h.depth === 2);
 ---
 
 <Base title={lesson.data.title} description={lesson.data.summary}>
+  <GlossaryCards />
   <ReadingProgress lessonId={lesson.id} title={lesson.data.title} section={`${section?.code ?? ''} ${section?.title ?? ''}`.trim()} />
   <div class="lesson-layout">
     <p class="text-xs uppercase tracking-widest text-accent">{area?.title} · {section?.code} {section?.title}</p>

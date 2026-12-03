@@ -1,0 +1,282 @@
+{
+  "terms": [
+    {
+      "id": "silaba-tonica",
+      "term": "sílaba tónica",
+      "aliases": ["tónica"],
+      "definition": "Sílaba que se pronuncia con mayor intensidad dentro de una palabra, como «mi» en «camino»; según la regla, puede llevar tilde o no."
+    },
+    {
+      "id": "aguda",
+      "term": "aguda",
+      "definition": "Palabra cuya sílaba tónica es la última; lleva tilde si termina en n, s o vocal: «camión», «café», pero «reloj»."
+    },
+    {
+      "id": "esdrujula",
+      "term": "esdrújula",
+      "definition": "Palabra cuya sílaba tónica es la antepenúltima; siempre lleva tilde, como «código» o «médico»."
+    },
+    {
+      "id": "monosilabo",
+      "term": "monosílabo",
+      "definition": "Palabra de una sola sílaba, como «fue», «dio» o «sol»; no lleva tilde, salvo la diacrítica (tú/tu, él/el)."
+    },
+    {
+      "id": "diptongo",
+      "term": "diptongo",
+      "definition": "Secuencia de dos vocales en una misma sílaba: una abierta con una cerrada átona, o dos cerradas distintas, como en «bien» o «cuidado»."
+    },
+    {
+      "id": "triptongo",
+      "term": "triptongo",
+      "definition": "Secuencia de tres vocales en una misma sílaba (cerrada átona + abierta + cerrada átona), como en «estudiáis» o «Paraguay»."
+    },
+    {
+      "id": "hiato",
+      "term": "hiato",
+      "definition": "Secuencia de dos vocales que se pronuncian en sílabas distintas, como en «le-ón» o «dí-a».",
+      "note": "Si la vocal cerrada es tónica (día, país, baúl), lleva tilde aunque la regla general no lo pida."
+    },
+    {
+      "id": "vocal-abierta",
+      "term": "vocal abierta",
+      "definition": "Cada una de las vocales a, e, o, que se pronuncian con mayor abertura de la boca; en un diptongo con tilde, esta va sobre la abierta."
+    },
+    {
+      "id": "vocal-cerrada",
+      "term": "vocal cerrada",
+      "definition": "Cada una de las vocales i, u; si es tónica y va junto a una abierta, forma hiato y lleva tilde, como en «día» o «baúl»."
+    },
+    {
+      "id": "tilde-diacritica",
+      "term": "tilde diacrítica",
+      "definition": "Tilde que distingue palabras que se escriben igual pero tienen distinta función, como «tú» (pronombre) y «tu» (posesivo).",
+      "note": "«Solo» y los demostrativos (este, ese, aquel) ya no la llevan según la RAE (2010)."
+    },
+    {
+      "id": "interrogativo-indirecto",
+      "term": "interrogativo indirecto",
+      "aliases": ["pregunta indirecta"],
+      "definition": "Palabra interrogativa (qué, cómo, por qué…) dentro de una oración sin signos de interrogación, como en «No sé qué hacer»; lleva tilde."
+    },
+    {
+      "id": "extranjerismo",
+      "term": "extranjerismo",
+      "definition": "Palabra tomada de otra lengua, como «deadline» o «fútbol»; si se adapta al español, sigue sus reglas de acentuación.",
+      "note": "Si existe un equivalente en español (fecha límite), en registro formal es preferible usarlo."
+    },
+    {
+      "id": "concordancia",
+      "term": "concordancia",
+      "definition": "Coincidencia gramatical entre palabras relacionadas: sujeto y verbo en número y persona; sustantivo, artículo y adjetivo en género y número."
+    },
+    {
+      "id": "nucleo-del-sujeto",
+      "term": "núcleo del sujeto",
+      "definition": "Palabra principal del sujeto, normalmente un sustantivo, con la que concuerda el verbo: en «El conjunto de normas establece», es «conjunto»."
+    },
+    {
+      "id": "sujeto-colectivo",
+      "term": "sujeto colectivo",
+      "definition": "Sujeto cuyo núcleo es un sustantivo singular que designa un grupo, como «gente» o «multitud»; normalmente lleva el verbo en singular."
+    },
+    {
+      "id": "impersonal",
+      "term": "impersonal",
+      "definition": "Dicho de un verbo u oración sin sujeto, como «haber» con sentido de existir u «hacer» referido al tiempo: va en 3.ª persona del singular (hubo, hace)."
+    },
+    {
+      "id": "locucion",
+      "term": "locución",
+      "definition": "Grupo fijo de palabras que funciona como una sola unidad, como «con base en» o «a pesar de que»."
+    },
+    {
+      "id": "muletilla",
+      "term": "muletilla",
+      "definition": "Palabra o expresión que se repite por hábito y sin necesidad, como «o sea», «este» o «¿no?»; debe evitarse en registro formal."
+    },
+    {
+      "id": "barbarismo",
+      "term": "barbarismo",
+      "definition": "Palabra o expresión incorrecta, o extranjera usada sin necesidad, como «accesar» en lugar de «acceder»."
+    },
+    {
+      "id": "gerundio",
+      "term": "gerundio",
+      "definition": "Forma verbal terminada en -ando o -iendo (cantando, comiendo); expresa una acción simultánea o anterior a la del verbo principal.",
+      "note": "Es incorrecto el gerundio de posterioridad: «Se publicó la ley, entrando en vigor al día siguiente»."
+    },
+    {
+      "id": "pleonasmo",
+      "term": "pleonasmo",
+      "aliases": ["redundancia"],
+      "definition": "Uso de palabras innecesarias porque repiten lo ya dicho, como «subir arriba» o «lapso de tiempo»."
+    },
+    {
+      "id": "anfibologia",
+      "term": "anfibología",
+      "definition": "Ambigüedad de una oración que admite más de una interpretación, como «Vi al hombre con el telescopio»; se corrige reordenando."
+    },
+    {
+      "id": "vocativo",
+      "term": "vocativo",
+      "definition": "Palabra con la que se nombra a quien se dirige el mensaje; se separa con coma: «Ana, cierra la puerta»."
+    },
+    {
+      "id": "inciso",
+      "term": "inciso",
+      "definition": "Explicación que se intercala en una oración entre dos comas, rayas o paréntesis: «Mi hermano, que vive en Puebla, vendrá»."
+    },
+    {
+      "id": "aposicion",
+      "term": "aposición",
+      "definition": "Sustantivo o frase junto a otro que lo explica; si es explicativa, va entre comas: «Juárez, presidente de México, nació en Oaxaca»."
+    },
+    {
+      "id": "adversativo",
+      "term": "adversativo",
+      "aliases": ["adversativa"],
+      "definition": "Dicho de una conjunción o un conector que expresa oposición o contraste, como «pero», «sino» o «sin embargo»."
+    },
+    {
+      "id": "subordinada",
+      "term": "subordinada",
+      "definition": "Oración que depende de otra principal, como «Si estudias» en «Si estudias, aprobarás»; si va antepuesta, se separa con coma."
+    },
+    {
+      "id": "completivo",
+      "term": "completivo",
+      "definition": "Dicho del «que» que introduce una oración que funciona como complemento del verbo, como en «Dijo que vendría»; no va precedido de coma."
+    },
+    {
+      "id": "complemento-directo",
+      "term": "complemento directo",
+      "definition": "Elemento que recibe directamente la acción del verbo, como «un libro» en «Compré un libro»; no se separa del verbo con coma."
+    },
+    {
+      "id": "elipsis",
+      "term": "elipsis",
+      "definition": "Omisión de una palabra que se sobrentiende por el contexto, como el verbo en «Ana estudia medicina; Luis, derecho»."
+    },
+    {
+      "id": "registro",
+      "term": "registro",
+      "definition": "Forma de expresarse según la situación y el receptor: formal (académico, profesional), informal o coloquial, o especializado (con tecnicismos).",
+      "note": "El registro más elevado no siempre es el adecuado: depende de quién lee y para qué."
+    },
+    {
+      "id": "referente",
+      "term": "referente",
+      "definition": "Persona, cosa o idea del texto a la que remite un pronombre u otra palabra: en «Ana llegó y la saludé», el referente de «la» es Ana.",
+      "note": "Un pronombre sin referente claro, o con dos posibles, vuelve ambiguo el texto."
+    },
+    {
+      "id": "protocolo",
+      "term": "protocolo",
+      "definition": "Documento que propone una investigación por realizar: plantea el problema, los objetivos, la justificación y la metodología, sin resultados.",
+      "note": "No confundir con el artículo de investigación, que reporta un estudio ya concluido."
+    },
+    {
+      "id": "pasiva",
+      "term": "pasiva",
+      "definition": "Construcción en la que el sujeto recibe la acción; en la pasiva con «se», el verbo concuerda con ese sujeto: «Se vendieron las licencias»."
+    },
+    {
+      "id": "determinante",
+      "term": "determinante",
+      "definition": "Palabra que acompaña al sustantivo y precisa su referencia, como artículos, posesivos o demostrativos («el», «mi», «este»); concuerda con él en género y número."
+    },
+    {
+      "id": "cuantificador",
+      "term": "cuantificador",
+      "definition": "Palabra que expresa cantidad, como «cada», «ambos», «muchos» o «varios»; «cada» exige singular y «ambos», plural."
+    },
+    {
+      "id": "relativo",
+      "term": "relativo",
+      "definition": "Pronombre o adverbio (que, quien, donde, cuando…) que introduce una oración y remite a algo ya mencionado, como en «la casa donde vivo»; no lleva tilde."
+    },
+    {
+      "id": "auxiliar",
+      "term": "auxiliar",
+      "definition": "Verbo que acompaña a otro para formar tiempos compuestos, como «haber» en «han llegado»; usado así, «haber» sí concuerda con el sujeto."
+    },
+    {
+      "id": "demostrativo",
+      "term": "demostrativo",
+      "definition": "Palabra que señala la cercanía o lejanía de algo, como «este», «ese» o «aquel»; según la RAE (2010), no lleva tilde."
+    },
+    {
+      "id": "coloquialismo",
+      "term": "coloquialismo",
+      "aliases": ["coloquial"],
+      "definition": "Palabra o expresión propia del habla informal y cotidiana, como «chido» o «la neta»; no es adecuada en un texto formal."
+    },
+    {
+      "id": "modismo",
+      "term": "modismo",
+      "definition": "Expresión fija propia de una lengua o región cuyo significado no se deduce de sus palabras, como «hacerse bolas» (confundirse)."
+    },
+    {
+      "id": "apocope",
+      "term": "apócope",
+      "definition": "Supresión de sonidos al final de una palabra, como «profe» por «profesor» o «compu» por «computadora»; estas formas son propias del registro informal."
+    },
+    {
+      "id": "cohesion",
+      "term": "cohesión",
+      "definition": "Propiedad de un texto cuyas oraciones están bien enlazadas mediante conectores, pronombres, sinónimos o elipsis.",
+      "note": "No es lo mismo que coherencia: la cohesión es la unión gramatical; la coherencia, el sentido lógico del conjunto."
+    },
+    {
+      "id": "coherencia",
+      "term": "coherencia",
+      "definition": "Propiedad de un texto cuyas ideas tratan un mismo tema, siguen un orden lógico y no se contradicen."
+    },
+    {
+      "id": "conector",
+      "term": "conector",
+      "definition": "Palabra o expresión que enlaza ideas e indica su relación: causa (porque), contraste (sin embargo), consecuencia (por lo tanto) o adición (además)."
+    },
+    {
+      "id": "hiperonimo",
+      "term": "hiperónimo",
+      "definition": "Palabra de significado general que incluye a otras más específicas: «fruta» respecto de «manzana» o «pera»."
+    },
+    {
+      "id": "unidad-tematica",
+      "term": "unidad temática",
+      "definition": "Rasgo del párrafo cuyas oraciones giran en torno a una sola idea principal; una oración ajena al tema la rompe."
+    },
+    {
+      "id": "oracion-tematica",
+      "term": "oración temática",
+      "definition": "Oración que enuncia la idea principal de un párrafo; suele ir al inicio y las demás la desarrollan."
+    },
+    {
+      "id": "tecnicismo",
+      "term": "tecnicismo",
+      "definition": "Palabra propia de una ciencia, técnica o profesión, como «latencia» o «metodología»; adecuada para especialistas, no para el público general."
+    },
+    {
+      "id": "divulgacion",
+      "term": "divulgación",
+      "definition": "Difusión del conocimiento científico entre un público no especializado, con lenguaje claro, ejemplos y analogías."
+    },
+    {
+      "id": "carta-de-exposicion-de-motivos",
+      "term": "carta de exposición de motivos",
+      "definition": "Carta formal en la que se solicita algo (una beca, un empleo, un ingreso) y se exponen las razones personales y académicas que lo justifican."
+    },
+    {
+      "id": "grafofonetica",
+      "term": "grafofonética",
+      "definition": "Parte de la ortografía que trata qué letra corresponde a cada sonido, como en los casos de b/v, g/j, c/s/z o la h muda."
+    },
+    {
+      "id": "gentilicio",
+      "term": "gentilicio",
+      "definition": "Palabra que indica el lugar de origen de una persona, como «mexicano» o «poblano»; en español se escribe con minúscula."
+    }
+  ]
+}

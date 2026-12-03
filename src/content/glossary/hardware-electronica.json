@@ -1,0 +1,260 @@
+{
+  "terms": [
+    {
+      "id": "potencia-nominal",
+      "term": "potencia nominal",
+      "definition": "Potencia máxima que un componente puede disipar de forma continua sin dañarse, indicada por el fabricante (¼ W, ½ W, 1 W…)."
+    },
+    {
+      "id": "disipar",
+      "term": "disipar",
+      "aliases": ["disipa", "disiparía"],
+      "definition": "Convertir energía eléctrica en calor que se libera al ambiente; es lo que hace un resistor con la potencia que recibe."
+    },
+    {
+      "id": "carga",
+      "term": "carga",
+      "definition": "Elemento o resistencia que se conecta a la salida de un circuito y consume su energía. También designa la carga eléctrica que se mueve por el circuito.",
+      "note": "Tiene dos sentidos: carga eléctrica (coulombs) y carga como consumidor conectado a una salida."
+    },
+    {
+      "id": "tierra",
+      "term": "tierra",
+      "definition": "Punto de referencia de 0 V del circuito respecto al cual se miden los demás voltajes; también llamado común o GND.",
+      "note": "En electrónica no siempre está conectada al suelo físico: es solo la referencia."
+    },
+    {
+      "id": "nodo",
+      "term": "nodo",
+      "definition": "Punto de un circuito donde se unen dos o más elementos; ahí se aplica la ley de corrientes de Kirchhoff."
+    },
+    {
+      "id": "malla",
+      "scope": "section",
+      "term": "malla",
+      "definition": "Trayectoria cerrada de un circuito que no contiene otra trayectoria cerrada dentro; sobre ella se aplica la ley de voltajes de Kirchhoff."
+    },
+    {
+      "id": "circuito-abierto",
+      "term": "circuito abierto",
+      "definition": "Interrupción en la trayectoria por la que no circula corriente, como un interruptor abierto; equivale a una resistencia infinita."
+    },
+    {
+      "id": "corto-circuito",
+      "term": "corto circuito",
+      "aliases": ["cortocircuito"],
+      "definition": "Conexión de resistencia prácticamente nula entre dos puntos: el voltaje entre ellos es cero y la corriente puede ser muy grande."
+    },
+    {
+      "id": "constante-de-tiempo",
+      "term": "constante de tiempo",
+      "aliases": ["constantes de tiempo"],
+      "definition": "Tiempo τ (R·C en un RC, L/R en un RL) en que la carga o descarga avanza el 63 % de lo que le falta; tras unas 5τ se considera terminada."
+    },
+    {
+      "id": "estado-estable",
+      "term": "estado estable",
+      "definition": "Condición que alcanza un circuito cuando ya terminaron los cambios transitorios y sus voltajes y corrientes dejan de variar."
+    },
+    {
+      "id": "dopaje",
+      "term": "dopaje",
+      "definition": "Adición controlada de impurezas a un semiconductor para aumentar su conductividad y formar regiones tipo N (exceso de electrones) o tipo P (huecos)."
+    },
+    {
+      "id": "realimentacion",
+      "term": "realimentación",
+      "definition": "Conexión que regresa parte de la salida a una entrada. En un amp-op, la negativa (a la entrada inversora) estabiliza y fija la ganancia.",
+      "note": "También se le llama retroalimentación."
+    },
+    {
+      "id": "anodo",
+      "term": "ánodo",
+      "definition": "Terminal positiva de un diodo, por donde entra la corriente convencional cuando conduce."
+    },
+    {
+      "id": "catodo",
+      "term": "cátodo",
+      "definition": "Terminal negativa de un diodo, marcada con una franja, por donde sale la corriente cuando conduce."
+    },
+    {
+      "id": "polarizacion",
+      "term": "polarización",
+      "aliases": ["polariza"],
+      "definition": "Forma de aplicar voltaje a un componente para fijar su modo de operación; en un diodo, directa (conduce) o inversa (bloquea).",
+      "note": "No tiene relación con la polarización de la luz."
+    },
+    {
+      "id": "voltaje-de-umbral",
+      "term": "voltaje de umbral",
+      "definition": "Voltaje mínimo en directa a partir del cual un diodo conduce apreciablemente: ≈ 0.7 V en silicio y ≈ 0.3 V en germanio."
+    },
+    {
+      "id": "rectificador",
+      "term": "rectificador",
+      "definition": "Circuito con diodos que convierte corriente alterna en corriente de un solo sentido (pulsante), primer paso para obtener DC de la red."
+    },
+    {
+      "id": "rizado",
+      "term": "rizado",
+      "definition": "Variación residual que queda en el voltaje de salida de una fuente tras rectificar y filtrar; cuanto menor, más \"lisa\" es la DC.",
+      "note": "No confundir con el acarreo \"en rizo\" de los sumadores y contadores."
+    },
+    {
+      "id": "zener",
+      "term": "Zener",
+      "definition": "Diodo diseñado para trabajar en inversa en su zona de ruptura, donde mantiene un voltaje casi constante; se usa como regulador sencillo."
+    },
+    {
+      "id": "bjt",
+      "term": "BJT",
+      "definition": "Transistor bipolar de unión: dispositivo de tres terminales (base, colector, emisor) en el que una pequeña corriente de base controla una mayor de colector."
+    },
+    {
+      "id": "saturacion",
+      "term": "saturación",
+      "aliases": ["saturado", "satura"],
+      "definition": "Estado en que la salida ya no puede crecer más: el BJT conduce al máximo (interruptor cerrado) o el amp-op queda pegado cerca de su alimentación.",
+      "note": "En el BJT la saturación es \"encendido\"; no significa que el transistor esté dañado."
+    },
+    {
+      "id": "mosfet",
+      "term": "MOSFET",
+      "definition": "Transistor de efecto de campo controlado por el voltaje de su compuerta, casi sin consumir corriente de control; base de los circuitos digitales y de potencia."
+    },
+    {
+      "id": "conmutacion",
+      "term": "conmutación",
+      "definition": "Uso de un transistor como interruptor que pasa rápidamente entre encendido y apagado, por ejemplo para controlar motores o fuentes de potencia."
+    },
+    {
+      "id": "impedancia",
+      "term": "impedancia",
+      "definition": "Oposición total de un circuito o entrada al paso de la corriente, que combina resistencia y reactancia; se mide en ohms."
+    },
+    {
+      "id": "corto-virtual",
+      "term": "corto virtual",
+      "definition": "Con realimentación negativa, las dos entradas de un amp-op ideal quedan al mismo voltaje sin estar conectadas ni intercambiar corriente.",
+      "note": "No es un corto real: entre las entradas no circula corriente."
+    },
+    {
+      "id": "compuerta-logica",
+      "term": "compuerta lógica",
+      "aliases": ["compuertas lógicas"],
+      "definition": "Circuito digital que aplica una operación booleana (AND, OR, NOT, NAND…) a sus entradas de 0 y 1 para producir una salida.",
+      "note": "No confundir con la compuerta (gate) de un MOSFET, que es una de sus terminales."
+    },
+    {
+      "id": "complemento",
+      "term": "complemento",
+      "definition": "En álgebra booleana, el valor opuesto de una variable (0 ↔ 1), escrito A′ o con barra; es la operación NOT."
+    },
+    {
+      "id": "minitermino",
+      "term": "minitérmino",
+      "aliases": ["minterm"],
+      "definition": "Producto (AND) que incluye todas las variables, directas o complementadas, y vale 1 en una sola fila de la tabla de verdad."
+    },
+    {
+      "id": "maxitermino",
+      "term": "maxitérmino",
+      "aliases": ["maxterm"],
+      "definition": "Suma (OR) que incluye todas las variables, directas o complementadas, y vale 0 en una sola fila de la tabla de verdad."
+    },
+    {
+      "id": "no-importa",
+      "term": "no importa",
+      "aliases": ["don't care"],
+      "definition": "Combinación de entradas cuya salida es indiferente (marcada con X) porque nunca ocurre; en un mapa K puede tomarse como 1 si agranda un grupo."
+    },
+    {
+      "id": "rizo",
+      "term": "rizo",
+      "aliases": ["ripple"],
+      "definition": "Propagación en cadena: cada etapa espera la salida de la anterior (acarreo en rizo, contador de rizo), por lo que los retardos se acumulan.",
+      "note": "No confundir con el rizado de una fuente de alimentación."
+    },
+    {
+      "id": "latch",
+      "term": "latch",
+      "definition": "Elemento de memoria de 1 bit sensible al nivel: mientras su habilitación está activa, la salida sigue a la entrada."
+    },
+    {
+      "id": "flanco",
+      "term": "flanco",
+      "definition": "Instante en que una señal digital cambia de nivel: de subida (0→1) o de bajada (1→0). Los flip-flops solo actualizan su salida en él."
+    },
+    {
+      "id": "flip-flop",
+      "term": "flip-flop",
+      "definition": "Elemento de memoria de 1 bit que solo cambia su salida en el flanco del reloj; es la base de registros y contadores.",
+      "note": "A diferencia del latch, no responde mientras el reloj está en alto, solo en el flanco."
+    },
+    {
+      "id": "toggle",
+      "term": "toggle",
+      "definition": "Comportamiento de un flip-flop que invierte su salida en cada flanco activo (JK con J=K=1, o T con T=1)."
+    },
+    {
+      "id": "asincrono",
+      "term": "asíncrono",
+      "aliases": ["asíncrona"],
+      "definition": "Que actúa sin esperar a la señal de reloj: entradas que fijan Q de inmediato, o contadores cuyas etapas se disparan una tras otra.",
+      "note": "Lo opuesto es síncrono: todas las etapas cambian con el mismo reloj."
+    },
+    {
+      "id": "modulo",
+      "scope": "section",
+      "term": "módulo",
+      "definition": "En un contador, número de estados distintos que recorre antes de reiniciarse; un contador módulo 10 cuenta de 0 a 9.",
+      "note": "No es un módulo de hardware ni la operación de residuo en programación, aunque se relaciona con ella."
+    },
+    {
+      "id": "palabra",
+      "scope": "section",
+      "term": "palabra",
+      "definition": "Grupo de bits que un circuito o procesador maneja como una unidad, por ejemplo 8, 16 o 32 bits.",
+      "note": "No es una palabra de texto: es un bloque de bits."
+    },
+    {
+      "id": "senoidal",
+      "term": "senoidal",
+      "definition": "Forma de onda que sigue la función seno, subiendo y bajando suavemente de forma periódica; es la forma de la corriente de la red eléctrica."
+    },
+    {
+      "id": "rms",
+      "term": "RMS",
+      "definition": "Raíz media cuadrática (valor eficaz): voltaje DC que produciría el mismo calor en una resistencia; en una senoidal vale el pico entre √2.",
+      "note": "Los 127 V de la red son RMS; el pico real es ≈ 180 V."
+    },
+    {
+      "id": "db",
+      "term": "dB",
+      "aliases": ["decibel"],
+      "definition": "Decibel: unidad logarítmica que compara dos niveles de señal; −3 dB equivale a que la amplitud baje a ≈ 70.7 %."
+    },
+    {
+      "id": "atenuar",
+      "term": "atenuar",
+      "aliases": ["atenúa", "atenuada"],
+      "definition": "Reducir la amplitud de una señal; un filtro atenúa las frecuencias que no deja pasar."
+    },
+    {
+      "id": "antialiasing",
+      "term": "antialiasing",
+      "definition": "Filtro pasa bajas colocado antes de un ADC que elimina frecuencias demasiado altas para la tasa de muestreo y evita que aparezcan señales falsas (aliasing)."
+    },
+    {
+      "id": "adc",
+      "term": "ADC",
+      "definition": "Convertidor analógico-digital: circuito que mide una señal analógica de voltaje y la transforma en un número binario."
+    },
+    {
+      "id": "acoplamiento",
+      "term": "acoplamiento",
+      "aliases": ["acopladas"],
+      "definition": "Unión entre dos etapas o bobinas que transfiere la señal; un capacitor de acoplamiento deja pasar la AC y bloquea el DC."
+    }
+  ]
+}

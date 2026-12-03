@@ -1,0 +1,292 @@
+{
+  "terms": [
+    {
+      "id": "lifo",
+      "term": "LIFO",
+      "definition": "Política en la que el último elemento en entrar es el primero en salir; es la forma de trabajar de una pila.",
+      "note": "Sigla del inglés Last In, First Out."
+    },
+    {
+      "id": "fifo",
+      "term": "FIFO",
+      "definition": "Política en la que el primer elemento en entrar es el primero en salir, como una fila de turnos; es la forma de trabajar de una cola.",
+      "note": "Sigla del inglés First In, First Out."
+    },
+    {
+      "id": "balanceado",
+      "term": "balanceado",
+      "aliases": ["balanceada"],
+      "definition": "Dicho de un árbol: sus ramas tienen alturas parecidas, así que ninguna se alarga como una lista y las búsquedas cuestan O(log n)."
+    },
+    {
+      "id": "avl",
+      "term": "AVL",
+      "definition": "Árbol binario de búsqueda que se reequilibra solo tras cada inserción o borrado, de modo que las alturas de los subárboles de cada nodo difieren a lo más en 1.",
+      "note": "No es una sigla descriptiva: viene de los apellidos de sus autores, Adelson-Velsky y Landis."
+    },
+    {
+      "id": "cola-de-prioridad",
+      "term": "cola de prioridad",
+      "definition": "Estructura en la que siempre sale primero el elemento de mayor (o menor) prioridad, no el que llegó antes; suele implementarse con un heap.",
+      "note": "A diferencia de una cola normal, no sigue el orden de llegada (no es FIFO)."
+    },
+    {
+      "id": "factor-de-carga",
+      "term": "factor de carga",
+      "definition": "En una tabla hash, proporción entre los elementos guardados y las posiciones disponibles; cuanto más alto, más colisiones y peor rendimiento."
+    },
+    {
+      "id": "disperso",
+      "term": "disperso",
+      "definition": "Dicho de un grafo: tiene pocas aristas en comparación con las que podría tener; lo opuesto es un grafo denso.",
+      "note": "Por eso conviene la lista de adyacencia: la matriz gastaría espacio en casillas vacías."
+    },
+    {
+      "id": "dag",
+      "term": "DAG",
+      "aliases": ["grafo dirigido acíclico"],
+      "definition": "Grafo cuyas aristas tienen sentido y en el que no se puede salir de un nodo y regresar a él siguiendo las flechas; modela dependencias.",
+      "note": "Sigla del inglés Directed Acyclic Graph."
+    },
+    {
+      "id": "pivote",
+      "term": "pivote",
+      "definition": "En quicksort, elemento elegido para repartir los datos: los menores van a un lado y los mayores al otro. Un pivote malo deja partes muy desiguales."
+    },
+    {
+      "id": "acceso-aleatorio",
+      "term": "acceso aleatorio",
+      "definition": "Capacidad de llegar directamente a cualquier posición (por ejemplo, por índice en un arreglo) en tiempo constante, sin recorrer las anteriores.",
+      "note": "No significa «al azar»: viene del inglés random access, es decir, acceso directo a cualquier posición."
+    },
+    {
+      "id": "divide-y-venceras",
+      "term": "divide y vencerás",
+      "definition": "Técnica que parte un problema en subproblemas independientes, resuelve cada uno por separado y combina sus resultados, como en merge sort."
+    },
+    {
+      "id": "desbordamiento-de-pila",
+      "term": "desbordamiento de pila",
+      "aliases": ["stack overflow"],
+      "definition": "Error que ocurre cuando se acumulan demasiadas llamadas pendientes y se agota la memoria reservada para ellas, típico de una recursión sin fin."
+    },
+    {
+      "id": "pila-de-llamadas",
+      "term": "pila de llamadas",
+      "definition": "Zona de memoria donde el programa apila un registro por cada llamada a función en curso (parámetros, variables locales, punto de regreso)."
+    },
+    {
+      "id": "memoizacion",
+      "term": "memoización",
+      "aliases": ["memoizar", "memoizado"],
+      "definition": "Técnica que guarda los resultados de llamadas ya calculadas para no repetirlas; convierte el Fibonacci recursivo de O(2^n) en O(n).",
+      "note": "No confundir con «memorización»: viene del inglés memoization (de memo, nota)."
+    },
+    {
+      "id": "ingenuo",
+      "term": "ingenuo",
+      "definition": "Dicho de un algoritmo: versión directa y sin optimizar, la más obvia, que suele repetir trabajo innecesario.",
+      "note": "Traduce el inglés naive; califica a la solución, no al programador."
+    },
+    {
+      "id": "programacion-dinamica",
+      "term": "programación dinámica",
+      "aliases": ["PD"],
+      "definition": "Técnica para problemas cuyos subproblemas se repiten: resuelve cada uno una sola vez y guarda su resultado en una tabla para reutilizarlo.",
+      "note": "«Programación» aquí significa planificar con una tabla, no escribir código."
+    },
+    {
+      "id": "traslapar",
+      "term": "traslapar",
+      "aliases": ["traslapan", "traslapada", "traslape"],
+      "definition": "Superponerse o coincidir en parte. Subproblemas que se traslapan comparten cálculos; una especialización traslapada permite pertenecer a varios subtipos."
+    },
+    {
+      "id": "voraz",
+      "term": "voraz",
+      "aliases": ["voraces", "greedy"],
+      "definition": "Técnica que en cada paso toma la opción que parece mejor en ese momento, sin reconsiderar decisiones; es rápida pero no siempre da la solución óptima."
+    },
+    {
+      "id": "backtracking",
+      "term": "backtracking",
+      "aliases": ["vuelta atrás"],
+      "definition": "Estrategia que avanza probando opciones y, al llegar a un callejón sin salida, regresa al último punto de decisión para intentar otra."
+    },
+    {
+      "id": "bfs",
+      "term": "BFS",
+      "aliases": ["búsqueda en anchura"],
+      "definition": "Recorrido de un grafo que visita primero a todos los vecinos del origen, luego a los vecinos de estos, y así por niveles, usando una cola.",
+      "note": "Sigla del inglés Breadth-First Search."
+    },
+    {
+      "id": "dfs",
+      "term": "DFS",
+      "aliases": ["búsqueda en profundidad"],
+      "definition": "Recorrido de un grafo que avanza por un camino lo más lejos posible antes de regresar a explorar otro; usa una pila o recursión.",
+      "note": "Sigla del inglés Depth-First Search."
+    },
+    {
+      "id": "heuristica",
+      "term": "heurística",
+      "definition": "Regla o estimación aproximada que orienta la búsqueda hacia la meta para llegar más rápido, aunque no garantiza por sí sola el mejor resultado."
+    },
+    {
+      "id": "ordenamiento-topologico",
+      "term": "ordenamiento topológico",
+      "aliases": ["topológico"],
+      "definition": "Orden de los nodos de un grafo dirigido sin ciclos en el que cada nodo aparece antes de los que dependen de él, como prerrequisitos de materias.",
+      "note": "No ordena valores de menor a mayor como burbuja o quicksort; ordena según dependencias."
+    },
+    {
+      "id": "relajacion",
+      "term": "relajación",
+      "definition": "En caminos mínimos, revisar una arista para ver si pasando por ella se llega a un nodo con menor costo y, si es así, actualizar su distancia.",
+      "note": "No tiene relación con descansar: es el nombre técnico de mejorar una distancia estimada."
+    },
+    {
+      "id": "integridad-referencial",
+      "term": "integridad referencial",
+      "definition": "Regla que obliga a que todo valor de una clave foránea exista como clave primaria en la tabla a la que apunta, evitando referencias huérfanas."
+    },
+    {
+      "id": "arbol-b-plus",
+      "term": "árbol B+",
+      "definition": "Árbol balanceado con muchos hijos por nodo que guarda los datos ordenados en sus hojas; las bases de datos lo usan para buscar rápido en disco.",
+      "note": "La «B» no significa binario: cada nodo puede tener muchos hijos."
+    },
+    {
+      "id": "clave-foranea",
+      "term": "clave foránea",
+      "aliases": ["FK"],
+      "definition": "Columna de una tabla que guarda el valor de la clave primaria de otra (o de la misma) tabla para relacionar sus filas.",
+      "note": "FK viene del inglés foreign key. No confundir con clave alterna, que es una candidata no elegida."
+    },
+    {
+      "id": "anomalia",
+      "term": "anomalía",
+      "definition": "Problema al insertar, modificar o borrar datos en una tabla mal diseñada, como tener que actualizar el mismo dato en muchas filas o perder información al borrar."
+    },
+    {
+      "id": "data-warehouse",
+      "term": "data warehouse",
+      "aliases": ["almacén"],
+      "definition": "Base de datos que reúne datos históricos de varias fuentes, organizados para análisis y reportes más que para la operación diaria."
+    },
+    {
+      "id": "esquema-estrella",
+      "term": "esquema estrella",
+      "definition": "Diseño de data warehouse con una tabla central de hechos (ventas, por ejemplo) rodeada de tablas de dimensiones (fecha, producto, cliente)."
+    },
+    {
+      "id": "cardinalidad",
+      "term": "cardinalidad",
+      "definition": "En el modelo E-R, cuántas instancias de una entidad pueden asociarse con una instancia de la otra: uno a uno, uno a muchos o muchos a muchos."
+    },
+    {
+      "id": "instancia",
+      "term": "instancia",
+      "definition": "Cada caso concreto de una entidad; por ejemplo, un empleado específico dentro de la entidad Empleado.",
+      "note": "No es «solicitud» (sentido jurídico): es calco del inglés instance, ejemplar."
+    },
+    {
+      "id": "atomicidad",
+      "term": "atomicidad",
+      "definition": "Propiedad de una transacción de ejecutarse completa o no ejecutarse en absoluto: si algo falla, se deshacen todos sus cambios.",
+      "note": "No confundir con los valores «atómicos» de 1FN, que significa indivisibles (un solo valor por celda)."
+    },
+    {
+      "id": "concurrencia",
+      "term": "concurrencia",
+      "aliases": ["concurrentes"],
+      "definition": "Situación en la que varias transacciones se ejecutan al mismo tiempo sobre los mismos datos y pueden interferir entre sí."
+    },
+    {
+      "id": "deadlock",
+      "term": "deadlock",
+      "definition": "Bloqueo mutuo: dos o más transacciones esperan indefinidamente porque cada una retiene un recurso que la otra necesita.",
+      "note": "También se traduce como «interbloqueo» o «abrazo mortal»."
+    },
+    {
+      "id": "escalabilidad-horizontal",
+      "term": "escalabilidad horizontal",
+      "definition": "Capacidad de crecer agregando más servidores que reparten la carga, en vez de hacer más potente un solo servidor (escalado vertical)."
+    },
+    {
+      "id": "clases-desbalanceadas",
+      "term": "clases desbalanceadas",
+      "definition": "Situación en la que una categoría tiene muchos más ejemplos que otra (p. ej. 99 % negativos), lo que vuelve engañosa la exactitud."
+    },
+    {
+      "id": "clustering",
+      "term": "clustering",
+      "definition": "Tarea de aprendizaje no supervisado que agrupa datos parecidos entre sí sin conocer de antemano los grupos; en español, agrupamiento."
+    },
+    {
+      "id": "k-means",
+      "term": "K-means",
+      "definition": "Algoritmo de agrupamiento que reparte los datos en K grupos, asigna cada punto al centro más cercano y recalcula los centros hasta estabilizarse.",
+      "note": "No confundir con K-NN: K-means agrupa sin etiquetas; K-NN clasifica usando vecinos etiquetados."
+    },
+    {
+      "id": "regularizacion",
+      "term": "regularización",
+      "definition": "Técnica que penaliza la complejidad de un modelo durante el entrenamiento para que no memorice los datos y generalice mejor."
+    },
+    {
+      "id": "validacion-cruzada",
+      "term": "validación cruzada",
+      "definition": "Método que divide los datos en varias partes y entrena y evalúa varias veces, rotando la parte de prueba, para estimar mejor el desempeño."
+    },
+    {
+      "id": "retropropagacion",
+      "term": "retropropagación",
+      "aliases": ["backpropagation"],
+      "definition": "Procedimiento que calcula, de la salida hacia la entrada, cuánto contribuyó cada peso de la red al error, para saber cómo ajustarlo."
+    },
+    {
+      "id": "descenso-del-gradiente",
+      "term": "descenso del gradiente",
+      "definition": "Método de optimización que ajusta los pesos poco a poco en la dirección que más reduce el error, como bajar una pendiente paso a paso."
+    },
+    {
+      "id": "motor-de-inferencia",
+      "term": "motor de inferencia",
+      "definition": "Parte de un sistema experto que aplica las reglas de la base de conocimiento a los hechos para deducir conclusiones nuevas."
+    },
+    {
+      "id": "transformer",
+      "term": "Transformer",
+      "definition": "Arquitectura de red neuronal que procesa toda una secuencia a la vez y relaciona cada palabra con las demás; es la base de los LLM.",
+      "note": "No tiene relación con el transformador eléctrico."
+    },
+    {
+      "id": "mecanismo-de-atencion",
+      "term": "mecanismo de atención",
+      "definition": "Componente que asigna a cada parte de la entrada un peso según su relevancia para la parte que se procesa, para aprovechar el contexto."
+    },
+    {
+      "id": "token",
+      "term": "token",
+      "definition": "Unidad mínima de texto que procesa un modelo de lenguaje: una palabra, parte de una palabra o un signo."
+    },
+    {
+      "id": "corpus",
+      "term": "corpus",
+      "definition": "Colección muy grande de textos reunida para entrenar o estudiar un modelo de lenguaje.",
+      "note": "Es invariable: el plural también es «corpus»."
+    },
+    {
+      "id": "ajuste-fino",
+      "term": "ajuste fino",
+      "aliases": ["fine-tuning"],
+      "definition": "Entrenamiento adicional de un modelo ya entrenado con datos específicos, que modifica sus pesos para especializarlo en una tarea."
+    },
+    {
+      "id": "prompt",
+      "term": "prompt",
+      "definition": "Texto de entrada (instrucción, pregunta o ejemplos) que se le da a un modelo de lenguaje para que genere una respuesta."
+    }
+  ]
+}
