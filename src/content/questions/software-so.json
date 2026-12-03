@@ -64,6 +64,61 @@
       "difficulty": "media"
     },
     {
+      "id": "sw-so-0108",
+      "lesson": "software/so/01-paradigmas-poo",
+      "text": "¿Qué imprime el siguiente código en Java?",
+      "code": "class A {\n    String nombre = \"A\";\n    static String tipo() { return \"estA\"; }\n    String saludo() { return \"hola A\"; }\n}\nclass B extends A {\n    String nombre = \"B\";\n    static String tipo() { return \"estB\"; }\n    String saludo() { return \"hola B\"; }\n}\n// en main:\nA obj = new B();\nSystem.out.println(obj.saludo() + \" \" + obj.nombre + \" \" + obj.tipo());",
+      "codeLang": "java",
+      "options": ["hola B B estB", "hola B A estA", "hola A A estA"],
+      "answer": 1,
+      "explanation": "Solo los métodos de instancia sobreescritos usan ligadura dinámica, así que saludo() ejecuta la versión de B, la clase real del objeto. Los atributos y los métodos static se resuelven con el tipo declarado de la variable (A), por eso nombre vale \"A\" y tipo() devuelve \"estA\".",
+      "difficulty": "dificil"
+    },
+    {
+      "id": "sw-so-0109",
+      "lesson": "software/so/01-paradigmas-poo",
+      "text": "¿Qué imprime el siguiente código en Java?",
+      "code": "class Base {\n    Base() { System.out.print(\"1\"); }\n    Base(int x) { this(); System.out.print(\"2\"); }\n}\nclass Hija extends Base {\n    Hija() { super(5); System.out.print(\"3\"); }\n}\n// en main:\nnew Hija();",
+      "codeLang": "java",
+      "options": ["123", "321", "13"],
+      "answer": 0,
+      "explanation": "El constructor de Hija llama primero a super(5); este invoca this(), que imprime 1, luego imprime 2 y, al regresar, Hija imprime 3. Los constructores encadenados terminan desde la superclase hacia la subclase.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-so-0110",
+      "lesson": "software/so/01-paradigmas-poo",
+      "text": "¿Qué imprime el siguiente código en Java?",
+      "code": "class Impresora {\n    void imprimir(Object o) { System.out.print(\"Obj \"); }\n    void imprimir(String s) { System.out.print(\"Str \"); }\n}\nclass Laser extends Impresora {\n    void imprimir(Object o) { System.out.print(\"LaserObj \"); }\n}\n// en main:\nImpresora p = new Laser();\nObject dato = \"hola\";\np.imprimir(dato);\np.imprimir(\"hola\");",
+      "codeLang": "java",
+      "options": ["Str Str", "LaserObj LaserObj", "LaserObj Str"],
+      "answer": 2,
+      "explanation": "La sobrecarga se elige al compilar con el tipo declarado del argumento: dato es Object y \"hola\" es String. Después, la sobreescritura se resuelve en ejecución: Laser redefine imprimir(Object), pero no imprimir(String), que conserva la versión de Impresora.",
+      "difficulty": "dificil"
+    },
+    {
+      "id": "sw-so-0111",
+      "lesson": "software/so/01-paradigmas-poo",
+      "text": "¿En qué línea está el error del siguiente código en Java?",
+      "code": "abstract class Figura {\n    abstract double area();\n}\nclass Circulo extends Figura {\n    double r = 2;\n    double area() { return 3.14 * r * r; }\n}\n// en main:\nFigura f1 = new Circulo();\nFigura f2 = new Figura();\nSystem.out.println(f1.area());",
+      "codeLang": "java",
+      "options": ["Línea 2: el método abstracto no tiene cuerpo", "Línea 10: no se puede instanciar una clase abstracta", "Línea 9: una variable Figura no puede guardar un Circulo"],
+      "answer": 1,
+      "explanation": "Figura es abstracta, así que new Figura() no compila. Un método abstracto se declara sin cuerpo, y una referencia de la superclase sí puede apuntar a un objeto de una subclase concreta.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "sw-so-0112",
+      "lesson": "software/so/01-paradigmas-poo",
+      "text": "¿Qué imprime el siguiente código en Java?",
+      "code": "static void cambiar(int n, int[] arr) {\n    n = 10;\n    arr[0] = 10;\n}\n// en main:\nint x = 1;\nint[] v = {1, 2};\ncambiar(x, v);\nSystem.out.println(x + \" \" + v[0]);",
+      "codeLang": "java",
+      "options": ["1 10", "10 10", "1 1"],
+      "answer": 0,
+      "explanation": "Java pasa todo por valor: n es una copia de x, así que x sigue en 1. arr recibe una copia de la referencia al mismo arreglo, por lo que modificar arr[0] sí cambia v[0].",
+      "difficulty": "media"
+    },
+    {
       "id": "sw-so-0201",
       "lesson": "software/so/02-compiladores-automatas-gramaticas",
       "text": "Un compilador procesa la instrucción  int x = \"hola\" + 5;  La estructura es sintácticamente válida, pero se suma una cadena con un entero. ¿En qué fase se detecta el error?",
@@ -253,6 +308,17 @@
       "difficulty": "facil"
     },
     {
+      "id": "sw-so-0407",
+      "lesson": "software/so/04-so-memoria-archivos-es",
+      "text": "¿Cuál es el error en el siguiente código en C, que se ejecuta durante mucho tiempo?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nvoid procesar(int n) {\n    int *datos = malloc(n * sizeof(int));\n    for (int i = 0; i < n; i++)\n        datos[i] = i * 2;\n    printf(\"%d\\n\", datos[n - 1]);\n}\n\nint main(void) {\n    for (int k = 0; k < 1000; k++)\n        procesar(1000);\n    return 0;\n}",
+      "codeLang": "c",
+      "options": ["datos[n - 1] accede fuera de los límites del arreglo", "malloc exige una conversión explícita a (int *) en C", "Falta free(datos): hay una fuga de memoria en cada llamada"],
+      "answer": 2,
+      "explanation": "Cada llamada reserva memoria en el heap con malloc y nunca la libera con free; el puntero se pierde al salir de la función y esa memoria queda ocupada (fuga de memoria). datos[n - 1] es el último elemento válido y en C no se requiere convertir el resultado de malloc.",
+      "difficulty": "media"
+    },
+    {
       "id": "sw-so-0501",
       "lesson": "software/so/05-ensamblador-x86-web-movil",
       "text": "En ensamblador x86 con sintaxis Intel se ejecutan MOV EAX, 5 y luego ADD EAX, 3. ¿Qué contiene EAX?",
@@ -333,6 +399,17 @@
       "difficulty": "media"
     },
     {
+      "id": "sw-so-0509",
+      "lesson": "software/so/05-ensamblador-x86-web-movil",
+      "text": "¿Qué valores quedan en EAX y ECX al llegar a la etiqueta fin? (sintaxis Intel: instrucción destino, origen)",
+      "code": "MOV EAX, 3\nMOV EBX, EAX\nSHL EAX, 2\nADD EAX, EBX\nCMP EAX, 15\nJE  igual\nMOV ECX, 0\nJMP fin\nigual:\nMOV ECX, 1\nfin:",
+      "codeLang": "asm",
+      "options": ["EAX = 12, ECX = 0", "EAX = 15, ECX = 1", "EAX = 0, ECX = 1"],
+      "answer": 1,
+      "explanation": "SHL EAX, 2 desplaza dos bits a la izquierda (multiplica por 4): 3 × 4 = 12; ADD suma EBX = 3 y deja EAX = 15. CMP solo actualiza banderas sin modificar EAX; como son iguales, JE salta a igual y ECX = 1.",
+      "difficulty": "media"
+    },
+    {
       "id": "sw-so-0308",
       "lesson": "software/so/03-so-procesos-planificacion-deadlock",
       "text": "En una computadora con un solo procesador se instala un sistema operativo multiprogramado. La CPU no se vuelve más rápida, pero el mismo lote de tareas termina en menos tiempo. ¿Cuál es la razón?",
@@ -364,6 +441,39 @@
       "answer": 2,
       "explanation": "Round Robin reparte quantums; FCFS atiende por llegada; SJF elige la ráfaga más corta sin expropiar; SRTF es su versión expropiativa basada en el tiempo restante; por prioridades asigna la CPU al de mayor prioridad (con riesgo de inanición).",
       "difficulty": "facil"
+    },
+    {
+      "id": "sw-so-0311",
+      "lesson": "software/so/03-so-procesos-planificacion-deadlock",
+      "text": "¿Cuántas veces se imprime \"hola\" al ejecutar el siguiente programa en C?",
+      "code": "#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    fork();\n    fork();\n    fork();\n    printf(\"hola\\n\");\n    return 0;\n}",
+      "codeLang": "c",
+      "options": ["3", "6", "8"],
+      "answer": 2,
+      "explanation": "Cada fork() duplica a todos los procesos que existen en ese momento: 1 → 2 → 4 → 8. Tras n llamadas hay 2^n procesos y cada uno ejecuta el printf, así que se imprime 2³ = 8 veces.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-so-0312",
+      "lesson": "software/so/03-so-procesos-planificacion-deadlock",
+      "text": "Dos hilos ejecutan la función incrementar sobre la misma variable global. ¿Qué valor imprime el programa?",
+      "code": "int contador = 0;\n\nvoid *incrementar(void *arg) {\n    for (int i = 0; i < 100000; i++)\n        contador++;\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n    pthread_create(&h1, NULL, incrementar, NULL);\n    pthread_create(&h2, NULL, incrementar, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    printf(\"%d\\n\", contador);\n}",
+      "codeLang": "c",
+      "options": ["Siempre 200000, porque pthread_join espera a ambos hilos", "Un valor que puede ser menor que 200000 y variar entre ejecuciones", "Siempre 100000, porque los hilos comparten el mismo contador"],
+      "answer": 1,
+      "explanation": "contador++ no es atómico (leer, sumar, escribir); sin exclusión mutua los hilos se intercalan y se pierden incrementos: es una condición de carrera. pthread_join solo espera a que terminen; la solución es proteger la sección crítica con un mutex.",
+      "difficulty": "media"
+    },
+    {
+      "id": "sw-so-0313",
+      "lesson": "software/so/03-so-procesos-planificacion-deadlock",
+      "text": "Dos hilos ejecutan hilo1 e hilo2 al mismo tiempo. ¿Cuál es el problema del siguiente código?",
+      "code": "pthread_mutex_t a, b;\n\nvoid *hilo1(void *arg) {\n    pthread_mutex_lock(&a);\n    pthread_mutex_lock(&b);\n    pthread_mutex_unlock(&b);\n    pthread_mutex_unlock(&a);\n    return NULL;\n}\nvoid *hilo2(void *arg) {\n    pthread_mutex_lock(&b);\n    pthread_mutex_lock(&a);\n    pthread_mutex_unlock(&a);\n    pthread_mutex_unlock(&b);\n    return NULL;\n}",
+      "codeLang": "c",
+      "options": ["Posible interbloqueo: piden los cerrojos en orden inverso", "Condición de carrera: los recursos no tienen exclusión mutua", "Inanición: hilo2 nunca obtiene la CPU por su baja prioridad"],
+      "answer": 0,
+      "explanation": "Si hilo1 toma a y hilo2 toma b, cada uno espera el cerrojo que retiene el otro: se cumple la espera circular y hay deadlock. Se evita adquiriendo los cerrojos siempre en el mismo orden (a y luego b).",
+      "difficulty": "dificil"
     }
   ]
 }
