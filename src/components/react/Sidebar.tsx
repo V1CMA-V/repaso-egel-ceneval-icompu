@@ -130,7 +130,7 @@ export default function Sidebar({ areas, currentPath }: { areas: SidebarArea[]; 
         1. Status lives in ONE card; each row is h-11 with the same columns:
            fixed w-9 lead (number/clock/icon) · one-line label · muted meta on the right.
         2. Tools are ONE row of equal icon tiles (h-9); the name is in the tooltip and aria-label.
-           Max 8 tools in two even rows of 4; a 9th means one moves out of the sidebar.
+           Six tiles per row (grid-cols-6); keep it to two rows at most.
         3. Counts go in a corner badge on the tile, never in the name.
         4. The active page's tile is highlighted the same way as the active lesson.
         5. Nothing else goes above the syllabus; new widgets belong on /enfoque or /progreso.
@@ -150,7 +150,7 @@ export default function Sidebar({ areas, currentPath }: { areas: SidebarArea[]; 
           className="panel w-full px-3 py-2"
         />
 
-        <ul className="grid grid-cols-4 gap-1.5" aria-label="Herramientas">
+        <ul className="grid grid-cols-6 gap-1.5" aria-label="Herramientas">
           {TOOLS.map((tool) => {
             const active = currentPath === tool.href;
             const count = tool.href === '/errores' ? Object.keys(p.errors).length : 0;
