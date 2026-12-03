@@ -167,6 +167,7 @@
       "lesson": "hardware/arquitectura/04-direccionamiento-entrada-salida",
       "text": "Se analiza el siguiente fragmento en ensamblador. ¿Qué modo de direccionamiento usa cada instrucción, en orden?",
       "code": "MOV A, #5\nMOV B, 5\nMOV C, [R1]",
+      "codeLang": "asm",
       "options": ["Inmediato, directo, indirecto por registro", "Directo, inmediato, registro", "Inmediato, indirecto, registro"],
       "answer": 0,
       "explanation": "#5 es el valor 5 dentro de la instrucción (inmediato). 5 sin # es la dirección de memoria 5 (directo). [R1] usa el contenido de R1 como dirección del operando (indirecto por registro).",
