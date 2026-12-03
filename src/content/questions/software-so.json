@@ -6,6 +6,7 @@
       "text": "Una clase Animal tiene el método hacerSonido(). Perro y Gato heredan de ella y lo redefinen. Al recorrer una lista de animales y llamar animal.hacerSonido(), cada uno emite su propio sonido. ¿Qué concepto de la POO se aplica?",
       "options": ["Polimorfismo", "Abstracción", "Sobrecarga"],
       "answer": 0,
+      "hint": "Fíjate en que se envía el mismo mensaje a objetos de clases distintas y cada uno responde a su manera. ¿Qué pilar de la POO describe esa idea?",
       "explanation": "Polimorfismo: el mismo mensaje produce comportamientos diferentes según el objeto que lo recibe, apoyado en la herencia y la sobreescritura de métodos.",
       "difficulty": "facil"
     },
@@ -15,6 +16,7 @@
       "text": "Una clase Calculadora define dos métodos llamados sumar: uno que recibe dos enteros y otro que recibe dos números decimales. ¿Cómo se llama esta característica?",
       "options": ["Sobreescritura", "Herencia", "Sobrecarga"],
       "answer": 2,
+      "hint": "Observa dónde están los dos métodos: ¿en la misma clase o en una subclase? Después compara sus listas de parámetros.",
       "explanation": "Misma clase, mismo nombre de método y distintos parámetros es sobrecarga (overloading). La sobreescritura ocurre cuando una subclase redefine un método heredado con la misma firma.",
       "difficulty": "facil"
     },
@@ -24,6 +26,7 @@
       "text": "La clase Empleado define calcularPago(). La subclase Gerente define calcularPago() con la misma firma, pero con una fórmula distinta. ¿Qué concepto se aplica?",
       "options": ["Sobreescritura (overriding)", "Constructor", "Método estático"],
       "answer": 0,
+      "hint": "Aquí hay dos clases relacionadas por herencia y la firma es idéntica. Recuerda la regla: qué se resuelve al compilar y qué al ejecutar.",
       "explanation": "Cuando una subclase redefine un método heredado con la misma firma, se trata de sobreescritura. Es la base del polimorfismo en tiempo de ejecución.",
       "difficulty": "media"
     },
@@ -33,6 +36,7 @@
       "text": "En un paradigma de programación se describen hechos y reglas, y un motor de inferencia deduce las respuestas a las consultas. Prolog es un ejemplo. ¿De qué paradigma se trata?",
       "options": ["Funcional", "Estructurado", "Lógico"],
       "answer": 2,
+      "hint": "Pregúntate si el programa dice cómo calcular paso a paso o solo declara qué es verdad y deja que un motor deduzca. ¿A qué paradigma declarativo pertenece Prolog?",
       "explanation": "El paradigma lógico (declarativo) expresa conocimiento como hechos y reglas y deja que el motor infiera. El funcional se basa en funciones puras e inmutabilidad.",
       "difficulty": "facil"
     },
@@ -42,6 +46,7 @@
       "text": "Un estilo de programación evita los efectos secundarios, usa funciones puras que siempre devuelven el mismo resultado para los mismos argumentos y prefiere datos inmutables. ¿De qué paradigma se trata?",
       "options": ["Lógico", "Imperativo", "Funcional"],
       "answer": 2,
+      "hint": "Piensa en lenguajes como Haskell o Lisp y en operaciones como map, filter y reduce: ¿qué paradigma trata el cómputo como evaluación de funciones matemáticas?",
       "explanation": "Funciones puras e inmutabilidad son los pilares del paradigma funcional (Haskell, Lisp).",
       "difficulty": "facil"
     },
@@ -51,6 +56,7 @@
       "text": "En la clase CuentaBancaria el atributo saldo es privado y solo puede modificarse mediante los métodos depositar() y retirar(), que validan los montos. ¿Qué principio de la POO se aplica?",
       "options": ["Herencia", "Encapsulamiento", "Abstracción"],
       "answer": 1,
+      "hint": "Distingue entre ocultar complejidad y ocultar estado: aquí lo que se protege es un atributo privado al que solo se accede mediante métodos que validan.",
       "explanation": "Encapsulamiento: ocultar el estado interno y permitir su acceso solo mediante métodos controlados, protegiendo la integridad de los datos.",
       "difficulty": "facil"
     },
@@ -60,6 +66,7 @@
       "text": "Un programador intenta crear un objeto directamente de una clase declarada como abstracta con la instrucción new. ¿Qué ocurre?",
       "options": ["El compilador marca un error porque una clase abstracta no puede instanciarse", "La clase se convierte automáticamente en interfaz", "Se instancia solo si es pública"],
       "answer": 0,
+      "hint": "Recuerda qué restricción tiene una clase abstracta respecto a new y en qué momento se verifica: al compilar o al ejecutar.",
       "explanation": "Las clases abstractas no se pueden instanciar: sirven de base para subclases concretas que implementen sus métodos abstractos.",
       "difficulty": "media"
     },
@@ -71,6 +78,7 @@
       "codeLang": "java",
       "options": ["hola B B estB", "hola B A estA", "hola A A estA"],
       "answer": 1,
+      "hint": "Separa los tres casos: los métodos de instancia se resuelven por el tipo del objeto real; los atributos y los métodos static, por el tipo declarado de la variable.",
       "explanation": "Solo los métodos de instancia sobreescritos usan ligadura dinámica, así que saludo() ejecuta la versión de B, la clase real del objeto. Los atributos y los métodos static se resuelven con el tipo declarado de la variable (A), por eso nombre vale \"A\" y tipo() devuelve \"estA\".",
       "difficulty": "dificil"
     },
@@ -82,6 +90,7 @@
       "codeLang": "java",
       "options": ["123", "321", "13"],
       "answer": 0,
+      "hint": "Sigue la cadena de constructores: cada llamada a super(...) o this(...) se ejecuta antes que el resto del cuerpo. Anota en qué momento se imprime cada dígito.",
       "explanation": "El constructor de Hija llama primero a super(5); este invoca this(), que imprime 1, luego imprime 2 y, al regresar, Hija imprime 3. Los constructores encadenados terminan desde la superclase hacia la subclase.",
       "difficulty": "media"
     },
@@ -93,6 +102,7 @@
       "codeLang": "java",
       "options": ["Str Str", "LaserObj LaserObj", "LaserObj Str"],
       "answer": 2,
+      "hint": "Hazlo en dos pasos: al compilar se elige la sobrecarga según el tipo declarado del argumento; al ejecutar se revisa si la clase real sobrescribe ese método elegido.",
       "explanation": "La sobrecarga se elige al compilar con el tipo declarado del argumento: dato es Object y \"hola\" es String. Después, la sobreescritura se resuelve en ejecución: Laser redefine imprimir(Object), pero no imprimir(String), que conserva la versión de Impresora.",
       "difficulty": "dificil"
     },
@@ -104,6 +114,7 @@
       "codeLang": "java",
       "options": ["Línea 2: el método abstracto no tiene cuerpo", "Línea 10: no se puede instanciar una clase abstracta", "Línea 9: una variable Figura no puede guardar un Circulo"],
       "answer": 1,
+      "hint": "Revisa cada uso de new y pregúntate si la clase que se instancia puede tener objetos propios o solo sirve como plantilla para sus subclases.",
       "explanation": "Figura es abstracta, así que new Figura() no compila. Un método abstracto se declara sin cuerpo, y una referencia de la superclase sí puede apuntar a un objeto de una subclase concreta.",
       "difficulty": "facil"
     },
@@ -115,6 +126,7 @@
       "codeLang": "java",
       "options": ["1 10", "10 10", "1 1"],
       "answer": 0,
+      "hint": "Java pasa todo por valor: piensa qué se copia en cada caso, el número primitivo o la referencia al arreglo, y a qué apunta esa copia.",
       "explanation": "Java pasa todo por valor: n es una copia de x, así que x sigue en 1. arr recibe una copia de la referencia al mismo arreglo, por lo que modificar arr[0] sí cambia v[0].",
       "difficulty": "media"
     },
@@ -124,6 +136,7 @@
       "text": "Un compilador procesa la instrucción  int x = \"hola\" + 5;  La estructura es sintácticamente válida, pero se suma una cadena con un entero. ¿En qué fase se detecta el error?",
       "options": ["Análisis léxico", "Análisis sintáctico", "Análisis semántico"],
       "answer": 2,
+      "hint": "La estructura es válida, así que el problema no está en la forma sino en el significado: ¿qué fase verifica que los tipos sean compatibles?",
       "explanation": "Los tipos incompatibles se revisan en el análisis semántico. El léxico solo reconoce tokens y el sintáctico verifica la estructura según la gramática.",
       "difficulty": "media"
     },
@@ -133,6 +146,7 @@
       "text": "En un programa aparece la línea  total = precio @ 3;  donde el símbolo @ no pertenece al alfabeto del lenguaje. ¿Qué fase del compilador lo detecta?",
       "options": ["Análisis léxico", "Análisis semántico", "Optimización"],
       "answer": 0,
+      "hint": "El problema surge al leer caracteres y agruparlos en tokens: un símbolo fuera del alfabeto ni siquiera puede formar un token válido.",
       "explanation": "El analizador léxico convierte los caracteres en tokens y rechaza símbolos que no pertenecen al lenguaje: es un error léxico.",
       "difficulty": "media"
     },
@@ -142,6 +156,7 @@
       "text": "A un programa le falta un paréntesis de cierre en una expresión: if (x > 5 { ... }. ¿En qué fase se detecta el error?",
       "options": ["Análisis léxico", "Análisis sintáctico", "Optimización"],
       "answer": 1,
+      "hint": "Cada token por separado es válido; lo que falla es cómo están ordenados respecto a las reglas de la gramática del lenguaje.",
       "explanation": "Los tokens son válidos, pero la secuencia no respeta la gramática del lenguaje (falta un paréntesis). Esto es un error sintáctico.",
       "difficulty": "facil"
     },
@@ -151,6 +166,7 @@
       "text": "Java compila el código fuente a bytecode, que posteriormente ejecuta una máquina virtual (JVM). ¿Cómo se clasifica este enfoque?",
       "options": ["Ensamblador", "Intérprete puro", "Híbrido: compilación a bytecode más ejecución en una máquina virtual"],
       "answer": 2,
+      "hint": "Fíjate en que hay dos etapas: una traducción previa a un código intermedio y luego otro programa que lo ejecuta. ¿Cómo se llama esa combinación?",
       "explanation": "Java combina compilación (a bytecode) con interpretación o compilación JIT en la JVM, por lo que es un modelo híbrido.",
       "difficulty": "media"
     },
@@ -160,6 +176,7 @@
       "text": "Según la jerarquía de Chomsky, ¿qué máquina reconoce los lenguajes regulares, descritos por expresiones regulares?",
       "options": ["Un autómata finito", "Un autómata de pila", "Una máquina de Turing"],
       "answer": 0,
+      "hint": "Ubica los lenguajes regulares en la jerarquía de Chomsky (tipo 3, el más restringido) y recuerda que se reconocen sin ninguna memoria auxiliar.",
       "explanation": "Los lenguajes regulares (tipo 3) se reconocen con autómatas finitos. El autómata de pila reconoce lenguajes libres de contexto y la máquina de Turing, los recursivamente enumerables.",
       "difficulty": "facil"
     },
@@ -169,6 +186,7 @@
       "text": "Se desea reconocer cadenas del lenguaje {aⁿbⁿ | n ≥ 1} (la misma cantidad de a que de b). ¿Cuál es la máquina más sencilla capaz de hacerlo?",
       "options": ["Un autómata finito, porque el lenguaje es regular", "Un autómata de pila, porque necesita contar y el lenguaje no es regular", "Solo una expresión regular"],
       "answer": 1,
+      "hint": "Pregúntate si basta con un número fijo de estados o si hace falta recordar cuántas a se leyeron para compararlas después con las b.",
       "explanation": "Un autómata finito tiene memoria limitada y no puede contar un número arbitrario de símbolos. El lenguaje es libre de contexto y lo reconoce un autómata de pila.",
       "difficulty": "dificil"
     },
@@ -178,6 +196,7 @@
       "text": "¿Cuál afirmación sobre autómatas finitos deterministas (AFD) y no deterministas (AFN) es correcta?",
       "options": ["Los AFN reconocen más lenguajes que los AFD", "Los AFD reconocen más lenguajes que los AFN", "Ambos reconocen exactamente la misma clase de lenguajes (los regulares)"],
       "answer": 2,
+      "hint": "Recuerda la construcción de subconjuntos: ¿qué implica que todo AFN pueda convertirse en un AFD equivalente?",
       "explanation": "Todo AFN puede convertirse en un AFD equivalente (aunque con más estados), por lo que ambos reconocen los mismos lenguajes regulares.",
       "difficulty": "media"
     },
@@ -187,6 +206,7 @@
       "text": "Una gramática permite generar dos árboles de derivación distintos para una misma cadena. ¿Cómo se denomina esa gramática?",
       "options": ["Regular", "Ambigua", "Determinista"],
       "answer": 1,
+      "hint": "Piensa en el problema que tendría un compilador si no supiera cuál de dos árboles elegir para interpretar la misma expresión.",
       "explanation": "Una gramática es ambigua cuando existe una cadena con más de un árbol de derivación. Esto es problemático en lenguajes de programación porque la interpretación no es única.",
       "difficulty": "media"
     },
@@ -196,6 +216,7 @@
       "text": "Un sistema de tiempo compartido necesita que cada proceso reciba la CPU por turnos, durante un intervalo fijo, para garantizar equidad. ¿Qué algoritmo de planificación usa?",
       "options": ["SJF", "Round Robin", "FCFS"],
       "answer": 1,
+      "hint": "Las pistas son «por turnos» e «intervalo fijo»: ¿qué algoritmo expropiativo reparte la CPU mediante un quantum?",
       "explanation": "Round Robin asigna a cada proceso un quantum de CPU de forma rotativa, y es expropiativo. SJF atiende primero al más corto y FCFS, por orden de llegada.",
       "difficulty": "facil"
     },
@@ -205,6 +226,7 @@
       "text": "Llegan al mismo tiempo tres procesos con duraciones de 24, 3 y 3 ms, en ese orden. Con FCFS, ¿cuál es el tiempo de espera promedio?",
       "options": ["3 ms", "17 ms", "27 ms"],
       "answer": 1,
+      "hint": "Atiende en orden de llegada y calcula cuándo empieza cada proceso; como todos llegan en 0, su espera es su instante de inicio. Luego promedia.",
       "explanation": "Con FCFS esperan 0, 24 y 27 ms: (0 + 24 + 27)/3 = 17 ms. Es el efecto convoy: el proceso largo, al ir primero, retrasa a los cortos.",
       "difficulty": "media"
     },
@@ -214,6 +236,7 @@
       "text": "Con los mismos procesos (24, 3 y 3 ms, llegando al instante 0), se aplica SJF. ¿Cuál es el tiempo de espera promedio?",
       "options": ["17 ms", "9 ms", "3 ms"],
       "answer": 2,
+      "hint": "Reordena los procesos de menor a mayor duración; la espera de cada uno es la suma de las ráfagas que se ejecutan antes que él.",
       "explanation": "SJF los ordena: 3, 3, 24. Esperan 0, 3 y 6 ms: (0 + 3 + 6)/3 = 3 ms. SJF es óptimo en tiempo de espera promedio, aunque puede dejar sin atender a los procesos largos.",
       "difficulty": "media"
     },
@@ -223,6 +246,7 @@
       "text": "Con los mismos procesos (24, 3 y 3 ms, en ese orden, llegando al instante 0), se aplica Round Robin con un quantum de 4 ms. ¿Cuál es el tiempo de espera promedio?",
       "options": ["3 ms", "5.67 ms", "8 ms"],
       "answer": 1,
+      "hint": "Dibuja un diagrama de Gantt con turnos de 4 ms (un proceso que termina antes cede la CPU) y aplica espera = fin − llegada − duración.",
       "explanation": "P1 usa 0–4; P2, 4–7; P3, 7–10; P1 termina 10–30. Esperas: P1 = 6, P2 = 4 y P3 = 7. Promedio: (6 + 4 + 7)/3 = 5.67 ms.",
       "difficulty": "dificil"
     },
@@ -232,6 +256,7 @@
       "text": "En un sistema con planificación por prioridades, los procesos de baja prioridad nunca llegan a ejecutarse porque siempre aparecen procesos de mayor prioridad. ¿Qué técnica resuelve el problema?",
       "options": ["Envejecimiento (aging): aumentar gradualmente la prioridad de los procesos que esperan", "Deshabilitar las interrupciones", "Eliminar el planificador"],
       "answer": 0,
+      "hint": "Busca una técnica que, conforme pasa el tiempo de espera, mejore poco a poco las posibilidades del proceso relegado.",
       "explanation": "La inanición se evita con el envejecimiento: cuanto más tiempo espera un proceso, mayor prioridad adquiere hasta que se ejecuta.",
       "difficulty": "media"
     },
@@ -241,6 +266,7 @@
       "text": "¿Cuál de las siguientes NO es una condición necesaria para que ocurra un deadlock (interbloqueo)?",
       "options": ["Exclusión mutua", "Espera circular", "Expropiación de recursos"],
       "answer": 2,
+      "hint": "Enumera las cuatro condiciones de Coffman y compáralas con cuidado: una de las opciones afirma justo lo contrario de una de ellas.",
       "explanation": "La condición necesaria es la NO expropiación: los recursos no pueden quitarse a la fuerza. Si se pudieran expropiar, el deadlock se rompería.",
       "difficulty": "media"
     },
@@ -250,6 +276,7 @@
       "text": "Dos hilos incrementan a la vez un contador compartido sin ningún mecanismo de protección y, a veces, el resultado final es menor al esperado. ¿Cuál es el problema y la solución?",
       "options": ["Deadlock; reiniciar el sistema", "Condición de carrera; proteger la sección crítica con exclusión mutua (mutex o semáforo)", "Thrashing; aumentar la memoria"],
       "answer": 1,
+      "hint": "Pregúntate si incrementar una variable es una sola operación indivisible o varias (leer, sumar, escribir) que pueden intercalarse entre hilos.",
       "explanation": "El resultado depende del orden de ejecución de los hilos sobre un recurso compartido: condición de carrera. Se resuelve serializando el acceso con un mutex, semáforo o monitor.",
       "difficulty": "media"
     },
@@ -259,6 +286,7 @@
       "text": "Un sistema pagina la memoria en bloques de 2 048 bytes. Un proceso ocupa 72 766 bytes. ¿Cuánta fragmentación interna se genera?",
       "options": ["962 bytes", "2 048 bytes", "0 bytes"],
       "answer": 0,
+      "hint": "Calcula cuántas páginas se necesitan redondeando hacia arriba 72 766 / 2 048; después resta el tamaño del proceso al espacio total asignado.",
       "explanation": "Se necesitan 36 páginas (72 766/2 048 = 35.5, se redondea hacia arriba), que ocupan 73 728 bytes. La fragmentación interna es 73 728 − 72 766 = 962 bytes, desperdiciados en la última página.",
       "difficulty": "dificil"
     },
@@ -268,6 +296,7 @@
       "text": "¿Qué tipo de fragmentación se presenta principalmente con segmentación (bloques de tamaño variable)?",
       "options": ["Interna", "Externa", "Ambas por igual"],
       "answer": 1,
+      "hint": "Si cada bloque mide exactamente lo que pidió el proceso, ¿dónde queda el espacio desperdiciado: dentro del bloque o entre bloques?",
       "explanation": "Los segmentos de tamaño variable dejan huecos libres pequeños y no contiguos: fragmentación externa. La paginación, con bloques fijos, genera fragmentación interna.",
       "difficulty": "facil"
     },
@@ -277,6 +306,7 @@
       "text": "Con 3 marcos de memoria y la secuencia de referencias de página 7, 0, 1, 2, 0, 3, 0, 4, ¿cuántos fallos de página producen FIFO y LRU?",
       "options": ["FIFO 6 y LRU 7", "6 fallos en ambos", "FIFO 7 y LRU 6"],
       "answer": 2,
+      "hint": "Simula ambas políticas con una tabla de 3 marcos: FIFO expulsa la página que entró primero; LRU, la que lleva más tiempo sin usarse. Cuenta los fallos.",
       "explanation": "FIFO falla en 7, 0, 1, 2, 3, 0 y 4 (7 fallos). LRU conserva el 0, que se usa seguido, y falla solo en 7, 0, 1, 2, 3 y 4 (6 fallos), porque los dos accesos posteriores al 0 son aciertos.",
       "difficulty": "dificil"
     },
@@ -286,6 +316,7 @@
       "text": "Un servidor con muy poca RAM ejecuta muchos procesos. El disco está al 100 % de uso, la CPU casi ociosa y los programas avanzan muy lentamente. ¿Qué fenómeno ocurre?",
       "options": ["Deadlock", "Inanición", "Hiperpaginación (thrashing)"],
       "answer": 2,
+      "hint": "Observa la combinación: disco saturado y CPU ociosa. ¿Qué sucede cuando la RAM no alcanza para las páginas activas de todos los procesos?",
       "explanation": "Con memoria insuficiente se generan fallos de página constantes y el sistema pasa más tiempo intercambiando páginas con el disco que ejecutando código: thrashing.",
       "difficulty": "media"
     },
@@ -295,6 +326,7 @@
       "text": "Con FIFO, al aumentar el número de marcos de página de 3 a 4 para la secuencia 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5, los fallos suben de 9 a 10. ¿Cómo se llama este fenómeno?",
       "options": ["Anomalía de Belady", "Hiperpaginación", "Efecto convoy"],
       "answer": 0,
+      "hint": "Lo llamativo es que agregar marcos empeora el resultado, algo contraintuitivo. Recuerda qué fenómeno con nombre propio se asocia al reemplazo FIFO.",
       "explanation": "La anomalía de Belady es el aumento de fallos de página al agregar marcos, que puede ocurrir con FIFO. LRU y el óptimo no la presentan.",
       "difficulty": "media"
     },
@@ -304,6 +336,7 @@
       "text": "Se necesita transferir un bloque grande de datos del disco a la memoria sin que la CPU copie byte por byte. ¿Qué mecanismo se usa?",
       "options": ["Spooling", "DMA (acceso directo a memoria)", "Polling"],
       "answer": 1,
+      "hint": "La clave es «sin que la CPU copie byte por byte»: ¿qué mecanismo de E/S delega la transferencia del bloque a otro componente del hardware?",
       "explanation": "El controlador DMA mueve datos entre dispositivos y memoria sin intervención de la CPU, que solo se interrumpe al finalizar. El spooling es una cola en disco para dispositivos lentos como impresoras.",
       "difficulty": "facil"
     },
@@ -315,6 +348,7 @@
       "codeLang": "c",
       "options": ["datos[n - 1] accede fuera de los límites del arreglo", "malloc exige una conversión explícita a (int *) en C", "Falta free(datos): hay una fuga de memoria en cada llamada"],
       "answer": 2,
+      "hint": "Sigue la vida de cada bloque reservado con malloc: ¿qué pasa con él cuando procesar termina y se pierde el puntero local?",
       "explanation": "Cada llamada reserva memoria en el heap con malloc y nunca la libera con free; el puntero se pierde al salir de la función y esa memoria queda ocupada (fuga de memoria). datos[n - 1] es el último elemento válido y en C no se requiere convertir el resultado de malloc.",
       "difficulty": "media"
     },
@@ -324,6 +358,7 @@
       "text": "En ensamblador x86 con sintaxis Intel se ejecutan MOV EAX, 5 y luego ADD EAX, 3. ¿Qué contiene EAX?",
       "options": ["5", "8", "53"],
       "answer": 1,
+      "hint": "Recuerda que en sintaxis Intel el primer operando es el destino: ADD guarda en él la suma.",
       "explanation": "MOV copia 5 en EAX y ADD le suma 3: EAX = 8.",
       "difficulty": "facil"
     },
@@ -333,6 +368,7 @@
       "text": "¿Qué hace la instrucción CMP EAX, EBX en x86?",
       "options": ["Copia el valor de EBX en EAX", "Intercambia los valores de EAX y EBX", "Resta EBX de EAX sin guardar el resultado y actualiza las banderas"],
       "answer": 2,
+      "hint": "Piensa qué necesita un salto condicional como JE para decidir; CMP prepara justo esa información sin tocar los operandos.",
       "explanation": "CMP compara restando, descarta el resultado y modifica banderas como ZF, CF y SF, que luego usan los saltos condicionales.",
       "difficulty": "media"
     },
@@ -342,6 +378,7 @@
       "text": "En x86 (little-endian) se almacena el entero de 32 bits 0x12345678 a partir de la dirección 0x1000. ¿Qué byte queda en la dirección 0x1000?",
       "options": ["0x78", "0x12", "0x56"],
       "answer": 0,
+      "hint": "x86 es little-endian: ¿qué byte del número, el más o el menos significativo, se coloca en la dirección más baja?",
       "explanation": "En little-endian el byte menos significativo se guarda en la dirección más baja: 78 56 34 12.",
       "difficulty": "media"
     },
@@ -351,6 +388,7 @@
       "text": "En x86 de 32 bits, ¿qué efecto tiene la instrucción PUSH EAX?",
       "options": ["Incrementa ESP en 4 y guarda EAX en la cima de la pila", "Decrementa ESP en 4 y guarda EAX en la cima de la pila", "Copia EAX en ECX sin tocar la pila"],
       "answer": 1,
+      "hint": "Recuerda hacia dónde crece la pila en x86 y qué registro apunta a su cima; PUSH debe hacer espacio antes de guardar el valor.",
       "explanation": "La pila crece hacia direcciones menores: PUSH resta 4 a ESP y escribe el valor.",
       "difficulty": "media"
     },
@@ -364,6 +402,7 @@
         "Traducir mnemónicos de ensamblador a código máquina"
       ],
       "answer": 2,
+      "hint": "Distingue las herramientas de la cadena de traducción (ensamblador, enlazador, intérprete): ¿qué recibe y qué produce cada una?",
       "explanation": "El ensamblador convierte el lenguaje ensamblador a código máquina. El enlazador une archivos objeto y un intérprete ejecuta alto nivel línea por línea.",
       "difficulty": "facil"
     },
@@ -373,6 +412,7 @@
       "text": "Una aplicación necesita crear un nuevo usuario en una API REST. ¿Qué método HTTP es el más adecuado y qué código indica una creación exitosa?",
       "options": ["POST y 201 Created", "GET y 200 OK", "DELETE y 204 No Content"],
       "answer": 0,
+      "hint": "Piensa en la semántica de cada método HTTP (leer, crear, borrar) y en qué código de la familia 2xx confirma que se creó un recurso nuevo.",
       "explanation": "POST crea recursos y 201 indica que se creó. GET solo consulta y DELETE elimina.",
       "difficulty": "facil"
     },
@@ -386,6 +426,7 @@
         "El servidor tuvo un error interno"
       ],
       "answer": 1,
+      "hint": "Es un error 4xx, es decir, del cliente, y la URL es correcta. Piensa qué exige una API de pagos antes de entregar datos privados.",
       "explanation": "401 indica que falta autenticación válida. 404 es recurso no encontrado y 500 es error del servidor.",
       "difficulty": "facil"
     },
@@ -395,6 +436,7 @@
       "text": "Una empresa desea una sola base de código para apps de Android e iOS con acceso a los sensores del dispositivo. ¿Qué enfoque es el más adecuado?",
       "options": ["Dos aplicaciones nativas independientes, en Kotlin y en Swift", "Una página web estática sin acceso al hardware", "Desarrollo multiplataforma, por ejemplo con React Native o Flutter"],
       "answer": 2,
+      "hint": "Los requisitos son «una sola base de código» y «acceso a los sensores»; evalúa qué enfoque cumple ambos a la vez.",
       "explanation": "Los frameworks multiplataforma permiten compartir una sola base de código y acceder a los sensores mediante módulos nativos.",
       "difficulty": "media"
     },
@@ -406,6 +448,7 @@
       "codeLang": "asm",
       "options": ["EAX = 12, ECX = 0", "EAX = 15, ECX = 1", "EAX = 0, ECX = 1"],
       "answer": 1,
+      "hint": "Traza registro por registro: SHL EAX, n equivale a multiplicar por 2^n. Luego revisa si CMP deja ZF = 1 para saber si JE salta.",
       "explanation": "SHL EAX, 2 desplaza dos bits a la izquierda (multiplica por 4): 3 × 4 = 12; ADD suma EBX = 3 y deja EAX = 15. CMP solo actualiza banderas sin modificar EAX; como son iguales, JE salta a igual y ECX = 1.",
       "difficulty": "media"
     },
@@ -419,6 +462,7 @@
         "El procesador queda inactivo cada vez que un proceso espera un dispositivo, lo que reduce el consumo"
       ],
       "answer": 1,
+      "hint": "Recuerda qué hace la CPU cuando el proceso en ejecución se bloquea esperando E/S y hay otros procesos residentes en memoria.",
       "explanation": "Con multiprogramación, cuando un proceso se bloquea en espera de E/S, la CPU se asigna a otro proceso listo. Así se reduce el tiempo ocioso de la CPU y el conjunto termina antes. La ejecución estrictamente secuencial y la CPU inactiva describen justo lo contrario.",
       "difficulty": "media"
     },
@@ -429,6 +473,7 @@
       "passage": "Proceso | Llegada (ms) | Ráfaga (ms)\nP1 | 0 | 8\nP2 | 1 | 4\nP3 | 2 | 9\nP4 | 3 | 5",
       "options": ["6.5 ms", "7.75 ms", "8.75 ms"],
       "answer": 0,
+      "hint": "Avanza en el tiempo y, en cada llegada, compara la ráfaga del nuevo proceso con el tiempo restante del actual. Espera = fin − llegada − ráfaga.",
       "explanation": "Ejecución: P1 (0–1), P2 llega con 4 < 7 restantes y lo expropia (1–5), luego P4 (5–10), P1 (10–17) y P3 (17–26). Esperas: P1 = 17 − 0 − 8 = 9, P2 = 0, P3 = 26 − 2 − 9 = 15, P4 = 10 − 3 − 5 = 2 → 26/4 = 6.5 ms. 7.75 ms corresponde a SJF sin expropiación y 8.75 ms a FCFS.",
       "difficulty": "dificil"
     },
@@ -439,6 +484,7 @@
       "passage": "Política\n1. Round Robin\n2. First Come, First Served (FCFS)\n3. Shortest Job First (SJF)\n4. Shortest Remaining Time First (SRTF)\n5. Por prioridades\n\nCaracterística\na) Se asigna la CPU al proceso con mayor prioridad\nb) Cada proceso usa la CPU durante un quantum, por turnos\nc) Se atiende en estricto orden de llegada\nd) Se elige el proceso con la ráfaga más corta y no se le expropia\ne) Si llega un proceso con menor tiempo restante, desaloja al que se ejecuta",
       "options": ["1b, 2c, 3e, 4d, 5a", "1c, 2b, 3d, 4e, 5a", "1b, 2c, 3d, 4e, 5a"],
       "answer": 2,
+      "hint": "Empieza por las parejas más evidentes (quantum, orden de llegada) y después separa SJF de SRTF: ¿cuál de los dos expropia?",
       "explanation": "Round Robin reparte quantums; FCFS atiende por llegada; SJF elige la ráfaga más corta sin expropiar; SRTF es su versión expropiativa basada en el tiempo restante; por prioridades asigna la CPU al de mayor prioridad (con riesgo de inanición).",
       "difficulty": "facil"
     },
@@ -450,6 +496,7 @@
       "codeLang": "c",
       "options": ["3", "6", "8"],
       "answer": 2,
+      "hint": "Cada fork() duplica todos los procesos que existen en ese momento y todos siguen desde la línea siguiente. Cuenta los procesos tras cada llamada.",
       "explanation": "Cada fork() duplica a todos los procesos que existen en ese momento: 1 → 2 → 4 → 8. Tras n llamadas hay 2^n procesos y cada uno ejecuta el printf, así que se imprime 2³ = 8 veces.",
       "difficulty": "media"
     },
@@ -461,6 +508,7 @@
       "codeLang": "c",
       "options": ["Siempre 200000, porque pthread_join espera a ambos hilos", "Un valor que puede ser menor que 200000 y variar entre ejecuciones", "Siempre 100000, porque los hilos comparten el mismo contador"],
       "answer": 1,
+      "hint": "Imagina que ambos hilos leen el mismo valor de contador antes de que alguno guarde el suyo: ¿qué ocurre con uno de los incrementos?",
       "explanation": "contador++ no es atómico (leer, sumar, escribir); sin exclusión mutua los hilos se intercalan y se pierden incrementos: es una condición de carrera. pthread_join solo espera a que terminen; la solución es proteger la sección crítica con un mutex.",
       "difficulty": "media"
     },
@@ -472,6 +520,7 @@
       "codeLang": "c",
       "options": ["Posible interbloqueo: piden los cerrojos en orden inverso", "Condición de carrera: los recursos no tienen exclusión mutua", "Inanición: hilo2 nunca obtiene la CPU por su baja prioridad"],
       "answer": 0,
+      "hint": "Simula que hilo1 obtiene su primer cerrojo y justo después hilo2 obtiene el suyo. ¿Qué pide cada uno a continuación y quién lo tiene?",
       "explanation": "Si hilo1 toma a y hilo2 toma b, cada uno espera el cerrojo que retiene el otro: se cumple la espera circular y hay deadlock. Se evita adquiriendo los cerrojos siempre en el mismo orden (a y luego b).",
       "difficulty": "dificil"
     }

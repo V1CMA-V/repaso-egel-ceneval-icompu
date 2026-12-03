@@ -6,6 +6,7 @@
       "text": "Un editor de texto debe permitir deshacer los cambios del más reciente al más antiguo. ¿Qué estructura de datos se adapta de forma natural a este comportamiento?",
       "options": ["Una cola", "Una pila", "Un árbol AVL"],
       "answer": 1,
+      "hint": "Fíjate en el orden: el cambio que se revierte primero es el último que se hizo. ¿Qué estructura saca primero lo último que entró?",
       "explanation": "Deshacer sigue el orden LIFO: el último cambio es el primero que se revierte, lo que describe una pila (push al hacer una acción, pop al deshacer).",
       "difficulty": "facil"
     },
@@ -15,6 +16,7 @@
       "text": "Un servidor de impresión debe atender los documentos exactamente en el orden en que llegaron. ¿Qué estructura es la más adecuada?",
       "options": ["Un heap", "Una cola (FIFO)", "Una pila"],
       "answer": 1,
+      "hint": "La clave es «en el orden en que llegaron»: el primero que entra debe ser el primero en atenderse. ¿Qué disciplina de acceso describe eso?",
       "explanation": "El orden de llegada es FIFO: el primero en entrar es el primero en salir, que es el comportamiento de una cola. Un heap atendería por prioridad, no por llegada.",
       "difficulty": "facil"
     },
@@ -24,6 +26,7 @@
       "text": "Se insertan, en este orden, las claves 50, 30, 70, 20, 40, 60 y 80 en un árbol binario de búsqueda inicialmente vacío. ¿Cuál es el recorrido en preorden?",
       "options": ["20, 30, 40, 50, 60, 70, 80", "50, 30, 70, 20, 40, 60, 80", "50, 30, 20, 40, 70, 60, 80"],
       "answer": 2,
+      "hint": "Dibuja el árbol: cada clave va a la izquierda si es menor y a la derecha si es mayor. Luego aplica el orden raíz → subárbol izquierdo → subárbol derecho.",
       "explanation": "Preorden: raíz, subárbol izquierdo, subárbol derecho → 50, 30, 20, 40, 70, 60, 80. La secuencia 20, 30, 40, 50, 60, 70, 80 es el inorden y 50, 30, 70, 20, 40, 60, 80 es el recorrido por niveles.",
       "difficulty": "media"
     },
@@ -33,6 +36,7 @@
       "text": "Un programador inserta las claves 10, 20, 30, 40 y 50, en ese orden, en un árbol binario de búsqueda sin balanceo. ¿Cuál es el costo de buscar la clave 50?",
       "options": ["O(log n)", "O(n)", "O(n log n)"],
       "answer": 1,
+      "hint": "Dibuja el árbol con esas inserciones: cada clave nueva es mayor que la anterior. ¿Qué forma toma y cuántos nodos recorres para llegar a la última?",
       "explanation": "Al insertar datos ya ordenados el árbol se degenera en una lista: cada clave queda como hijo derecho de la anterior, por lo que buscar el último elemento recorre los n nodos. Un AVL evitaría esto.",
       "difficulty": "media"
     },
@@ -42,6 +46,7 @@
       "text": "En una tabla hash de 7 posiciones con la función h(k) = k mod 7 se insertan las claves 15, 22 y 8. ¿Qué ocurre y cómo se resuelve?",
       "options": ["Se pierden los datos duplicados", "Se produce un desbordamiento de pila", "Las tres claves colisionan en la posición 1; se resuelve con encadenamiento o direccionamiento abierto"],
       "answer": 2,
+      "hint": "Calcula k mod 7 para cada clave y compara las posiciones resultantes. Luego recuerda qué técnicas existen cuando dos claves caen en el mismo lugar.",
       "explanation": "15, 22 y 8 dejan residuo 1 al dividirse entre 7, por lo que caen en la misma posición (colisión). Se resuelven guardando una lista en esa posición (encadenamiento) o buscando otra posición libre (direccionamiento abierto).",
       "difficulty": "media"
     },
@@ -51,6 +56,7 @@
       "text": "Una red social con millones de usuarios, donde cada uno tiene en promedio pocas decenas de amigos, se modela como un grafo. ¿Qué representación ahorra más espacio?",
       "options": ["Lista de adyacencia", "Matriz de adyacencia", "Una pila de relaciones"],
       "answer": 0,
+      "hint": "Compara las n² casillas de una tabla de todos contra todos con las pocas aristas reales de cada usuario. ¿Qué representación guarda solo las conexiones que existen?",
       "explanation": "El grafo es disperso (pocas aristas respecto al máximo posible). La lista de adyacencia ocupa espacio proporcional a nodos + aristas; una matriz ocuparía O(n²), inviable con millones de usuarios.",
       "difficulty": "media"
     },
@@ -60,6 +66,7 @@
       "text": "Se requiere listar todas las claves de un árbol binario de búsqueda en orden ascendente. ¿Qué recorrido se debe aplicar?",
       "options": ["Preorden", "Postorden", "Inorden"],
       "answer": 2,
+      "hint": "En un BST los menores quedan a la izquierda y los mayores a la derecha. ¿En qué momento debe visitarse la raíz respecto a sus subárboles para que salgan ordenadas?",
       "explanation": "En un BST, el recorrido inorden (izquierda, raíz, derecha) visita las claves en orden ascendente.",
       "difficulty": "facil"
     },
@@ -71,6 +78,7 @@
       "codeLang": "pseudocodigo",
       "options": ["O(n)", "O(n log n)", "O(n²)"],
       "answer": 2,
+      "hint": "Cuenta cuántas veces se ejecuta hacer_algo(): para cada i el ciclo interno da i vueltas, así que suma 1 + 2 + … + n y quédate con el término dominante.",
       "explanation": "La instrucción interna se ejecuta 1 + 2 + … + n = n(n+1)/2 veces, que es O(n²). Aunque el ciclo interno depende de i, el orden de crecimiento sigue siendo cuadrático.",
       "difficulty": "media"
     },
@@ -82,6 +90,7 @@
       "codeLang": "pseudocodigo",
       "options": ["O(n)", "O(log n)", "O(n²)"],
       "answer": 1,
+      "hint": "Observa cómo cambia i en cada vuelta: no se suma, se multiplica. ¿Cuántas duplicaciones caben antes de alcanzar n?",
       "explanation": "El contador se duplica en cada vuelta, así que llega a n en log₂(n) iteraciones. Cuando el contador se multiplica o divide por una constante, la complejidad es logarítmica.",
       "difficulty": "media"
     },
@@ -91,6 +100,7 @@
       "text": "Se deben ordenar registros primero por ciudad y después, sin romper ese orden, por apellido. Se necesita además un tiempo O(n log n) garantizado. ¿Qué algoritmo es el adecuado?",
       "options": ["Quicksort", "Burbuja", "Merge sort"],
       "answer": 2,
+      "hint": "Se piden dos cosas: conservar el orden relativo de registros con la misma clave (estabilidad) y O(n log n) incluso en el peor caso. Revisa ambas columnas en la tabla de algoritmos.",
       "explanation": "Merge sort es estable (conserva el orden relativo de claves iguales) y garantiza O(n log n) en todos los casos. Quicksort no es estable y burbuja es estable pero O(n²).",
       "difficulty": "media"
     },
@@ -100,6 +110,7 @@
       "text": "Se aplica quicksort, con el primer elemento como pivote, a un arreglo que ya está ordenado. ¿Cuál es su complejidad en ese caso?",
       "options": ["O(n²)", "O(n log n)", "O(n)"],
       "answer": 0,
+      "hint": "Con datos ya ordenados y el primer elemento como pivote, ¿cómo quedan las particiones en cada llamada? Piensa si el arreglo se parte a la mitad o casi nada.",
       "explanation": "Con un pivote que siempre es el menor (o mayor) elemento, las particiones quedan desbalanceadas (0 y n−1 elementos) y el algoritmo degenera a O(n²). Su promedio sí es O(n log n).",
       "difficulty": "media"
     },
@@ -109,6 +120,7 @@
       "text": "En un arreglo ordenado de 1 048 576 elementos (2²⁰) se usa búsqueda binaria. ¿Cuántas comparaciones se necesitan, como máximo, de forma aproximada?",
       "options": ["1 024", "512", "20"],
       "answer": 2,
+      "hint": "Cada comparación descarta la mitad de los elementos restantes, así que el máximo de comparaciones crece como log₂ n. Aprovecha que el tamaño ya está escrito como potencia de 2.",
       "explanation": "La búsqueda binaria descarta la mitad en cada paso, por lo que necesita log₂(2²⁰) = 20 comparaciones aproximadamente. Una búsqueda lineal podría necesitar más de un millón.",
       "difficulty": "facil"
     },
@@ -118,6 +130,7 @@
       "text": "Un desarrollador aplica búsqueda binaria a una lista de identificadores sin ordenar y obtiene resultados erróneos. ¿Cuál es la causa?",
       "options": ["La búsqueda binaria exige que los datos estén ordenados", "La búsqueda binaria es siempre O(n)", "Requiere una tabla hash auxiliar"],
       "answer": 0,
+      "hint": "Recuerda cómo decide la búsqueda binaria hacia qué mitad seguir: compara con el elemento central. ¿Qué supone esa decisión sobre los datos?",
       "explanation": "La búsqueda binaria depende del orden: compara con el elemento central y descarta una mitad. Sin orden, esa suposición es falsa y puede descartar justo donde está el valor.",
       "difficulty": "facil"
     },
@@ -127,6 +140,7 @@
       "text": "Un arreglo de 10 000 elementos está casi ordenado: solo unos pocos elementos están fuera de lugar. ¿Cuál de estos algoritmos simples se comporta mejor?",
       "options": ["Ordenamiento por selección", "Ordenamiento por inserción", "Quicksort con pivote fijo en el primer elemento"],
       "answer": 1,
+      "hint": "Piensa cuánto trabajo hace cada algoritmo si casi todo ya está en su lugar: ¿cuál puede detenerse pronto en cada paso y cuál recorre siempre todo lo restante?",
       "explanation": "La inserción se acerca a O(n) con datos casi ordenados, porque cada elemento se desplaza muy poco. La selección siempre hace O(n²) comparaciones y quicksort con pivote fijo se degrada con datos ordenados.",
       "difficulty": "media"
     },
@@ -138,6 +152,7 @@
       "codeLang": "python",
       "options": ["Línea 4: el medio debe calcularse como (izq + der + 1) // 2", "Línea 3: la condición debe ser izq <= der", "Línea 8: debe ser izq = medio en lugar de medio + 1"],
       "answer": 1,
+      "hint": "Traza el código con a = [1, 3, 5] y x = 5 anotando izq, der y medio en cada vuelta; observa por qué el ciclo termina antes de revisar la posición donde está el 5.",
       "explanation": "Con izq < der el ciclo termina cuando queda un solo candidato (izq == der) sin revisarlo; en el ejemplo izq y der llegan a 2 y nunca se compara a[2]. Redondear el medio hacia arriba no cambia la condición de paro (el ejemplo sigue devolviendo -1), y usar izq = medio puede provocar un ciclo infinito.",
       "difficulty": "media"
     },
@@ -149,6 +164,7 @@
       "codeLang": "pseudocodigo",
       "options": ["[1, 2, 4, 5, 8]", "[1, 5, 4, 2, 8]", "[1, 4, 2, 5, 8]"],
       "answer": 2,
+      "hint": "Haz las comparaciones una a una sobre el arreglo ya modificado: j = 0 compara 5 y 1, j = 1 compara lo que quedó en las posiciones 1 y 2, y así sucesivamente.",
       "explanation": "En una pasada el 5 se intercambia con 1, con 4 y con 2 hasta quedar junto al 8: [1, 4, 2, 5, 8]. Una pasada solo garantiza que el mayor quede al final; el arreglo totalmente ordenado requiere más pasadas, y [1, 5, 4, 2, 8] equivale a detenerse tras la primera comparación.",
       "difficulty": "media"
     },
@@ -160,6 +176,7 @@
       "codeLang": "java",
       "options": ["a[j + 1] = clave", "a[j] = clave", "a[i] = clave"],
       "answer": 0,
+      "hint": "Traza con a = [3, 1]: al salir del while, ¿cuánto vale j y en qué índice debería quedar el 1?",
       "explanation": "El while desplaza a la derecha los mayores que clave y se detiene en el primer a[j] <= clave (o en j = -1), así que el hueco libre es j + 1. Escribir en a[j] sobrescribe un elemento ya acomodado, y a[i] deja la clave donde estaba.",
       "difficulty": "media"
     },
@@ -171,6 +188,7 @@
       "codeLang": "pseudocodigo",
       "options": ["Devuelve 120", "Se produce un desbordamiento de pila porque no tiene caso base", "Devuelve 0"],
       "answer": 1,
+      "hint": "Antes de calcular nada, revisa los dos elementos que toda función recursiva necesita. ¿Hay alguna condición que detenga las llamadas?",
       "explanation": "Toda recursión necesita un caso base que la detenga. Sin él, la función se llama indefinidamente hasta agotar la pila de llamadas (stack overflow). Para factorial, el caso base sería n ≤ 1.",
       "difficulty": "facil"
     },
@@ -180,6 +198,7 @@
       "text": "La versión recursiva ingenua de Fibonacci fib(n) = fib(n−1) + fib(n−2) recalcula los mismos subproblemas muchas veces. ¿Cuál es su complejidad y cómo se mejora?",
       "options": ["O(n log n); no tiene mejora posible", "O(n); con memoización pasa a O(log n)", "O(2ⁿ); con memoización o programación dinámica baja a O(n)"],
       "answer": 2,
+      "hint": "Dibuja el árbol de llamadas de fib(5): cada llamada genera dos más y muchas se repiten. ¿Cómo crece ese árbol y qué pasaría si guardaras cada resultado ya calculado?",
       "explanation": "La recursión ingenua genera un árbol de llamadas que crece exponencialmente (≈ O(2ⁿ)). Guardando los resultados ya calculados (memoización o tabla de programación dinámica), cada subproblema se resuelve una sola vez: O(n).",
       "difficulty": "media"
     },
@@ -189,6 +208,7 @@
       "text": "Se tienen monedas de 1, 3 y 4 unidades y se desea pagar 6 con el menor número de monedas. ¿Qué afirmación es correcta?",
       "options": ["El algoritmo voraz y el óptimo usan 2 monedas", "El algoritmo voraz siempre da la solución óptima", "El voraz usa 3 monedas (4+1+1) pero el óptimo usa 2 (3+3), que se obtiene con programación dinámica"],
       "answer": 2,
+      "hint": "Simula el voraz: toma siempre la moneda más grande que quepa en lo que falta. Después busca a mano si existe una combinación con menos monedas.",
       "explanation": "El algoritmo voraz elige siempre la moneda mayor posible (4), y termina con 4 + 1 + 1 = 3 monedas. El óptimo, 3 + 3, usa 2. Los algoritmos voraces no siempre dan el óptimo global; programación dinámica sí lo garantiza.",
       "difficulty": "dificil"
     },
@@ -198,6 +218,7 @@
       "text": "Se desea encontrar la ruta con menos paradas entre dos estaciones de un metro, donde todas las conexiones tienen el mismo costo. ¿Qué algoritmo es el más adecuado?",
       "options": ["BFS (búsqueda en anchura, con cola)", "Dijkstra con aristas de peso negativo", "Kruskal"],
       "answer": 0,
+      "hint": "Si todas las conexiones cuestan lo mismo, la ruta más corta es la de menos aristas. ¿Qué recorrido alcanza todos los nodos a distancia k antes que los de distancia k + 1?",
       "explanation": "En un grafo sin pesos, BFS explora por niveles y garantiza el camino con el menor número de aristas. DFS no garantiza el camino más corto y Kruskal calcula un árbol de expansión mínima.",
       "difficulty": "media"
     },
@@ -207,6 +228,7 @@
       "text": "El problema de las N reinas (colocar N reinas en un tablero sin que se ataquen) suele resolverse probando posiciones y retrocediendo cuando una colocación no lleva a una solución. ¿Qué técnica es?",
       "options": ["Divide y vencerás", "Algoritmo voraz", "Backtracking (vuelta atrás)"],
       "answer": 2,
+      "hint": "Compara las técnicas: ¿cuál divide en subproblemas independientes, cuál decide localmente sin volver nunca sobre sus pasos y cuál deshace decisiones al toparse con un callejón sin salida?",
       "explanation": "Probar una opción y retroceder al detectar que no funciona es la esencia del backtracking; es también la técnica típica del sudoku y los laberintos.",
       "difficulty": "facil"
     },
@@ -216,6 +238,7 @@
       "text": "En una red de carreteras con tiempos de viaje positivos se necesita la ruta de menor tiempo desde una ciudad hacia todas las demás. ¿Qué algoritmo se usa?",
       "options": ["Dijkstra", "BFS sin considerar pesos", "Prim"],
       "answer": 0,
+      "hint": "Hay pesos positivos y se busca la distancia mínima de un origen a todos los destinos. No lo confundas con conectar todos los nodos con el menor costo total.",
       "explanation": "Dijkstra calcula caminos mínimos desde un origen en grafos con pesos no negativos. BFS ignora los pesos y Prim construye un árbol de expansión mínima, no caminos mínimos.",
       "difficulty": "media"
     },
@@ -225,6 +248,7 @@
       "text": "Se desea listar los departamentos que tienen más de 5 empleados. ¿Cuál consulta es correcta?",
       "options": ["SELECT depto FROM empleados WHERE COUNT(*) > 5", "SELECT depto, COUNT(*) FROM empleados GROUP BY depto HAVING COUNT(*) > 5", "SELECT depto FROM empleados GROUP BY depto WHERE COUNT(*) > 5"],
       "answer": 1,
+      "hint": "La condición es sobre un conteo por departamento. Recuerda qué cláusula filtra filas antes de agrupar, cuál filtra grupos ya formados y en qué orden se escriben.",
       "explanation": "La condición sobre un resultado agregado (conteo) se aplica a los grupos, es decir, con HAVING después de GROUP BY. WHERE no admite funciones de agregación.",
       "difficulty": "media"
     },
@@ -234,6 +258,7 @@
       "text": "La tabla Clientes tiene 4 filas (A, B, C y D). En Pedidos, A tiene 2 pedidos, B tiene 1, y C y D ninguno. ¿Cuántas filas devuelve Clientes LEFT JOIN Pedidos?",
       "options": ["4", "5", "8"],
       "answer": 1,
+      "hint": "La unión conserva todas las filas de Clientes: suma una fila por cada pedido existente y una fila con NULL por cada cliente que no tiene pedidos.",
       "explanation": "El LEFT JOIN conserva todas las filas de Clientes: A aporta 2, B aporta 1 y C y D aportan una fila cada uno con NULL en los datos del pedido. Total: 2 + 1 + 1 + 1 = 5. Un INNER JOIN devolvería solo 3.",
       "difficulty": "media"
     },
@@ -243,6 +268,7 @@
       "text": "Una tabla Empleados tiene 5 filas y la columna telefono contiene NULL en 2 de ellas. ¿Qué devuelve SELECT COUNT(*), COUNT(telefono) FROM Empleados?",
       "options": ["5 y 5", "3 y 5", "5 y 3"],
       "answer": 2,
+      "hint": "Distingue qué cuenta cada función: una cuenta filas completas y la otra solo los valores no nulos de la columna indicada.",
       "explanation": "COUNT(*) cuenta todas las filas (5). COUNT(columna) ignora los valores NULL, por lo que cuenta solo 3.",
       "difficulty": "media"
     },
@@ -252,6 +278,7 @@
       "text": "Un analista ejecuta DELETE FROM clientes (sin WHERE) dentro de una transacción que aún no confirma y se da cuenta del error. ¿Qué puede hacer?",
       "options": ["Nada: DELETE nunca se puede revertir", "Ejecutar ROLLBACK antes de confirmar con COMMIT", "Ejecutar DROP TABLE clientes para restaurar la tabla"],
       "answer": 1,
+      "hint": "Fíjate en que la transacción todavía no se confirma. ¿Qué comando de control de transacciones (TCL) descarta los cambios pendientes?",
       "explanation": "DELETE es una operación DML y, dentro de una transacción abierta, se revierte con ROLLBACK. DROP y TRUNCATE eliminan o vacían la tabla y no recuperan nada.",
       "difficulty": "media"
     },
@@ -261,6 +288,7 @@
       "text": "La consulta SELECT * FROM contactos WHERE telefono = NULL devuelve 0 filas aunque hay registros sin teléfono. ¿Cuál es la causa y la corrección?",
       "options": ["Falta un GROUP BY", "NULL equivale a 0, por lo que debe compararse con = 0", "Comparar con = NULL nunca es verdadero; debe usarse IS NULL"],
       "answer": 2,
+      "hint": "NULL significa «desconocido»: piensa qué resultado da una comparación normal contra un valor desconocido y qué operador especial existe para preguntar por él.",
       "explanation": "NULL representa un valor desconocido y cualquier comparación normal con él da desconocido, no verdadero. Se debe usar IS NULL (o IS NOT NULL).",
       "difficulty": "media"
     },
@@ -270,6 +298,7 @@
       "text": "Una tabla con millones de filas sufre consultas lentas al buscar por correo electrónico y casi no recibe escrituras. ¿Qué medida conviene y qué efecto secundario tiene?",
       "options": ["Crear un índice sobre el correo: acelera las lecturas, con un pequeño costo en escrituras y espacio", "Crear un índice: acelera lecturas y también INSERT y UPDATE", "Aplicar TRUNCATE a la tabla"],
       "answer": 0,
+      "hint": "Piensa qué estructura auxiliar evita recorrer toda la tabla al buscar por una columna, y qué costo implica mantenerla actualizada en cada escritura.",
       "explanation": "Un índice evita recorrer toda la tabla y acelera búsquedas, pero cada INSERT/UPDATE/DELETE debe mantenerlo actualizado, lo que lo hace más lento, y ocupa espacio adicional.",
       "difficulty": "media"
     },
@@ -279,6 +308,7 @@
       "text": "Al intentar insertar un pedido con id_cliente = 999 que no existe en la tabla Clientes, el motor de base de datos rechaza la operación. ¿Qué mecanismo lo provoca?",
       "options": ["PRIMARY KEY", "UNIQUE", "FOREIGN KEY (integridad referencial)"],
       "answer": 2,
+      "hint": "El 999 no existe en la tabla referenciada. ¿Qué restricción vincula una columna con la clave primaria de otra tabla y vigila que el valor exista?",
       "explanation": "La clave foránea garantiza integridad referencial: un valor de id_cliente debe existir en la tabla referenciada. PRIMARY KEY y UNIQUE controlan repeticiones, no referencias.",
       "difficulty": "facil"
     },
@@ -288,6 +318,7 @@
       "text": "La tabla Detalle(id_pedido, id_producto, cantidad, nombre_producto) tiene clave primaria compuesta (id_pedido, id_producto), y nombre_producto depende únicamente de id_producto. ¿Qué forma normal viola?",
       "options": ["1FN", "2FN", "3FN"],
       "answer": 1,
+      "hint": "Compara de qué atributos depende nombre_producto con la clave primaria, y recuerda qué tipo de dependencia prohíbe cada forma normal.",
       "explanation": "Un atributo que depende solo de una parte de la clave compuesta es una dependencia parcial, que viola 2FN. Se corrige separando una tabla Producto(id_producto, nombre).",
       "difficulty": "media"
     },
@@ -297,6 +328,7 @@
       "text": "La tabla Alumno(id, nombre, id_carrera, nombre_carrera) tiene como clave primaria id. nombre_carrera depende de id_carrera. ¿Qué forma normal se viola?",
       "options": ["1FN", "2FN", "3FN"],
       "answer": 2,
+      "hint": "La clave es simple (id). Sigue la cadena id → id_carrera → nombre_carrera: ¿qué tipo de dependencia es y qué forma normal la prohíbe?",
       "explanation": "nombre_carrera depende de id_carrera, que no es clave: es una dependencia transitiva (id → id_carrera → nombre_carrera), por lo que se viola 3FN. No es 2FN porque la clave no es compuesta.",
       "difficulty": "media"
     },
@@ -306,6 +338,7 @@
       "text": "Una tabla Cliente guarda en una sola celda varios teléfonos separados por comas ('555-1111, 555-2222'). ¿Qué forma normal se viola?",
       "options": ["1FN, porque los valores no son atómicos", "2FN", "3FN"],
       "answer": 0,
+      "hint": "Pregúntate si cada celda guarda un único valor indivisible. ¿Qué forma normal exige eso?",
       "explanation": "La primera forma normal exige valores atómicos y sin grupos repetidos. Se corrige creando una tabla Telefono(id_cliente, numero) con una fila por número.",
       "difficulty": "facil"
     },
@@ -315,6 +348,7 @@
       "text": "En un sistema escolar, un estudiante puede inscribirse en muchas materias y cada materia tiene muchos estudiantes. ¿Cómo se modela correctamente esta relación N:M en un esquema relacional?",
       "options": ["Guardando una lista de materias en una celda de Estudiante", "Agregando una clave foránea de materia en la tabla Estudiante", "Con una tabla intermedia Inscripcion que contiene las claves foráneas de ambas tablas"],
       "answer": 2,
+      "hint": "Una sola clave foránea solo expresa «muchos a uno». Piensa dónde guardar cada par (estudiante, materia) sin repetir datos ni meter listas en una celda.",
       "explanation": "Las relaciones N:M se resuelven con una tabla asociativa que contiene las claves de ambas entidades. Las otras opciones solo representan relaciones 1:N o violan 1FN.",
       "difficulty": "media"
     },
@@ -324,6 +358,7 @@
       "text": "Una transferencia bancaria resta dinero de la cuenta A y el sistema falla antes de sumarlo a la cuenta B. ¿Qué propiedad ACID obliga a deshacer la operación completa?",
       "options": ["Atomicidad", "Aislamiento", "Durabilidad"],
       "answer": 0,
+      "hint": "La operación quedó a medias. ¿Qué propiedad exige que una transacción ocurra completa o no ocurra en absoluto?",
       "explanation": "La atomicidad exige que una transacción se ejecute completa o no se ejecute en absoluto. Si falla a la mitad, se revierte lo hecho.",
       "difficulty": "facil"
     },
@@ -333,6 +368,7 @@
       "text": "Un cliente recibe la confirmación de que su compra se registró (COMMIT), pero tras un corte de energía el servidor reinicia y la compra ya no aparece. ¿Qué propiedad ACID se violó?",
       "options": ["Atomicidad", "Aislamiento", "Durabilidad"],
       "answer": 2,
+      "hint": "Lo decisivo es que el COMMIT ya se había confirmado. ¿Qué propiedad garantiza que lo confirmado sobreviva a una falla del sistema?",
       "explanation": "La durabilidad garantiza que lo confirmado con COMMIT persiste aunque el sistema falle (mediante registros de transacciones o journaling en disco).",
       "difficulty": "facil"
     },
@@ -342,6 +378,7 @@
       "text": "La transacción T1 lee un saldo que T2 modificó pero aún no confirmó; después T2 hace ROLLBACK, y T1 trabajó con un dato que nunca existió oficialmente. ¿Qué problema de concurrencia ocurrió?",
       "options": ["Lectura fantasma", "Lectura no repetible", "Lectura sucia"],
       "answer": 2,
+      "hint": "T1 leyó un valor que T2 aún no confirmaba. Compáralo con los otros problemas, que tratan de una fila que cambia entre dos lecturas o de filas nuevas que aparecen.",
       "explanation": "Leer datos no confirmados de otra transacción es una lectura sucia, y revela un aislamiento insuficiente. La no repetible es cuando una misma fila cambia entre dos lecturas, y la fantasma, cuando aparecen filas nuevas.",
       "difficulty": "media"
     },
@@ -351,6 +388,7 @@
       "text": "Una cadena de tiendas necesita ejecutar reportes históricos pesados sobre años de ventas sin afectar el sistema de punto de venta. ¿Cuál es la mejor solución?",
       "options": ["Ejecutar los reportes directamente sobre la base transaccional (OLTP)", "Cargar los datos con un proceso ETL a un data warehouse (OLAP) y consultar allí", "Sustituir la base de datos por una tabla hash"],
       "answer": 1,
+      "hint": "Separa dos cargas de trabajo: muchas transacciones pequeñas del día a día frente a análisis histórico de grandes volúmenes. ¿Conviene que compartan la misma base?",
       "explanation": "OLTP está optimizado para muchas transacciones pequeñas; el análisis histórico se hace en un almacén de datos OLAP, alimentado con ETL (extraer, transformar, cargar), para no competir con la operación diaria.",
       "difficulty": "media"
     },
@@ -360,6 +398,7 @@
       "text": "Un equipo entrena un modelo con miles de correos previamente marcados como spam o no spam. ¿Qué tipo de aprendizaje utiliza?",
       "options": ["No supervisado", "Supervisado", "Evolutivo"],
       "answer": 1,
+      "hint": "Los correos ya vienen marcados con la respuesta correcta. ¿Qué tipo de aprendizaje usa datos con etiquetas?",
       "explanation": "Los datos tienen etiquetas (la respuesta conocida), y el objetivo es clasificar: aprendizaje supervisado. El no supervisado trabaja sin etiquetas.",
       "difficulty": "facil"
     },
@@ -369,6 +408,7 @@
       "text": "Una empresa quiere segmentar a sus clientes en grupos con comportamientos similares, sin saber de antemano cuáles son esos grupos. ¿Qué enfoque es el adecuado?",
       "options": ["Regresión lineal", "K-means (aprendizaje no supervisado)", "Aprendizaje por refuerzo"],
       "answer": 1,
+      "hint": "No se conocen los grupos de antemano ni hay etiquetas. ¿Qué técnica agrupa datos por similitud sin respuestas previas?",
       "explanation": "Agrupar sin etiquetas es clustering, un caso de aprendizaje no supervisado, cuyo ejemplo clásico es K-means.",
       "difficulty": "facil"
     },
@@ -378,6 +418,7 @@
       "text": "Un modelo logra 98 % de aciertos con los datos de entrenamiento, pero solo 62 % con datos nuevos que nunca vio. ¿Qué problema presenta?",
       "options": ["Subajuste", "Etiquetas incorrectas en el entrenamiento", "Sobreajuste (overfitting)"],
       "answer": 2,
+      "hint": "Compara el desempeño en entrenamiento contra el de datos nuevos: ¿el modelo aprendió patrones generales o memorizó los ejemplos?",
       "explanation": "Un buen desempeño en entrenamiento y malo con datos nuevos indica que el modelo memorizó en lugar de generalizar: sobreajuste. El subajuste se manifiesta con mal desempeño también en entrenamiento.",
       "difficulty": "media"
     },
@@ -387,6 +428,7 @@
       "text": "Un clasificador obtiene VP = 40, FP = 10 y FN = 20. ¿Cuáles son su precisión y su recall?",
       "options": ["Precisión 0.80 y recall 0.67", "Precisión 0.67 y recall 0.80", "Precisión 0.80 y recall 0.50"],
       "answer": 0,
+      "hint": "Aplica las fórmulas: precisión = VP / (VP + FP) y recall = VP / (VP + FN). Cuida no intercambiar FP con FN.",
       "explanation": "Precisión = VP/(VP+FP) = 40/50 = 0.80. Recall = VP/(VP+FN) = 40/60 ≈ 0.67. La precisión mide qué tan acertadas son las predicciones positivas; el recall, cuántos positivos reales se detectaron.",
       "difficulty": "media"
     },
@@ -396,6 +438,7 @@
       "text": "En el diagnóstico de una enfermedad grave, la prioridad es no dejar pasar ningún caso real. ¿Qué métrica interesa maximizar?",
       "options": ["Precisión", "Recall (sensibilidad)", "Exactitud"],
       "answer": 1,
+      "hint": "No dejar pasar casos reales significa minimizar los falsos negativos. ¿Qué métrica tiene FN en el denominador?",
       "explanation": "El recall mide la proporción de casos positivos reales que el modelo detecta; maximizarlo reduce los falsos negativos (enfermos no detectados). La exactitud puede engañar con clases desbalanceadas.",
       "difficulty": "media"
     },
@@ -405,6 +448,7 @@
       "text": "¿Qué arquitectura es la base de la mayoría de los modelos de lenguaje grandes (LLM) actuales?",
       "options": ["Perceptrón de una sola capa", "Árbol de decisión", "Transformer, con mecanismo de atención"],
       "answer": 2,
+      "hint": "Piensa en el mecanismo que permite al modelo relacionar cada token con todos los demás del texto y en qué arquitectura lo introdujo.",
       "explanation": "Los LLM se construyen con Transformers, que usan atención para relacionar tokens de una secuencia.",
       "difficulty": "facil"
     },
@@ -414,6 +458,7 @@
       "text": "Un modelo de lenguaje afirma con seguridad datos inexistentes sobre una norma. ¿Cómo se llama este fenómeno?",
       "options": ["Alucinación", "Subajuste (underfitting)", "Validación cruzada"],
       "answer": 0,
+      "hint": "La respuesta suena convincente pero es falsa. Repasa los riesgos de la IA generativa: ¿cómo se llama ese error?",
       "explanation": "Una alucinación es una respuesta plausible pero falsa generada por el modelo.",
       "difficulty": "facil"
     },
@@ -423,6 +468,7 @@
       "text": "¿Qué técnica reduce las alucinaciones al recuperar documentos confiables y dárselos al modelo como contexto antes de responder?",
       "options": ["Aumentar la temperatura de muestreo", "RAG (generación aumentada por recuperación)", "Eliminar la capa de atención"],
       "answer": 1,
+      "hint": "El enunciado ya describe el proceso: buscar documentos confiables y pasárselos al modelo antes de generar. Repasa cómo se mitigan las alucinaciones en la lección.",
       "explanation": "RAG fundamenta la respuesta en documentos recuperados. Aumentar la temperatura da más variación, no más veracidad.",
       "difficulty": "media"
     },
@@ -432,6 +478,7 @@
       "text": "Un usuario incluye en el prompt tres ejemplos de entrada y salida deseada antes de su solicitud. ¿Qué técnica utiliza?",
       "options": ["Fine-tuning, que modifica los pesos del modelo", "Zero-shot prompting, sin ejemplos", "Few-shot prompting, que no modifica los pesos del modelo"],
       "answer": 2,
+      "hint": "Los ejemplos van dentro del prompt y el modelo no se reentrena. Distingue las técnicas por cuántos ejemplos incluyen y si cambian o no los pesos.",
       "explanation": "Dar ejemplos en el contexto es few-shot. El ajuste fino sí cambia los pesos y zero-shot no incluye ejemplos.",
       "difficulty": "media"
     },
@@ -441,6 +488,7 @@
       "text": "Al aumentar la temperatura de muestreo de un modelo generativo, ¿qué efecto se espera?",
       "options": ["Respuestas más variadas y menos deterministas", "Respuestas siempre idénticas", "Un modelo de menor tamaño"],
       "answer": 0,
+      "hint": "La temperatura controla qué tan aleatoria es la elección del siguiente token. ¿Qué pasa con la variedad al subirla y al acercarla a 0?",
       "explanation": "A mayor temperatura, la distribución de probabilidad se aplana y el modelo elige tokens menos probables con más frecuencia.",
       "difficulty": "media"
     },
@@ -450,6 +498,7 @@
       "text": "¿Qué riesgo se asocia al introducir datos confidenciales de una empresa en un servicio público de IA generativa?",
       "options": ["Reducción automática del tamaño de la base de datos", "Posible exposición de información sensible", "Aumento de la velocidad del procesador"],
       "answer": 1,
+      "hint": "Piensa qué ocurre con la información una vez que sale de la empresa hacia un servicio externo que puede almacenarla o reutilizarla.",
       "explanation": "Los datos enviados pueden almacenarse o usarse fuera del control de la empresa, lo que compromete la privacidad.",
       "difficulty": "facil"
     },
@@ -459,6 +508,7 @@
       "text": "Un sistema experto parte de hechos conocidos y aplica reglas para llegar a conclusiones. ¿Qué estrategia de inferencia utiliza?",
       "options": ["Encadenamiento hacia atrás", "Búsqueda aleatoria", "Encadenamiento hacia adelante"],
       "answer": 2,
+      "hint": "Observa la dirección del razonamiento: ¿se parte de los hechos hacia las conclusiones o de la meta hacia los hechos que la prueban?",
       "explanation": "Ir de los hechos hacia las conclusiones es encadenamiento hacia adelante. Hacia atrás parte de la meta y busca los hechos que la sustentan.",
       "difficulty": "media"
     },
@@ -468,6 +518,7 @@
       "text": "En una red semántica, la relación «un canario es un ave» se representa mediante:",
       "options": ["Un arco etiquetado «es-un» entre los nodos canario y ave", "Una regla SI–ENTONCES sin nodos", "Una matriz de píxeles"],
       "answer": 0,
+      "hint": "Una red semántica se compone de nodos (conceptos) unidos por arcos con etiqueta. ¿Qué etiqueta expresa que algo pertenece a una categoría más general?",
       "explanation": "Las redes semánticas usan nodos y arcos etiquetados; la relación «es-un» permite heredar propiedades.",
       "difficulty": "media"
     },
@@ -477,6 +528,7 @@
       "text": "¿Cuáles son los dos componentes centrales de un sistema experto basado en reglas?",
       "options": ["Compilador y enlazador", "Base de conocimiento y motor de inferencia", "Enrutador y conmutador"],
       "answer": 1,
+      "hint": "Separa lo que el sistema sabe (reglas SI–ENTONCES y hechos) de la parte que razona con ese conocimiento. ¿Cómo se llama cada componente?",
       "explanation": "La base de conocimiento guarda reglas y hechos y el motor de inferencia las aplica para derivar conclusiones.",
       "difficulty": "facil"
     },
@@ -490,6 +542,7 @@
         "Una estimación heurística del costo restante hasta la meta"
       ],
       "answer": 2,
+      "hint": "En f(n) = g(n) + h(n), g ya cubre lo recorrido desde el inicio. La distancia en línea recta al destino, ¿es un costo real o una aproximación?",
       "explanation": "g es el costo real desde el inicio y h estima lo que falta. Si h no sobreestima, A* encuentra la solución óptima.",
       "difficulty": "media"
     },
@@ -499,6 +552,7 @@
       "text": "En SQL, ¿qué cláusula permite filtrar los grupos resultantes de un GROUP BY, por ejemplo los departamentos con más de 5 empleados?",
       "options": ["HAVING", "WHERE", "ORDER BY"],
       "answer": 0,
+      "hint": "La condición se aplica a cada grupo ya formado, no a cada fila. Repasa el orden lógico de ejecución: ¿qué cláusula actúa después de agrupar y admite agregaciones?",
       "explanation": "WHERE filtra filas antes de agrupar y HAVING filtra grupos después de aplicar funciones de agregación.",
       "difficulty": "media"
     },
@@ -508,6 +562,7 @@
       "text": "Se desea obtener todos los clientes, tengan o no pedidos, junto con sus pedidos cuando existan. ¿Qué unión conviene si Clientes es la tabla izquierda?",
       "options": ["INNER JOIN", "LEFT JOIN", "CROSS JOIN"],
       "answer": 1,
+      "hint": "Piensa qué tipo de unión conserva filas sin coincidencia y de qué lado: aquí la tabla que no debe perder registros es Clientes.",
       "explanation": "LEFT JOIN conserva todas las filas de la tabla izquierda aunque no tengan coincidencias. INNER JOIN las descartaría.",
       "difficulty": "media"
     },
@@ -519,6 +574,7 @@
       "codeLang": "sql",
       "options": ["Ana 300, Luis 170 y Eva 300", "Ana 300 y Eva 300", "Ana 300, Luis 120 y Eva 300"],
       "answer": 1,
+      "hint": "Sigue el orden lógico: primero se descartan las filas con monto ≤ 60, luego se agrupa y suma por vendedor, y al final se filtran los totales.",
       "explanation": "WHERE descarta primero la fila (Luis, 50); al agrupar, Luis suma 120, que no pasa el HAVING (> 150), y solo quedan Ana y Eva con 300. Incluir a Luis con 170 es ignorar que WHERE filtra filas antes de GROUP BY.",
       "difficulty": "media"
     },
@@ -530,6 +586,7 @@
       "codeLang": "sql",
       "options": ["Línea 3: WHERE no puede usarse en una consulta con GROUP BY", "Línea 4: GROUP BY debe incluir también la columna salario", "Línea 1: nombre no está en el GROUP BY ni dentro de una agregación"],
       "answer": 2,
+      "hint": "Revisa la regla de GROUP BY: cada columna del SELECT debe estar agrupada o dentro de una función de agregación. Verifica columna por columna.",
       "explanation": "Toda columna del SELECT que no esté dentro de una función de agregación debe aparecer en el GROUP BY; cada departamento tiene muchos nombres y el motor no sabe cuál mostrar. WHERE sí se permite junto con GROUP BY (filtra filas antes de agrupar), y salario no necesita agruparse porque va dentro de AVG.",
       "difficulty": "media"
     },
@@ -541,6 +598,7 @@
       "codeLang": "sql",
       "options": ["LEFT JOIN", "INNER JOIN", "RIGHT JOIN"],
       "answer": 0,
+      "hint": "Para que el filtro IS NULL sirva, Beto debe sobrevivir a la unión aunque no tenga filas en inscripciones. ¿Qué unión conserva los alumnos sin coincidencia, según el lado en que está alumnos?",
       "explanation": "LEFT JOIN conserva a todos los alumnos y rellena con NULL a quien no tiene inscripción; el filtro IS NULL deja solo a Beto. Con INNER JOIN Beto desaparece antes del filtro y la consulta no devuelve filas; RIGHT JOIN conserva las inscripciones, que siempre tienen alumno.",
       "difficulty": "facil"
     },
@@ -552,6 +610,7 @@
       "codeLang": "pseudocodigo",
       "options": ["Bellman-Ford", "Floyd-Warshall", "Dijkstra"],
       "answer": 1,
+      "hint": "Mira la estructura: tres ciclos anidados sobre una matriz n × n que prueban cada vértice k como intermedio entre i y j. ¿Qué algoritmo obtiene así las distancias entre todos los pares?",
       "explanation": "Floyd-Warshall calcula los caminos mínimos entre todos los pares probando cada vértice k como intermedio; los tres ciclos anidados dan O(n³). Bellman-Ford relaja aristas desde un solo origen y Dijkstra usa una cola de prioridad desde un origen.",
       "difficulty": "media"
     },
@@ -561,6 +620,7 @@
       "text": "Una casa de cambio modela divisas como vértices y el costo logarítmico de cada conversión como aristas; algunas aristas tienen peso negativo. Necesita calcular el costo mínimo desde el peso mexicano a las demás divisas y detectar si existe un ciclo de arbitraje (ciclo de peso negativo). ¿Qué algoritmo conviene?",
       "options": ["Dijkstra", "Prim", "Bellman-Ford"],
       "answer": 2,
+      "hint": "Hay dos requisitos: aristas con peso negativo y detectar ciclos negativos. Revisa en la tabla de caminos mínimos qué algoritmo de un solo origen cumple ambos.",
       "explanation": "Bellman-Ford admite pesos negativos y, si tras V − 1 rondas de relajación aún puede mejorar alguna distancia, reporta un ciclo negativo. Dijkstra falla con pesos negativos y Prim construye un árbol de expansión mínima, no caminos mínimos.",
       "difficulty": "media"
     },
@@ -575,6 +635,7 @@
         "20, 45, 40, 30, 60, 70, 50"
       ],
       "answer": 2,
+      "hint": "Postorden es izquierdo → derecho → raíz. Aplícalo recursivamente empezando por el subárbol de 30, y recuerda que 45 es hijo derecho de 40.",
       "explanation": "Postorden visita izquierda, derecha y al final la raíz: 20, 45, 40, 30 (subárbol izquierdo), 60, 70 (derecho) y 50. La primera opción es el preorden (raíz primero) y la segunda el inorden, que en un ABB sale ordenado.",
       "difficulty": "media"
     },
@@ -585,6 +646,7 @@
       "code": "        50\n      /    \\\n    30      70\n   /  \\    /\n  20  40  60\n        \\\n        45",
       "options": ["Inorden", "Preorden", "Postorden"],
       "answer": 1,
+      "hint": "Escribe los tres recorridos completos y cuenta en cada uno cuántos nodos aparecen antes del 45. Ten en cuenta que 45 está en lo profundo del subárbol izquierdo.",
       "explanation": "Preorden: 50, 30, 20, 40, 45 → 4 nodos antes. Inorden: 20, 30, 40, 45 → 3 nodos antes. Postorden: 20, 45 → solo 1 nodo antes.",
       "difficulty": "dificil"
     },
@@ -599,6 +661,7 @@
         "Ordenamiento topológico por niveles (Kahn)"
       ],
       "answer": 0,
+      "hint": "Compara el orden reportado con las listas de adyacencia: después de A y B, ¿se visitó C (el otro vecino de A) o se bajó primero por los vecinos de B?",
       "explanation": "Tras A el recorrido baja por B hasta D, regresa a E, sigue a F y solo al final visita C: avanza por una rama hasta el fondo y retrocede, que es DFS. BFS daría A, B, C, D, E, F (por niveles), igual que el algoritmo de Kahn en este grafo.",
       "difficulty": "media"
     },
@@ -609,6 +672,7 @@
       "passage": "1. Insertar cada vecino recién descubierto al final de la cola\n2. Marcar s como descubierto con distancia 0 e insertarlo en la cola\n3. Repetir mientras la cola no esté vacía\n4. Extraer el primer vértice u de la cola\n5. Para cada vecino v de u no descubierto: marcarlo, asignar d[v] = d[u] + 1 y padre[v] = u",
       "options": ["2, 4, 5, 1, 3", "2, 5, 4, 1, 3", "4, 2, 5, 3, 1"],
       "answer": 0,
+      "hint": "Piensa qué debe existir antes de entrar al ciclo y, dentro de cada vuelta, qué vértice necesitas tener en la mano antes de poder examinar sus vecinos.",
       "explanation": "Se inicializa con s en la cola; luego se saca el primero, se descubren sus vecinos con distancia +1, se encolan y se repite hasta vaciar la cola. Así se alcanzan los vértices a distancia k solo después de todos los de distancia k − 1, y los padres forman el árbol BFS con raíz s.",
       "difficulty": "media"
     },
@@ -619,6 +683,7 @@
       "passage": "Algoritmo\n1. Dijkstra\n2. Floyd-Warshall\n3. Prim\n4. Ordenamiento topológico\n\nProblema\na) Caminos mínimos entre todos los pares de vértices\nb) Árbol de expansión de costo mínimo\nc) Camino mínimo desde un origen con pesos no negativos\nd) Ordenar tareas respetando sus dependencias en un grafo dirigido acíclico",
       "options": ["1a, 2c, 3b, 4d", "1c, 2a, 3d, 4b", "1c, 2a, 3b, 4d"],
       "answer": 2,
+      "hint": "Empieza por las parejas más claras: ¿qué algoritmo trabaja sobre un grafo dirigido acíclico y cuál conecta todos los nodos con peso mínimo? Luego distingue un origen frente a todos los pares.",
       "explanation": "Dijkstra: un origen con pesos no negativos. Floyd-Warshall: todos los pares. Prim: árbol de expansión mínima (voraz). Topológico: orden lineal de un DAG que respeta dependencias.",
       "difficulty": "facil"
     },
@@ -630,6 +695,7 @@
       "codeLang": "pseudocodigo",
       "options": ["5040", "35", "105"],
       "answer": 2,
+      "hint": "Traza las llamadas: n baja de 2 en 2 (7, 5, 3, …) hasta llegar al caso base; después multiplica los valores al regresar.",
       "explanation": "La recursión baja de dos en dos: f(7) = 7 · f(5) = 7 · 5 · f(3) = 7 · 5 · 3 · f(1) = 105, porque f(1) es el caso base y devuelve 1. 5040 es 7!, que resultaría de restar 1 en lugar de 2.",
       "difficulty": "facil"
     },
@@ -641,6 +707,7 @@
       "codeLang": "c",
       "options": ["Devuelve 9, es decir, 5 + 3 + 1", "Se desborda la pila: con n impar nunca se llega a n == 0", "Devuelve 15, es decir, 5 + 4 + 3 + 2 + 1"],
       "answer": 1,
+      "hint": "Lista los valores que toma n en cada llamada empezando en 5 y compáralos con la condición exacta del caso base. ¿Alguno la cumple?",
       "explanation": "Las llamadas son suma(5), suma(3), suma(1), suma(-1), suma(-3)…: el argumento salta el 0 y el caso base nunca se cumple, así que la recursión no termina (stack overflow). Para obtener 9 el caso base debería ser n <= 0.",
       "difficulty": "media"
     },
@@ -652,6 +719,7 @@
       "codeLang": "python",
       "options": ["A D B C E F", "A D C F E B", "A B D C E F"],
       "answer": 0,
+      "hint": "El código usa una cola: procesa los vértices en el orden en que se encolan. Respeta el orden de cada lista de adyacencia (A tiene primero a D) y no encoles dos veces un vértice visitado.",
       "explanation": "Es un BFS: usa una cola y visita por niveles respetando el orden de las listas: A; luego D y B; luego C y E (descubiertos desde D); al final F. A D C F E B es el orden de un DFS, que baja por una rama antes de retroceder.",
       "difficulty": "media"
     },
@@ -661,6 +729,7 @@
       "text": "En un árbol binario de búsqueda, el recorrido ______ entrega las claves en orden ascendente.",
       "options": ["preorden", "postorden", "inorden"],
       "answer": 2,
+      "hint": "Prueba con un BST pequeño (inserta 2, 1, 3) y escribe sus tres recorridos: ¿cuál produce las claves de menor a mayor?",
       "explanation": "Inorden visita subárbol izquierdo, raíz y subárbol derecho; como en un ABB todo lo de la izquierda es menor y todo lo de la derecha mayor, el resultado sale ordenado. Preorden pone la raíz primero y postorden al final.",
       "difficulty": "facil"
     },
@@ -672,6 +741,7 @@
       "codeLang": "python",
       "options": ["2 3", "3 2", "1 3"],
       "answer": 0,
+      "hint": "Traza ambas estructuras tras los cuatro append: popleft quita del frente (el más antiguo) y pop quita del final (el más reciente). Luego mira qué queda en cola[0] y pila[-1].",
       "explanation": "La cola es FIFO: popleft() saca el 1 y el frente queda en 2. La pila es LIFO: pop() saca el 4 y el tope queda en 3. Responder 3 2 es invertir el comportamiento de ambas estructuras.",
       "difficulty": "facil"
     },
@@ -683,6 +753,7 @@
       "codeLang": "java",
       "options": ["Falta recorrer la lista hasta el último nodo antes de enlazar el nuevo", "Las líneas 5 y 6 están invertidas: el nuevo nodo se apunta a sí mismo y se pierde la lista", "El nuevo nodo debe enlazarse con nuevo.sig = null antes de asignarlo a cabeza"],
       "answer": 1,
+      "hint": "Sigue las asignaciones en orden: después de cabeza = nuevo, ¿a qué nodo apunta cabeza cuando se ejecuta nuevo.sig = cabeza? Pregúntate qué referencia se pierde.",
       "explanation": "Primero hay que enlazar el nuevo nodo con la cabeza actual (nuevo.sig = cabeza) y después moverla (cabeza = nuevo). En el orden mostrado, nuevo.sig apunta a sí mismo y el resto de la lista queda inaccesible. Recorrer hasta el final sería insertar al final, no al inicio (que es O(1)).",
       "difficulty": "media"
     },
@@ -694,6 +765,7 @@
       "codeLang": "c",
       "options": ["pila[tope++] = x", "pila[tope] = x", "pila[++tope] = x"],
       "answer": 2,
+      "hint": "tope inicia en -1, que no es una casilla válida, y pop lee pila[tope]. ¿Cuándo debe cambiar tope respecto a la escritura: antes o después?",
       "explanation": "tope señala al último elemento guardado, así que primero se incrementa y luego se escribe: pila[++tope] = x, simétrico con pop (pila[tope--]). Con pila[tope++] = x el primer push escribiría en pila[-1], fuera del arreglo.",
       "difficulty": "media"
     },
@@ -704,6 +776,7 @@
       "passage": "1. Verificar el modelo con los usuarios\n2. Identificar claves primarias y foráneas\n3. Identificar atributos\n4. Trazar el diagrama entidad-relación\n5. Identificar relaciones\n6. Identificar entidades (futuras tablas)",
       "options": ["6, 3, 5, 2, 1, 4", "6, 5, 3, 2, 4, 1", "1, 2, 3, 4, 5, 6"],
       "answer": 1,
+      "hint": "Ve de lo general a lo particular: no puedes definir claves sin conocer los atributos, ni dibujar el diagrama sin tener sus piezas. ¿Qué paso solo tiene sentido al final?",
       "explanation": "Primero se identifican las entidades y cómo se relacionan; después sus atributos y claves; con eso se traza el diagrama E-R y, al final, se verifica con los usuarios. Verificar al principio no tiene sentido porque aún no hay modelo.",
       "difficulty": "media"
     },
@@ -717,6 +790,7 @@
         "Derivado"
       ],
       "answer": 0,
+      "hint": "Domicilio está formado por varias partes que se consultan por separado. Distingue entre estar hecho de partes, tener varios valores o calcularse a partir de otros.",
       "explanation": "Un atributo compuesto está formado por otros atributos; en el modelo relacional se guarda una columna por cada parte. Sería multivaluado si el cliente pudiera tener varios domicilios en el mismo atributo, y derivado si se calculara a partir de otros datos.",
       "difficulty": "facil"
     },
@@ -730,6 +804,7 @@
         "Compuesto"
       ],
       "answer": 1,
+      "hint": "Edad no se almacena: se obtiene a partir de fecha_nacimiento en cada consulta. Repasa la tabla de tipos de atributos del modelo E-R.",
       "explanation": "Un atributo derivado se calcula a partir de otros atributos (en notación de Chen, óvalo punteado) y normalmente no se almacena para evitar inconsistencias. No es multivaluado porque tiene un solo valor, ni compuesto porque no está formado por partes.",
       "difficulty": "facil"
     },
@@ -743,6 +818,7 @@
         "Claves alternas"
       ],
       "answer": 2,
+      "hint": "Las tres formas de identificar al alumno son claves candidatas. ¿Cómo se llaman las candidatas que no se eligieron como primaria? Recuerda que una FK apunta a otra tabla.",
       "explanation": "Las claves alternas son las claves candidatas que no se eligieron como primaria; se declaran como UNIQUE. No son foráneas porque no hacen referencia a otra tabla, y no son superclaves no mínimas porque cada una identifica por sí sola, sin atributos de sobra.",
       "difficulty": "media"
     },
@@ -756,6 +832,7 @@
         "Con una entidad débil Jefe que depende de Empleado"
       ],
       "answer": 1,
+      "hint": "Jefe y subordinado son instancias de la misma entidad. ¿Qué grado tiene una relación que une una entidad consigo misma y cómo se implementa en una sola tabla?",
       "explanation": "Una relación recursiva o unaria une instancias de la misma entidad; en el modelo relacional se resuelve con una clave foránea que apunta a la misma tabla (Empleado.id_jefe). Una ternaria involucra tres entidades, y no hace falta una entidad débil porque el jefe ya es un empleado.",
       "difficulty": "media"
     },
@@ -769,6 +846,7 @@
         "Atributos multivaluados de Persona"
       ],
       "answer": 0,
+      "hint": "Persona concentra los atributos comunes y las otras dos los heredan y agregan los suyos. Recuerda la generalización/especialización del modelo E-R extendido.",
       "explanation": "En la generalización/especialización, el supertipo guarda los atributos comunes y cada subtipo los hereda y agrega los suyos. No son entidades débiles porque se identifican con la clave de Persona por herencia, no por depender de otra entidad dueña, y tampoco son atributos.",
       "difficulty": "facil"
     },
@@ -782,6 +860,7 @@
         "Una tabla Telefono(id_cliente, telefono) con clave foránea hacia Cliente"
       ],
       "answer": 2,
+      "hint": "Las listas en una celda o las columnas repetidas violan 1FN y fijan un límite. ¿Dónde se guarda un atributo que puede tener muchos valores por entidad?",
       "explanation": "Un atributo multivaluado se lleva a una tabla aparte con la clave de la entidad como clave foránea. Guardar una lista en una celda viola la 1FN, y las columnas tel1, tel2 y tel3 son un grupo repetido que además limita la cantidad de teléfonos.",
       "difficulty": "media"
     },
@@ -795,6 +874,7 @@
         "Una entidad débil"
       ],
       "answer": 2,
+      "hint": "El renglón solo es único combinado con el número de pedido. ¿Cómo se clasifica una entidad que no se identifica por sí misma y depende de otra?",
       "explanation": "Una entidad débil no se identifica por sí misma: depende de una entidad fuerte (Pedido) y su clave incluye la clave de esta más una clave parcial (el renglón). Se dibuja con doble rectángulo. No es supertipo porque no generaliza a otras, ni recursiva porque no se relaciona consigo misma.",
       "difficulty": "media"
     }
