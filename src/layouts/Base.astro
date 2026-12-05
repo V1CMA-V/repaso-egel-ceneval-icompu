@@ -5,6 +5,7 @@ import Sidebar from '@/components/react/Sidebar';
 import PomodoroTimer from '@/components/react/PomodoroTimer';
 import { getSidebarAreas } from '@/lib/content';
 import { Menu } from '@lucide/astro';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title: string;
@@ -154,5 +155,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       import { startPomodoroEngine } from '@/lib/pomodoro-store';
       startPomodoroEngine();
     </script>
+    {/* Vercel Web Analytics: the element is recreated on every ClientRouter swap, so each navigation counts as a page view. */}
+    <Analytics />
   </body>
 </html>

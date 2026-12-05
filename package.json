@@ -28,6 +28,7 @@
     "@nanostores/react": "^2.0.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
+    "@vercel/analytics": "^2.0.1",
     "astro": "^7.4.7",
     "katex": "^0.19.1",
     "lucide-react": "^1.73.0",
