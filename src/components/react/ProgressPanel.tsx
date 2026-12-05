@@ -26,13 +26,17 @@ export default function ProgressPanel({ areas, examStart, tools = false }: Props
     URL.revokeObjectURL(url);
   }
 
-  async function upload(file?: File) {
+  async function upload(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    input.value = ''; // permite volver a elegir el mismo archivo
     if (!file) return;
     try {
-      importProgress(await file.text());
-      setMsg('Progreso importado.');
+      const next = importProgress(await file.text());
+      setMsg(
+        `Progreso importado: ${next.lessons.length} lecciones, ${Object.keys(next.exams).length} exámenes, ${next.sims.length} simulacros.`,
+      );
     } catch {
-      setMsg('Archivo inválido.');
+      setMsg(`"${file.name}" no es un progreso exportado de este sitio. Elige el archivo ceneval-progreso.json.`);
     }
   }
 
@@ -107,7 +111,7 @@ export default function ProgressPanel({ areas, examStart, tools = false }: Props
           </button>
           <label className="cursor-pointer rounded-lg border border-[color:var(--line)] px-4 py-2">
             Importar
-            <input type="file" accept="application/json" className="hidden" onChange={(e) => upload(e.target.files?.[0])} />
+            <input type="file" accept="application/json" className="hidden" onChange={(e) => upload(e.currentTarget)} />
           </label>
           {msg && <span>{msg}</span>}
           <span className="basis-full text-xs text-[color:var(--muted)]">
