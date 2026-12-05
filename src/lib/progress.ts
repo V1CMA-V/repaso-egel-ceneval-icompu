@@ -62,11 +62,37 @@ const empty = (): Progress => ({
   planDone: {},
 });
 
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/** Keeps only the known Progress fields whose type matches; anything else falls back to the empty value. */
+function normalize(raw: unknown): Progress {
+  const base = empty();
+  if (!isObj(raw)) return base;
+  const next: Record<string, unknown> = { ...base };
+  for (const [k, def] of Object.entries(base)) {
+    const v = raw[k];
+    if (k === 'finalPlan') next[k] = isObj(v) ? v : null;
+    else if (Array.isArray(def)) next[k] = Array.isArray(v) ? v : def;
+    else if (typeof def === 'number') next[k] = typeof v === 'number' ? v : def;
+    else next[k] = isObj(v) ? v : def;
+  }
+  return next as unknown as Progress;
+}
+
+/** Parses an exported progress file; throws if it is not one (e.g. any other JSON). */
+export function parseProgress(json: string): Progress {
+  const raw: unknown = JSON.parse(json);
+  if (!isObj(raw) || !Array.isArray(raw.lessons) || !isObj(raw.exams)) {
+    throw new Error('El archivo no es un progreso exportado de este sitio.');
+  }
+  return normalize(raw);
+}
+
 export const progress = persistentAtom<Progress>('ceneval:progress', empty(), {
   encode: JSON.stringify,
   decode: (raw) => {
     try {
-      return { ...empty(), ...JSON.parse(raw) };
+      return normalize(JSON.parse(raw));
     } catch {
       return empty();
     }
@@ -236,9 +262,10 @@ export function exportProgress() {
   return JSON.stringify(progress.get(), null, 2);
 }
 
-export function importProgress(json: string) {
-  const parsed = JSON.parse(json);
-  progress.set({ ...empty(), ...parsed });
+export function importProgress(json: string): Progress {
+  const next = parseProgress(json);
+  progress.set(next);
+  return next;
 }
 
 /** Adds a pomodoro focus block to the study log (ignored if that block was already recorded). */
