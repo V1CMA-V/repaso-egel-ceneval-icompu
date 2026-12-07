@@ -1,8 +1,6 @@
-import { useMemo, useState } from 'react';
-import { useStore } from '@nanostores/react';
-import { progress } from '@/lib/progress';
-import { ERROR_CAUSES, type ErrorQuestion, type LessonTips } from '@/lib/errors';
-import { dominantCause, weakSections, weakTopics } from '@/lib/topics';
+import { useState } from 'react';
+import { ERROR_CAUSES } from '@/lib/errors';
+import { REVIEW_LESSON_AT, dominantCause, weakSections, type ErrorFilter, type WeakTopic } from '@/lib/topics';
 
 const TOP_LESSONS = 5;
 const TOP_SECTIONS = 4;
@@ -10,11 +8,9 @@ const TOP_SECTIONS = 4;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** "Tus temas débiles": the Tabla de errores grouped by lesson and section, with links to study each one. */
-export default function ErrorTopics({ questions, tips }: { questions: ErrorQuestion[]; tips: Record<string, LessonTips> }) {
-  const p = useStore(progress);
+export default function ErrorTopics({ topics, onPick }: { topics: WeakTopic[]; onPick: (f: ErrorFilter) => void }) {
   const [all, setAll] = useState(false);
-  const topics = useMemo(() => weakTopics(questions, p.errors, tips, Date.now()), [questions, p.errors, tips]);
-  const sections = useMemo(() => weakSections(topics), [topics]);
+  const sections = weakSections(topics);
 
   if (topics.length === 0) return null;
 
@@ -37,13 +33,15 @@ export default function ErrorTopics({ questions, tips }: { questions: ErrorQuest
       <ul className="flex flex-wrap gap-2" aria-label="Secciones con más fallos">
         {sections.slice(0, TOP_SECTIONS).map((s) => (
           <li key={s.section}>
-            <a
-              href={`/repaso/${s.section}`}
+            <button
+              type="button"
+              onClick={() => onPick({ kind: 'section', section: s.section })}
+              title={`Ver los errores de ${s.sectionTitle}`}
               className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--line)] px-3 py-1 text-xs font-bold hover:border-accent"
             >
               {s.sectionTitle}
               <span className="text-accent">×{s.misses}</span>
-            </a>
+            </button>
           </li>
         ))}
       </ul>
@@ -51,8 +49,9 @@ export default function ErrorTopics({ questions, tips }: { questions: ErrorQuest
       <ol className="space-y-3">
         {shown.map((t) => {
           const cause = dominantCause(t.causes);
+          const many = t.questions >= REVIEW_LESSON_AT;
           return (
-            <li key={t.lesson} className="rounded-xl border border-[color:var(--line)] p-4">
+            <li key={t.lesson} className={`rounded-xl border p-4 ${many ? 'border-amber-500/60' : 'border-[color:var(--line)]'}`}>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="min-w-0">
                   <p className="font-bold">{t.title}</p>
@@ -66,8 +65,12 @@ export default function ErrorTopics({ questions, tips }: { questions: ErrorQuest
               <p className="mt-1 text-xs text-[color:var(--muted)]">
                 {t.due > 0 ? `${t.due} por repasar hoy` : 'Nada por repasar hoy'}
                 {cause && <> · Causa más común: {ERROR_CAUSES[cause]}</>}
+                {many && <> · <span className="font-bold text-amber-600 dark:text-amber-400">conviene repasar la lección completa</span></>}
               </p>
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                <button type="button" onClick={() => onPick({ kind: 'lesson', lesson: t.lesson })} className="font-bold text-accent hover:underline">
+                  ❌ Ver mis errores ({t.questions})
+                </button>
                 <a href={`/leccion/${t.lesson}`} className="text-accent hover:underline">
                   📖 Lección
                 </a>
