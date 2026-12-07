@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BankQuestion } from './bank';
-import { buildSim, formatClock, remainingSeconds, scoreSim, summarize } from './simulacro';
+import { buildSim, commitView, currentQuestionSeconds, formatClock, formatShort, goTo, paceStatus, remainingSeconds, scoreSim, summarize, timeStats } from './simulacro';
 
 const make = (area: string, n: number): BankQuestion[] =>
   Array.from({ length: n }, (_, i) => ({
@@ -68,5 +68,59 @@ describe('tiempo y calificación', () => {
     expect(s.byArea.hardware).toEqual({ correct: 1, total: 12 });
     expect(s.bySection).toEqual({ 'hardware/x': { correct: 1, total: 12 } });
     expect(s.wrongIds).toHaveLength(11);
+  });
+});
+
+describe('tiempo por reactivo', () => {
+  // mini hardware: 12 reactivos × 3 min → objetivo 180 s por reactivo
+  const base = () => buildSim('hardware', bank, 0, () => 0.5);
+  const byId = new Map(bank.map((q) => [q.id, q]));
+
+  it('acumula el tiempo al cambiar de reactivo, también al regresar', () => {
+    let s = base();
+    const [a, b] = s.phases[0]!.ids;
+    s = goTo(s, 1, 60_000); // 60 s en a
+    s = goTo(s, 0, 90_000); // 30 s en b
+    s = goTo(s, 1, 100_000); // +10 s en a
+    expect(s.times).toEqual({ [a!]: 70, [b!]: 30 });
+    expect(currentQuestionSeconds(s, 105_000)).toBe(35);
+  });
+
+  it('goTo no cambia nada si el índice queda igual', () => {
+    const s = base();
+    expect(goTo(s, -3, 5000)).toBe(s);
+  });
+
+  it('commitView no cuenta tiempo durante el receso', () => {
+    const s = { ...base(), between: true };
+    expect(commitView(s, 50_000).times).toEqual({});
+  });
+
+  it('paceStatus compara contestadas con lo esperado', () => {
+    const s = base();
+    const ids = s.phases[0]!.ids;
+    const answers = { [ids[0]!]: 1, [ids[1]!]: 1, [ids[2]!]: 1 };
+    expect(paceStatus({ ...s, answers }, 360_000)).toMatchObject({ budget: 180, answered: 3, diff: 180 });
+    expect(paceStatus({ ...s, answers }, 720_000).diff).toBe(-180);
+  });
+
+  it('timeStats promedia solo lo abierto y detecta reactivos lentos', () => {
+    const s = base();
+    const [a, b] = s.phases[0]!.ids;
+    const t = timeStats({ ...s, times: { [a!]: 400, [b!]: 100 } }, byId);
+    expect(t.avg).toBe(250);
+    expect(t.target).toBe(180);
+    expect(t.byArea.hardware).toEqual({ avg: 250, target: 180 });
+    expect(t.slow).toEqual([{ id: a, seconds: 400, budget: 180 }]);
+  });
+
+  it('timeStats tolera simulacros guardados sin tiempos', () => {
+    const { times: _, ...old } = base();
+    expect(timeStats(old, byId)).toMatchObject({ avg: 0, slow: [] });
+  });
+
+  it('formatShort', () => {
+    expect(formatShort(95)).toBe('1:35');
+    expect(formatShort(5.6)).toBe('0:06');
   });
 });

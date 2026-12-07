@@ -20,6 +20,8 @@ export interface SimRecord {
   at: number;
   mode: SimMode;
   areas: Record<string, AreaScore>;
+  /** segundos promedio por reactivo vs. objetivo (simulacros antiguos no lo tienen) */
+  pace?: { avg: number; target: number };
 }
 
 export interface Progress {

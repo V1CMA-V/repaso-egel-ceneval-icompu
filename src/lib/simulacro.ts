@@ -22,6 +22,10 @@ export interface SimState {
   idx: number;
   answers: Record<string, number>;
   flags: string[];
+  /** segundos acumulados en cada reactivo (opcional: simulacros guardados antes no lo tienen) */
+  times?: Record<string, number>;
+  /** desde cuándo se está viendo el reactivo actual */
+  viewStartedAt?: number;
 }
 
 export interface AreaScore {
@@ -99,6 +103,8 @@ export function buildSim(mode: SimMode, bank: BankQuestion[], now = Date.now(), 
     idx: 0,
     answers: {},
     flags: [],
+    times: {},
+    viewStartedAt: now,
   };
 }
 
@@ -106,6 +112,92 @@ export function remainingSeconds(sim: SimState, now = Date.now()): number {
   const phase = sim.phases[sim.phaseIdx];
   if (!phase) return 0;
   return Math.max(0, phase.minutes * 60 - Math.floor((now - sim.phaseStartedAt) / 1000));
+}
+
+/** Segundos objetivo por reactivo en una parte (tiempo de la parte / reactivos). */
+export function budgetPerQuestion(phase: SimPhase): number {
+  return phase.ids.length ? (phase.minutes * 60) / phase.ids.length : 0;
+}
+
+/** Suma al reactivo actual el tiempo que lleva en pantalla y reinicia el conteo. */
+export function commitView(sim: SimState, now = Date.now()): SimState {
+  const id = sim.phases[sim.phaseIdx]?.ids[sim.idx];
+  const since = sim.viewStartedAt ?? now;
+  const times = { ...(sim.times ?? {}) };
+  if (id && !sim.between && !sim.finished) times[id] = (times[id] ?? 0) + Math.max(0, (now - since) / 1000);
+  return { ...sim, times, viewStartedAt: now };
+}
+
+/** Cambia de reactivo registrando el tiempo del que se deja. */
+export function goTo(sim: SimState, idx: number, now = Date.now()): SimState {
+  const ids = sim.phases[sim.phaseIdx]?.ids ?? [];
+  const next = Math.min(ids.length - 1, Math.max(0, idx));
+  if (next === sim.idx) return sim;
+  return { ...commitView(sim, now), idx: next };
+}
+
+/** Segundos que lleva el reactivo actual (acumulado + vista en curso). */
+export function currentQuestionSeconds(sim: SimState, now = Date.now()): number {
+  const id = sim.phases[sim.phaseIdx]?.ids[sim.idx];
+  if (!id) return 0;
+  return (sim.times?.[id] ?? 0) + Math.max(0, (now - (sim.viewStartedAt ?? now)) / 1000);
+}
+
+/**
+ * Ritmo de la parte en curso: compara lo contestado con lo que se esperaría
+ * contestar con el tiempo transcurrido. `diff` > 0 = vas adelantado (segundos de colchón).
+ */
+export function paceStatus(sim: SimState, now = Date.now()) {
+  const phase = sim.phases[sim.phaseIdx];
+  if (!phase) return { budget: 0, elapsed: 0, answered: 0, diff: 0 };
+  const budget = budgetPerQuestion(phase);
+  const elapsed = phase.minutes * 60 - remainingSeconds(sim, now);
+  const answered = phase.ids.filter((id) => sim.answers[id] !== undefined).length;
+  return { budget, elapsed, answered, diff: answered * budget - elapsed };
+}
+
+export interface TimeStats {
+  /** promedio de segundos por reactivo abierto */
+  avg: number;
+  /** promedio objetivo, ponderado por reactivos */
+  target: number;
+  byArea: Record<string, { avg: number; target: number }>;
+  /** reactivos que pasaron del doble del tiempo objetivo, del más lento al más rápido */
+  slow: { id: string; seconds: number; budget: number }[];
+}
+
+/** Resumen de tiempos al terminar. Ignora reactivos que nunca se abrieron. */
+export function timeStats(sim: SimState, byId: Map<string, BankQuestion>): TimeStats {
+  const times = sim.times ?? {};
+  const acc: Record<string, { sec: number; budget: number; n: number }> = {};
+  const all = { sec: 0, budget: 0, n: 0 };
+  const slow: TimeStats['slow'] = [];
+  for (const phase of sim.phases) {
+    const budget = budgetPerQuestion(phase);
+    for (const id of phase.ids) {
+      const sec = times[id];
+      const q = byId.get(id);
+      if (sec === undefined || !q) continue;
+      const a = (acc[q.area] ??= { sec: 0, budget: 0, n: 0 });
+      a.sec += sec;
+      a.budget += budget;
+      a.n++;
+      all.sec += sec;
+      all.budget += budget;
+      all.n++;
+      if (sec > budget * 2) slow.push({ id, seconds: sec, budget });
+    }
+  }
+  const byArea: TimeStats['byArea'] = {};
+  for (const [area, a] of Object.entries(acc)) byArea[area] = { avg: a.sec / a.n, target: a.budget / a.n };
+  slow.sort((x, y) => y.seconds - x.seconds);
+  return { avg: all.n ? all.sec / all.n : 0, target: all.n ? all.budget / all.n : 0, byArea, slow };
+}
+
+/** 95 → "1:35" */
+export function formatShort(totalSeconds: number): string {
+  const s = Math.max(0, Math.round(totalSeconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
 export function formatClock(totalSeconds: number): string {
