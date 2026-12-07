@@ -1,5 +1,4 @@
 import { isDue, type ErrorCause, type ErrorQuestion, type ErrorRecord, type LessonTips } from './errors';
-
 /** A lesson with misses in the Tabla de errores. */
 export interface WeakTopic {
   lesson: string;
@@ -67,6 +66,32 @@ export function weakSections(topics: WeakTopic[]): WeakSection[] {
     bySection.set(t.section, s);
   }
   return [...bySection.values()].sort((a, b) => b.misses - a.misses || b.questions - a.questions);
+}
+
+/** Filter for the Tabla de errores question list. */
+export type ErrorFilter = { kind: 'all' } | { kind: 'section'; section: string } | { kind: 'lesson'; lesson: string };
+
+export const ALL_ERRORS: ErrorFilter = { kind: 'all' };
+
+/** From this many questions missed in one lesson, suggest reviewing the whole lesson before retrying them. */
+export const REVIEW_LESSON_AT = 3;
+
+/** Section of a question, preferring its lesson's section (same rule as weakTopics). */
+const sectionOf = (q: ErrorQuestion, tips: Record<string, LessonTips>) => (q.lesson ? tips[q.lesson]?.section : undefined) ?? q.section;
+
+export function matchesFilter(q: ErrorQuestion, filter: ErrorFilter, tips: Record<string, LessonTips>): boolean {
+  if (filter.kind === 'lesson') return q.lesson === filter.lesson;
+  if (filter.kind === 'section') return sectionOf(q, tips) === filter.section;
+  return true;
+}
+
+/** Serializes a filter for a <select> value ("all", "section:redes/seguridad", "lesson:redes/seguridad/01-…"). */
+export const filterKey = (f: ErrorFilter) => (f.kind === 'all' ? 'all' : f.kind === 'section' ? `section:${f.section}` : `lesson:${f.lesson}`);
+
+export function parseFilterKey(key: string): ErrorFilter {
+  if (key.startsWith('section:')) return { kind: 'section', section: key.slice(8) };
+  if (key.startsWith('lesson:')) return { kind: 'lesson', lesson: key.slice(7) };
+  return ALL_ERRORS;
 }
 
 /** Most frequent self-tagged cause, if any. */

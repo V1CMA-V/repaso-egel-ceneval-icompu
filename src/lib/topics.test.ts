@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ErrorQuestion, LessonTips } from './errors';
-import { dominantCause, weakSections, weakTopics } from './topics';
+import { ALL_ERRORS, dominantCause, filterKey, matchesFilter, parseFilterKey, weakSections, weakTopics, type ErrorFilter } from './topics';
 
 const NOW = 1_000_000;
 
@@ -76,5 +76,34 @@ describe('dominantCause', () => {
   it('devuelve la causa más frecuente o undefined', () => {
     expect(dominantCause({ confundi: 1, 'lei-mal': 3 })).toBe('lei-mal');
     expect(dominantCause({})).toBeUndefined();
+  });
+});
+
+describe('filtro de errores', () => {
+  // q7 tiene sección propia "datos/sql" pero su lección pertenece a redes/seguridad
+  const q7 = q('q7', 'firewall', 'datos/sql');
+
+  it('por lección', () => {
+    const f: ErrorFilter = { kind: 'lesson', lesson: 'firewall' };
+    expect(matchesFilter(q('a', 'firewall'), f, tips)).toBe(true);
+    expect(matchesFilter(q('b', 'cripto'), f, tips)).toBe(false);
+    expect(matchesFilter(q('c', undefined), f, tips)).toBe(false);
+  });
+
+  it('por sección usa la sección de la lección, igual que weakTopics', () => {
+    const f: ErrorFilter = { kind: 'section', section: 'redes/seguridad' };
+    expect(matchesFilter(q7, f, tips)).toBe(true);
+    expect(matchesFilter(q('d', 'sql', 'datos/sql'), f, tips)).toBe(false);
+    expect(matchesFilter(q('e', undefined), f, tips)).toBe(true);
+  });
+
+  it('todas', () => {
+    expect(matchesFilter(q7, ALL_ERRORS, tips)).toBe(true);
+  });
+
+  it('filterKey y parseFilterKey son inversos', () => {
+    const fs: ErrorFilter[] = [ALL_ERRORS, { kind: 'section', section: 'redes/seguridad' }, { kind: 'lesson', lesson: 'redes/seguridad/01-x' }];
+    for (const f of fs) expect(parseFilterKey(filterKey(f))).toEqual(f);
+    expect(parseFilterKey('basura')).toEqual(ALL_ERRORS);
   });
 });
