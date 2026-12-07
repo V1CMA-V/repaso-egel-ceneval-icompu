@@ -5,19 +5,25 @@ import CodeBlock from './CodeBlock';
 import RichText from './RichText';
 import { useShortcuts } from './useShortcuts';
 import { AREAS } from '@/lib/curriculum';
-import { progress, recordSim, simActive } from '@/lib/progress';
+import { progress, recordSim, simActive, type SimRecord } from '@/lib/progress';
 import {
   MODES,
   SIM_INFO,
   TARGET,
   buildSim,
+  commitView,
+  currentQuestionSeconds,
   formatClock,
+  formatShort,
+  goTo,
+  paceStatus,
   pct,
   remainingSeconds,
   scoreSim,
   summarize,
-  type SimMode,
+  timeStats,
   type SimState,
+  type TimeStats,
 } from '@/lib/simulacro';
 
 const LETTERS = ['A', 'B', 'C'];
@@ -52,8 +58,9 @@ export default function Simulacro() {
   }
 
   function finishPhase() {
-    const s = simActive.get();
-    if (!s) return;
+    const cur = simActive.get();
+    if (!cur) return;
+    const s = commitView(cur);
     setConfirming(false);
     if (s.phaseIdx + 1 < s.phases.length) simActive.set({ ...s, phaseIdx: s.phaseIdx + 1, between: true, idx: 0 });
     else simActive.set({ ...s, finished: true, between: false });
@@ -68,7 +75,14 @@ export default function Simulacro() {
   useEffect(() => {
     if (!sim || !sim.finished || sim.saved || !bank) return;
     const res = scoreSim(sim, byId);
-    recordSim({ id: String(sim.startedAt), at: Date.now(), mode: sim.mode, areas: res.byArea }, res.wrongIds, res.rightIds, sim.answers, res.bySection);
+    const t = timeStats(sim, byId);
+    recordSim(
+      { id: String(sim.startedAt), at: Date.now(), mode: sim.mode, areas: res.byArea, ...(t.avg > 0 ? { pace: { avg: t.avg, target: t.target } } : {}) },
+      res.wrongIds,
+      res.rightIds,
+      sim.answers,
+      res.bySection,
+    );
     simActive.set({ ...sim, saved: true });
   }, [sim, bank, byId]);
 
@@ -80,8 +94,8 @@ export default function Simulacro() {
     const ids = s.phases[s.phaseIdx]?.ids ?? [];
 
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      const idx = Math.min(ids.length - 1, Math.max(0, s.idx + (e.key === 'ArrowRight' ? 1 : -1)));
-      if (idx !== s.idx) simActive.set({ ...s, idx });
+      const next = goTo(s, s.idx + (e.key === 'ArrowRight' ? 1 : -1));
+      if (next !== s) simActive.set(next);
       return true; // evita que la flecha cambie la opción del radio enfocado
     }
 
@@ -153,6 +167,7 @@ export default function Simulacro() {
       }),
       { correct: 0, total: 0 },
     );
+    const times = timeStats(sim, byId);
     const wrong = res.wrongIds.map((id) => byId.get(id)).filter((q): q is BankQuestion => !!q);
     const shown = showAll ? sim.phases.flatMap((ph) => ph.ids).map((id) => byId.get(id)).filter((q): q is BankQuestion => !!q) : wrong;
 
@@ -177,6 +192,8 @@ export default function Simulacro() {
         <p className="text-xs text-[color:var(--muted)]">
           Meta del plan: ≥ 70 % por área. El modelo del examen es compensatorio: un área fuerte puede cubrir una débil. Tus fallos ya están en la Tabla de errores.
         </p>
+
+        {times.avg > 0 && <TimePanel stats={times} byId={byId} answers={sim.answers} />}
 
         <div className="flex flex-wrap gap-3">
           <button onClick={() => simActive.set(null)} className="rounded-lg bg-accent px-5 py-2 text-sm font-bold text-white">
@@ -206,6 +223,7 @@ export default function Simulacro() {
                 <li key={q.id} className={`panel p-4 ${ok ? 'border-emerald-500/50' : 'border-red-500/60'}`}>
                   <p className="text-xs uppercase tracking-widest text-[color:var(--muted)]">
                     {i + 1} · {areaTitle(q.area)}
+                    {sim.times?.[q.id] !== undefined && ` · ⏱ ${formatShort(sim.times[q.id]!)}`}
                   </p>
                   {q.passage && <blockquote className="mt-2 whitespace-pre-line border-l-4 border-accent pl-3 text-sm text-[color:var(--muted)]"><RichText>{q.passage}</RichText></blockquote>}
                   <p className="mt-2 font-display font-semibold"><RichText>{q.text}</RichText></p>
@@ -250,7 +268,8 @@ export default function Simulacro() {
         </p>
         <button
           onClick={() => {
-            update({ between: false, phaseStartedAt: Date.now(), idx: 0 });
+            const t = Date.now();
+            update({ between: false, phaseStartedAt: t, viewStartedAt: t, idx: 0 });
             setNow(Date.now());
           }}
           className="rounded-lg bg-accent px-6 py-2.5 text-sm font-bold text-white"
@@ -267,7 +286,13 @@ export default function Simulacro() {
   const remaining = remainingSeconds(sim, now);
   const answered = ids.filter((id) => sim.answers[id] !== undefined).length;
   const flagged = new Set(sim.flags);
-  const go = (i: number) => update({ idx: Math.min(ids.length - 1, Math.max(0, i)) });
+  const go = (i: number) => {
+    const s = simActive.get();
+    if (s) simActive.set(goTo(s, i));
+  };
+  const pace = paceStatus(sim, now);
+  const qSec = currentQuestionSeconds(sim, now);
+  const qOver = pace.budget > 0 && qSec > pace.budget;
 
   return (
     <div className="space-y-5">
@@ -276,6 +301,27 @@ export default function Simulacro() {
           <p className="text-xs font-bold uppercase tracking-widest text-accent">{phase.name}</p>
           <p className="text-xs text-[color:var(--muted)]">
             Pregunta {sim.idx + 1} de {ids.length} · {answered} contestadas
+          </p>
+        </div>
+        <div className="flex gap-4 text-xs">
+          <p title="Tiempo en esta pregunta vs. el tiempo promedio disponible por reactivo">
+            <span className="block uppercase tracking-widest text-[color:var(--muted)]">Esta pregunta</span>
+            <span className={`font-display text-lg font-bold tabular-nums ${qOver ? 'text-amber-600 dark:text-amber-400' : ''}`}>
+              {formatShort(qSec)}
+            </span>
+            <span className="text-[color:var(--muted)]"> / {formatShort(pace.budget)}</span>
+          </p>
+          <p title="Contestadas vs. las que deberías llevar con el tiempo transcurrido">
+            <span className="block uppercase tracking-widest text-[color:var(--muted)]">Ritmo</span>
+            <span
+              className={`font-display text-lg font-bold tabular-nums ${
+                pace.diff >= 0 ? 'text-emerald-600 dark:text-emerald-400' : pace.diff < -pace.budget ? 'text-red-500' : ''
+              }`}
+            >
+              {pace.diff >= 0 ? '+' : '−'}
+              {formatShort(Math.abs(pace.diff))}
+            </span>
+            <span className="text-[color:var(--muted)]"> {pace.diff >= 0 ? 'a favor' : 'atrasado'}</span>
           </p>
         </div>
         <p className={`font-display text-3xl font-extrabold tabular-nums ${remaining < 600 ? 'text-red-500' : ''}`} role="timer" aria-label="Tiempo restante">
@@ -403,7 +449,56 @@ function ScoreCard({ title, correct, total }: { title: string; correct: number; 
   );
 }
 
-function History({ sims }: { sims: { id: string; at: number; mode: SimMode; areas: Record<string, { correct: number; total: number }> }[] }) {
+function TimePanel({ stats, byId, answers }: { stats: TimeStats; byId: Map<string, BankQuestion>; answers: Record<string, number> }) {
+  const over = stats.avg > stats.target;
+  return (
+    <section className="panel p-5">
+      <h2 className="font-display text-xl font-extrabold">Gestión del tiempo</h2>
+      <p className="mt-1 text-2xl font-extrabold tabular-nums">
+        <span className={over ? 'text-red-500' : 'text-emerald-600 dark:text-emerald-400'}>{formatShort(stats.avg)}</span>
+        <span className="text-sm font-normal text-[color:var(--muted)]"> promedio por reactivo · meta {formatShort(stats.target)}</span>
+      </p>
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        {Object.entries(stats.byArea).map(([area, a]) => (
+          <span key={area} className={a.avg > a.target ? 'text-red-500' : ''}>
+            {areaTitle(area)}: <b className="tabular-nums">{formatShort(a.avg)}</b>
+            <span className="text-[color:var(--muted)]"> / {formatShort(a.target)}</span>
+          </span>
+        ))}
+      </div>
+      {stats.slow.length > 0 ? (
+        <>
+          <p className="mt-4 text-sm font-semibold">
+            {stats.slow.length} {stats.slow.length === 1 ? 'reactivo' : 'reactivos'} te llevaron más del doble del tiempo objetivo:
+          </p>
+          <ul className="mt-2 space-y-1 text-sm">
+            {stats.slow.slice(0, 5).map(({ id, seconds }) => {
+              const q = byId.get(id);
+              if (!q) return null;
+              const ok = answers[id] === q.answer;
+              return (
+                <li key={id} className="flex gap-2">
+                  <b className="w-12 shrink-0 tabular-nums text-amber-600 dark:text-amber-400">{formatShort(seconds)}</b>
+                  <span className="shrink-0">{ok ? '✓' : '✗'}</span>
+                  <span className="line-clamp-1 text-[color:var(--muted)]">
+                    {areaTitle(q.area)} · {q.text.replace(/[`*_$]/g, '')}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-2 text-xs text-[color:var(--muted)]">
+            En el examen real conviene marcar (🚩) y saltar las que se atoran; regresas al final con el tiempo que te sobre.
+          </p>
+        </>
+      ) : (
+        <p className="mt-3 text-sm text-[color:var(--muted)]">Ningún reactivo pasó del doble del tiempo objetivo.</p>
+      )}
+    </section>
+  );
+}
+
+function History({ sims }: { sims: SimRecord[] }) {
   return (
     <section className="mt-8">
       <h2 className="font-display text-xl font-extrabold">Historial de simulacros</h2>
@@ -414,6 +509,7 @@ function History({ sims }: { sims: { id: string; at: number; mode: SimMode; area
               <th className="p-3">Fecha</th>
               <th className="p-3">Modo</th>
               <th className="p-3">Resultado por área</th>
+              <th className="p-3">Ritmo</th>
             </tr>
           </thead>
           <tbody>
@@ -427,6 +523,15 @@ function History({ sims }: { sims: { id: string; at: number; mode: SimMode; area
                       {areaTitle(a)} {percent(pct(sc))}
                     </span>
                   ))}
+                </td>
+                <td className="p-3 whitespace-nowrap tabular-nums">
+                  {s.pace ? (
+                    <span className={s.pace.avg > s.pace.target ? 'text-red-500' : 'text-emerald-600 dark:text-emerald-400'}>
+                      {formatShort(s.pace.avg)} <span className="text-[color:var(--muted)]">/ {formatShort(s.pace.target)}</span>
+                    </span>
+                  ) : (
+                    <span className="text-[color:var(--muted)]">—</span>
+                  )}
                 </td>
               </tr>
             ))}
