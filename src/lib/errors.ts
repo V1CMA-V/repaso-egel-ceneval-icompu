@@ -26,6 +26,8 @@ export interface ErrorRecord {
   cause?: ErrorCause;
   /** added by a correct answer given with the hint (low severity: one clean hit when due clears it) */
   hinted?: boolean;
+  /** id of the last simulacro in which it was missed */
+  sim?: string;
 }
 
 /** Question as served to the Tabla de errores (bank entry with area/section derived from its lesson). */
@@ -126,6 +128,26 @@ export function applyErrors(
     };
   }
   return errors;
+}
+
+/** Marks the questions missed in a simulacro with its id, so the Tabla de errores can tell them from older errors. */
+export function tagSimErrors(
+  errors: Record<string, ErrorRecord>,
+  wrongIds: string[],
+  simId: string,
+): Record<string, ErrorRecord> {
+  const next = { ...errors };
+  for (const id of wrongIds) if (next[id]) next[id] = { ...next[id], sim: simId };
+  return next;
+}
+
+/** Errors recorded this close to a simulacro's end count as its own (simulacros saved before `sim` existed). */
+const SIM_WINDOW_MS = 60_000;
+
+/** Whether the error was missed in the given simulacro. */
+export function isFromSim(rec: ErrorRecord, sim: { id: string; at: number }): boolean {
+  if (rec.sim) return rec.sim === sim.id;
+  return Math.abs(rec.last - sim.at) < SIM_WINDOW_MS;
 }
 
 /** Whether a tracked error should be reviewed now. */

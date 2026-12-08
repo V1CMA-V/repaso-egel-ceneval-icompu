@@ -2,7 +2,7 @@ import { persistentAtom } from '@nanostores/persistent';
 import { newCard, review, type CardState, type Grade } from './sm2';
 import type { AreaScore, SimMode, SimState } from './simulacro';
 import { addEntry, dayKey, type StudyEntry, type StudyLog } from './pomodoro';
-import { applyErrors, type ErrorCause, type ErrorRecord } from './errors';
+import { applyErrors, tagSimErrors, type ErrorCause, type ErrorRecord } from './errors';
 import { appendResults, type ResultEntry, type ResultSource } from './readiness';
 import type { FinalPlanState } from './finalplan';
 
@@ -219,7 +219,7 @@ export function recordSim(
     ...p,
     sims: [...p.sims, rec],
     results: appendResults(p.results, sectionResults(bySection, now, 'sim')),
-    errors: applyErrors(p.errors, wrongIds, rightIds, now, picks),
+    errors: tagSimErrors(applyErrors(p.errors, wrongIds, rightIds, now, picks), wrongIds, rec.id),
   });
 }
 
@@ -241,6 +241,15 @@ export function retryError(id: string, chosen: number, correct: boolean, hinted 
   const errors = correct
     ? applyErrors(p.errors, [], [id], Date.now(), {}, hinted ? [id] : [])
     : applyErrors(p.errors, [id], [], Date.now(), { [id]: chosen });
+  progress.set({ ...p, errors });
+}
+
+/** Takes a question out of the Tabla de errores by hand (the user says it is mastered). */
+export function clearError(id: string) {
+  const p = progress.get();
+  if (!p.errors[id]) return;
+  const errors = { ...p.errors };
+  delete errors[id];
   progress.set({ ...p, errors });
 }
 

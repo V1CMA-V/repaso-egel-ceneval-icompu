@@ -4,6 +4,8 @@ import {
   REVIEW_DAYS,
   applyErrors,
   isDue,
+  isFromSim,
+  tagSimErrors,
   nextReviewLabel,
   progressToClear,
   type ErrorRecord,
@@ -186,5 +188,29 @@ describe('nextReviewLabel', () => {
 describe('progressToClear', () => {
   it('devuelve aciertos y los necesarios', () => {
     expect(progressToClear({ count: 1, last: 0, hits: 1 })).toEqual({ hits: 1, needed: HITS_TO_CLEAR });
+  });
+});
+
+describe('errores de simulacro', () => {
+  it('tagSimErrors marca solo los fallos que siguen en la tabla', () => {
+    const prev: Record<string, ErrorRecord> = { q1: { count: 1, last: at(1) }, q2: { count: 2, last: at(1) } };
+    const r = tagSimErrors(prev, ['q1', 'q9'], 'sim-1');
+    expect(r.q1.sim).toBe('sim-1');
+    expect(r.q2.sim).toBeUndefined();
+    expect('q9' in r).toBe(false);
+    expect(prev.q1.sim).toBeUndefined();
+  });
+
+  it('isFromSim usa la marca y, sin ella, la hora del simulacro', () => {
+    const sim = { id: 'sim-2', at: at(5) };
+    expect(isFromSim({ count: 1, last: at(1), sim: 'sim-2' }, sim)).toBe(true);
+    expect(isFromSim({ count: 1, last: at(5), sim: 'sim-1' }, sim)).toBe(false);
+    expect(isFromSim({ count: 1, last: at(5) + 500 }, sim)).toBe(true);
+    expect(isFromSim({ count: 1, last: at(4) }, sim)).toBe(false);
+  });
+
+  it('un fallo posterior conserva la marca del simulacro', () => {
+    const r = applyErrors({ q1: { count: 1, last: at(1), sim: 'sim-1' } }, ['q1'], [], at(3));
+    expect(r.q1.sim).toBe('sim-1');
   });
 });
