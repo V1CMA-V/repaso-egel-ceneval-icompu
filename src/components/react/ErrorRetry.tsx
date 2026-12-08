@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '@nanostores/react';
-import { progress, retryError, setErrorCause } from '@/lib/progress';
+import { clearError, progress, retryError, setErrorCause } from '@/lib/progress';
 import { ERROR_CAUSES, isDue, type ErrorCause, type ErrorQuestion, type ErrorRecord, type LessonTips } from '@/lib/errors';
 import CodeBlock from './CodeBlock';
 import HintToggle from './HintToggle';
@@ -53,7 +53,19 @@ function TipList({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-export default function ErrorRetry({ question, tips }: { question: ErrorQuestion; tips?: LessonTips }) {
+export default function ErrorRetry({
+  question,
+  tips,
+  autoClear = false,
+  fromSim = false,
+}: {
+  question: ErrorQuestion;
+  tips?: LessonTips;
+  /** a correct answer without hint takes the question out of the table at once */
+  autoClear?: boolean;
+  /** missed in the latest simulacro */
+  fromSim?: boolean;
+}) {
   const p = useStore(progress);
   const rec = p.errors[question.id];
   const [open, setOpen] = useState(false);
@@ -72,6 +84,7 @@ export default function ErrorRetry({ question, tips }: { question: ErrorQuestion
     const before = progress.get().errors[q.id];
     setAttempt({ chosen: idx, question: q, before, hinted: hintUsed });
     retryError(q.id, idx, idx === q.answer, hintUsed);
+    if (autoClear && idx === q.answer && !hintUsed) clearError(q.id);
   }
 
   function retry() {
@@ -95,6 +108,11 @@ export default function ErrorRetry({ question, tips }: { question: ErrorQuestion
         <span className="mr-2 rounded bg-red-500/20 px-2 py-0.5 text-xs">×{shownRec.count}</span>
         <span className="font-display font-semibold"><RichText>{q.text}</RichText></span>
         <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[color:var(--muted)]">
+          {fromSim && (
+            <span className="rounded-full bg-amber-500/20 px-2 py-0.5 font-semibold text-amber-700 dark:text-amber-300">
+              📝 Último simulacro
+            </span>
+          )}
           {tips && <span>{tips.sectionTitle}</span>}
           {shownRec.cause && (
             <span className="rounded-full border border-[color:var(--line)] px-2 py-0.5">{ERROR_CAUSES[shownRec.cause]}</span>
@@ -167,6 +185,15 @@ export default function ErrorRetry({ question, tips }: { question: ErrorQuestion
                   <p className="mt-1 text-xs text-[color:var(--muted)]">
                     💡 Correcto, pero con pista: no cuenta para sacarla de la tabla. Reinténtala sin pista en tu próximo repaso.
                   </p>
+                )}
+                {correct && rec && (
+                  <button
+                    type="button"
+                    onClick={() => clearError(q.id)}
+                    className="mt-2 rounded-lg border border-emerald-500/60 px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-300"
+                  >
+                    ✓ Ya la domino: quitar de la tabla
+                  </button>
                 )}
                 <p className="mt-1"><RichText>{q.explanation}</RichText></p>
                 {prevPicks.length > 0 && (

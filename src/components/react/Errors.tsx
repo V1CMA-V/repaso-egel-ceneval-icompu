@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { progress } from '@/lib/progress';
-import { isDue, type ErrorQuestion, type LessonTips } from '@/lib/errors';
+import { isDue, isFromSim, type ErrorQuestion, type LessonTips } from '@/lib/errors';
 import { loadBank, loadTips } from '@/lib/bank';
 import {
   ALL_ERRORS,
@@ -17,7 +17,7 @@ import {
 import ErrorRetry from './ErrorRetry';
 import ErrorTopics from './ErrorTopics';
 
-type View = 'due' | 'all';
+type View = 'due' | 'sim' | 'all';
 
 const ADVICE = [
   'Reintenta antes de mirar la respuesta: recordar fija más que releer.',
@@ -25,7 +25,7 @@ const ADVICE = [
   'Compara tu opción con la correcta y anota en una frase la diferencia clave.',
   'Lee el enunciado completo y busca palabras trampa: NO, EXCEPTO, siempre, primero, mejor.',
   'Descarta primero la opción claramente falsa; en tres opciones eso ya es un 50 %.',
-  'Un error sale de la tabla al acertarlo en dos días distintos: vuelve mañana.',
+  'Un error sale de la tabla al acertarlo en dos días distintos, o antes si lo quitas con «Ya la domino».',
 ];
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -38,6 +38,9 @@ export default function Errors() {
   const [now, setNow] = useState<number | null>(null);
   const [view, setView] = useState<View>('due');
   const [filter, setFilter] = useState<ErrorFilter>(ALL_ERRORS);
+  const [autoClear, setAutoClear] = useState(false);
+  // the simulacro whose errors get flagged and listed first
+  const lastSim = p.sims.length ? p.sims.reduce((a, b) => (b.at > a.at ? b : a)) : null;
   // The list is frozen per view: answering a question must not make it vanish before its explanation shows.
   const [ids, setIds] = useState<string[] | null>(null);
   useEffect(() => {
@@ -50,11 +53,19 @@ export default function Errors() {
   const tips = data?.tips ?? {};
   useEffect(() => {
     if (now === null || !questions) return;
-    const errors = progress.get().errors;
+    const { errors, sims } = progress.get();
+    const sim = sims.length ? sims.reduce((a, b) => (b.at > a.at ? b : a)) : null;
+    const fromSim = (id: string) => (sim && isFromSim(errors[id]!, sim) ? 1 : 0);
     setIds(
       questions
-        .filter((q) => errors[q.id] && (view === 'all' || isDue(errors[q.id]!, now)))
-        .sort((a, b) => errors[b.id]!.count - errors[a.id]!.count)
+        .filter((q) => {
+          const e = errors[q.id];
+          if (!e) return false;
+          if (view === 'sim') return !!sim && isFromSim(e, sim);
+          return view === 'all' || isDue(e, now);
+        })
+        // the latest simulacro's errors first, then the most missed
+        .sort((a, b) => fromSim(b.id) - fromSim(a.id) || errors[b.id]!.count - errors[a.id]!.count)
         .map((q) => q.id),
     );
   }, [now, view, questions]);
@@ -71,6 +82,11 @@ export default function Errors() {
   const inFilter = (q: ErrorQuestion) => matchesFilter(q, filter, tips);
   const trackedF = tracked.filter(inFilter);
   const due = trackedF.filter((q) => isDue(p.errors[q.id]!, now));
+  const isSimError = (q: ErrorQuestion) => {
+    const e = p.errors[q.id];
+    return !!lastSim && !!e && isFromSim(e, lastSim);
+  };
+  const simF = trackedF.filter(isSimError);
   const byId = new Map(questions.map((q) => [q.id, q]));
   const items = ids
     .map((id) => byId.get(id))
@@ -108,6 +124,7 @@ export default function Errors() {
               {(
                 [
                   ['due', `Para hoy (${due.length})`],
+                  ...(lastSim ? ([['sim', `Último simulacro (${simF.length})`]] as const) : []),
                   ['all', `Todas (${trackedF.length})`],
                 ] as const
               ).map(([v, label]) => (
@@ -125,11 +142,29 @@ export default function Errors() {
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          {view === 'sim' && lastSim ? (
+            <p className="text-[color:var(--muted)]">
+              Errores del simulacro del{' '}
+              <b>{new Date(lastSim.at).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</b>
+              . Los errores de antes no aparecen aquí.
+            </p>
+          ) : (
+            <span />
+          )}
+          <label className="flex cursor-pointer items-center gap-2 font-semibold">
+            <input type="checkbox" checked={autoClear} onChange={(e) => setAutoClear(e.target.checked)} className="accent-[color:var(--accent)]" />
+            Quitar de la tabla al acertar
+          </label>
+        </div>
+
         <FilterAdvice filter={filter} topics={topics} count={trackedF.length} onClear={() => setFilter(ALL_ERRORS)} />
 
         {items.length === 0 ? (
           <p className="panel p-6 text-sm">
-            {filter.kind === 'all'
+            {view === 'sim'
+              ? 'No quedan errores del último simulacro ✓. Los anteriores siguen en «Para hoy» y «Todas».'
+              : filter.kind === 'all'
               ? 'Nada por repasar hoy ✓. Los errores vuelven a aparecer en su fecha de repaso; puedes verlos todos en «Todas».'
               : view === 'due'
                 ? 'De este tema no tienes nada por repasar hoy ✓. Sus demás errores están en «Todas».'
@@ -138,7 +173,13 @@ export default function Errors() {
         ) : (
           <ul className="space-y-3">
             {items.map((q) => (
-              <ErrorRetry key={q.id} question={q} tips={q.lesson ? tips[q.lesson] : undefined} />
+              <ErrorRetry
+                key={q.id}
+                question={q}
+                tips={q.lesson ? tips[q.lesson] : undefined}
+                autoClear={autoClear}
+                fromSim={isSimError(q)}
+              />
             ))}
           </ul>
         )}
