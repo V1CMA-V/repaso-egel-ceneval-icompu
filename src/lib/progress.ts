@@ -1,6 +1,6 @@
 import { persistentAtom } from '@nanostores/persistent';
 import { newCard, review, type CardState, type Grade } from './sm2';
-import type { AreaScore, SimMode, SimState } from './simulacro';
+import type { AreaScore, SimMode, SimReview, SimState } from './simulacro';
 import { addEntry, dayKey, type StudyEntry, type StudyLog } from './pomodoro';
 import { applyErrors, tagSimErrors, type ErrorCause, type ErrorRecord } from './errors';
 import { appendResults, type ResultEntry, type ResultSource } from './readiness';
@@ -22,6 +22,8 @@ export interface SimRecord {
   areas: Record<string, AreaScore>;
   /** segundos promedio por reactivo vs. objetivo (simulacros antiguos no lo tienen) */
   pace?: { avg: number; target: number };
+  /** preguntas, respuestas y tiempos para volver a ver la revisión (simulacros antiguos no lo tienen) */
+  review?: SimReview;
 }
 
 export interface Progress {

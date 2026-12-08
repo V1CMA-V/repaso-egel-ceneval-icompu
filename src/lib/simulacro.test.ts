@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BankQuestion } from './bank';
-import { buildSim, commitView, currentQuestionSeconds, formatClock, formatShort, goTo, paceStatus, remainingSeconds, scoreSim, summarize, timeStats } from './simulacro';
+import { buildSim, commitView, currentQuestionSeconds, formatClock, formatShort, goTo, paceStatus, remainingSeconds, scoreSim, simFromReview, summarize, timeStats, toReview } from './simulacro';
 
 const make = (area: string, n: number): BankQuestion[] =>
   Array.from({ length: n }, (_, i) => ({
@@ -122,5 +122,24 @@ describe('tiempo por reactivo', () => {
   it('formatShort', () => {
     expect(formatShort(95)).toBe('1:35');
     expect(formatShort(5.6)).toBe('0:06');
+  });
+});
+
+describe('review', () => {
+  it('toReview + simFromReview reproduce el mismo resultado', () => {
+    const sim = buildSim('redes', bank, 1000);
+    const ids = sim.phases[0]!.ids;
+    const done = { ...sim, finished: true, answers: { [ids[0]!]: 1, [ids[1]!]: 0 }, times: { [ids[0]!]: 30 } };
+    const back = simFromReview('redes', 1000, JSON.parse(JSON.stringify(toReview(done))))!;
+    const byId = new Map(bank.map((q) => [q.id, q]));
+    expect(back.finished).toBe(true);
+    expect(scoreSim(back, byId)).toEqual(scoreSim(done, byId));
+    expect(back.times).toEqual({ [ids[0]!]: 30 });
+  });
+
+  it('simFromReview rechaza datos ausentes o mal formados', () => {
+    expect(simFromReview('redes', 1, undefined)).toBeNull();
+    expect(simFromReview('redes', 1, { phases: 'x', answers: {} })).toBeNull();
+    expect(simFromReview('redes', 1, { phases: [{ name: 'a' }], answers: {} })).toBeNull();
   });
 });

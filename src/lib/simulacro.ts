@@ -245,4 +245,47 @@ export function scoreSim(sim: SimState, byId: Map<string, BankQuestion>): SimSco
   return result;
 }
 
+/** Lo necesario para volver a mostrar la revisión de un simulacro terminado. */
+export interface SimReview {
+  phases: SimPhase[];
+  answers: Record<string, number>;
+  times?: Record<string, number>;
+}
+
+export function toReview(sim: SimState): SimReview {
+  return {
+    phases: sim.phases.map(({ name, minutes, ids }) => ({ name, minutes, ids })),
+    answers: sim.answers,
+    ...(sim.times ? { times: sim.times } : {}),
+  };
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/** Rebuilds a finished, read-only SimState from a stored review. Returns null if it is missing or malformed (e.g. old or imported records). */
+export function simFromReview(mode: SimMode, startedAt: number, review: unknown): SimState | null {
+  if (!isRecord(review) || !Array.isArray(review.phases) || !isRecord(review.answers)) return null;
+  const phases: SimPhase[] = [];
+  for (const ph of review.phases) {
+    if (!isRecord(ph) || typeof ph.name !== 'string' || typeof ph.minutes !== 'number' || !Array.isArray(ph.ids)) return null;
+    phases.push({ name: ph.name, minutes: ph.minutes, ids: ph.ids.filter((id): id is string => typeof id === 'string') });
+  }
+  const nums = (o: Record<string, unknown>) =>
+    Object.fromEntries(Object.entries(o).filter((e): e is [string, number] => typeof e[1] === 'number'));
+  return {
+    mode,
+    phases,
+    phaseIdx: Math.max(0, phases.length - 1),
+    between: false,
+    finished: true,
+    saved: true,
+    startedAt,
+    phaseStartedAt: startedAt,
+    idx: 0,
+    answers: nums(review.answers),
+    flags: [],
+    ...(isRecord(review.times) ? { times: nums(review.times) } : {}),
+  };
+}
+
 export const pct = (s: AreaScore | undefined) => (s && s.total ? s.correct / s.total : 0);
