@@ -96,6 +96,11 @@ export default function ProgressPanel({ areas, examStart, tools = false }: Props
                     {Object.entries(s.areas)
                       .map(([k, v]) => `${areas.find((a) => a.slug === k)?.title ?? k} ${v.total ? Math.round((v.correct / v.total) * 100) : 0} %`)
                       .join(' · ')}
+                    {s.review && (
+                      <a href={`/simulacro?ver=${encodeURIComponent(s.id)}`} className="ml-2 text-xs font-bold text-accent hover:underline">
+                        Ver revisión
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>

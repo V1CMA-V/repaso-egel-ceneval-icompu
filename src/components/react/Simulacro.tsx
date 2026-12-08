@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useStore } from '@nanostores/react';
 import { loadBank, type BankQuestion } from '@/lib/bank';
 import CodeBlock from './CodeBlock';
@@ -20,8 +20,10 @@ import {
   pct,
   remainingSeconds,
   scoreSim,
+  simFromReview,
   summarize,
   timeStats,
+  toReview,
   type SimState,
   type TimeStats,
 } from '@/lib/simulacro';
@@ -37,7 +39,7 @@ export default function Simulacro() {
   const [error, setError] = useState('');
   const [now, setNow] = useState(() => Date.now());
   const [confirming, setConfirming] = useState(false);
-  const [showAll, setShowAll] = useState(false);
+  const [viewing, setViewing] = useState<string | null>(() => new URLSearchParams(location.search).get('ver'));
 
   useEffect(() => {
     loadBank().then(setBank).catch((e) => setError(String(e.message ?? e)));
@@ -77,7 +79,7 @@ export default function Simulacro() {
     const res = scoreSim(sim, byId);
     const t = timeStats(sim, byId);
     recordSim(
-      { id: String(sim.startedAt), at: Date.now(), mode: sim.mode, areas: res.byArea, ...(t.avg > 0 ? { pace: { avg: t.avg, target: t.target } } : {}) },
+      { id: String(sim.startedAt), at: Date.now(), mode: sim.mode, areas: res.byArea, ...(t.avg > 0 ? { pace: { avg: t.avg, target: t.target } } : {}), review: toReview(sim) },
       res.wrongIds,
       res.rightIds,
       sim.answers,
@@ -118,6 +120,34 @@ export default function Simulacro() {
   if (error) return <p className="panel p-4 text-sm text-red-500">{error}</p>;
   if (!bank) return <p className="text-sm text-[color:var(--muted)]">Cargando preguntas…</p>;
 
+  function openReview(id: string | null) {
+    setViewing(id);
+    const url = new URL(location.href);
+    if (id) url.searchParams.set('ver', id);
+    else url.searchParams.delete('ver');
+    history.replaceState(null, '', url);
+    window.scrollTo(0, 0);
+  }
+
+  /* ───────── 0. Revisión de un simulacro del historial ───────── */
+  const viewed = !sim && viewing ? p.sims.find((r) => r.id === viewing) : undefined;
+  const viewedSim = viewed ? simFromReview(viewed.mode, Number(viewed.id) || viewed.at, viewed.review) : null;
+  if (viewed && viewedSim) {
+    return (
+      <Results
+        key={viewed.id}
+        sim={viewedSim}
+        byId={byId}
+        date={viewed.at}
+        actions={
+          <button onClick={() => openReview(null)} className="rounded-lg bg-accent px-5 py-2 text-sm font-bold text-white">
+            ← Volver al historial
+          </button>
+        }
+      />
+    );
+  }
+
   /* ───────── 1. Selección de modo ───────── */
   if (!sim) {
     return (
@@ -137,7 +167,6 @@ export default function Simulacro() {
                   onClick={() => {
                     simActive.set(buildSim(mode, bank));
                     setNow(Date.now());
-                    setShowAll(false);
                   }}
                   disabled={s.questions === 0}
                   className="mt-3 self-start rounded-lg bg-accent px-5 py-2 text-sm font-bold text-white disabled:opacity-40"
@@ -152,106 +181,23 @@ export default function Simulacro() {
           Reglas: sin formulario ni notas; solo calculadora científica no programable. Puedes marcar preguntas para revisarlas. No hay
           retroalimentación hasta terminar. Las no contestadas cuentan como incorrectas. Meta: ≥ 70 % por área.
         </p>
-        {p.sims.length > 0 && <History sims={p.sims} />}
+        {p.sims.length > 0 && <History sims={p.sims} onView={openReview} />}
       </div>
     );
   }
 
   /* ───────── 4. Resultados ───────── */
   if (sim.finished) {
-    const res = scoreSim(sim, byId);
-    const disc = ['hardware', 'redes', 'software'].reduce(
-      (acc, a) => ({
-        correct: acc.correct + (res.byArea[a]?.correct ?? 0),
-        total: acc.total + (res.byArea[a]?.total ?? 0),
-      }),
-      { correct: 0, total: 0 },
-    );
-    const times = timeStats(sim, byId);
-    const wrong = res.wrongIds.map((id) => byId.get(id)).filter((q): q is BankQuestion => !!q);
-    const shown = showAll ? sim.phases.flatMap((ph) => ph.ids).map((id) => byId.get(id)).filter((q): q is BankQuestion => !!q) : wrong;
-
     return (
-      <div className="space-y-6">
-        <div className="panel p-5">
-          <p className="text-xs font-bold uppercase tracking-widest text-accent">{SIM_INFO[sim.mode].label} · resultados</p>
-          <p className="mt-1 font-display text-4xl font-extrabold">
-            {res.correct}/{res.total} <span className="text-xl text-[color:var(--muted)]">({percent(res.total ? res.correct / res.total : 0)})</span>
-          </p>
-          {res.unanswered > 0 && <p className="mt-1 text-sm text-[color:var(--muted)]">{res.unanswered} sin contestar (cuentan como incorrectas)</p>}
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-2">
-          {sim.mode === 'completo' && disc.total > 0 && (
-            <ScoreCard title="Disciplinar (global)" correct={disc.correct} total={disc.total} />
-          )}
-          {Object.entries(res.byArea).map(([area, s]) => (
-            <ScoreCard key={area} title={areaTitle(area)} correct={s.correct} total={s.total} />
-          ))}
-        </div>
-        <p className="text-xs text-[color:var(--muted)]">
-          Meta del plan: ≥ 70 % por área. El modelo del examen es compensatorio: un área fuerte puede cubrir una débil. Tus fallos ya están en la Tabla de errores.
-        </p>
-
-        {times.avg > 0 && <TimePanel stats={times} byId={byId} answers={sim.answers} />}
-
-        <div className="flex flex-wrap gap-3">
+      <Results
+        sim={sim}
+        byId={byId}
+        actions={
           <button onClick={() => simActive.set(null)} className="rounded-lg bg-accent px-5 py-2 text-sm font-bold text-white">
             Nuevo simulacro
           </button>
-          <a href="/errores" className="rounded-lg border border-[color:var(--line)] px-5 py-2 text-sm font-bold hover:border-accent">
-            Ver Tabla de errores
-          </a>
-          <a href="/practica" className="rounded-lg border border-[color:var(--line)] px-5 py-2 text-sm font-bold hover:border-accent">
-            Practicar mis errores
-          </a>
-        </div>
-
-        <section>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-2xl font-extrabold">Revisión</h2>
-            <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} className="accent-accent" />
-              Mostrar también las correctas
-            </label>
-          </div>
-          <ol className="mt-4 space-y-4">
-            {shown.map((q, i) => {
-              const given = sim.answers[q.id];
-              const ok = given === q.answer;
-              return (
-                <li key={q.id} className={`panel p-4 ${ok ? 'border-emerald-500/50' : 'border-red-500/60'}`}>
-                  <p className="text-xs uppercase tracking-widest text-[color:var(--muted)]">
-                    {i + 1} · {areaTitle(q.area)}
-                    {sim.times?.[q.id] !== undefined && ` · ⏱ ${formatShort(sim.times[q.id]!)}`}
-                  </p>
-                  {q.passage && <blockquote className="mt-2 whitespace-pre-line border-l-4 border-accent pl-3 text-sm text-[color:var(--muted)]"><RichText>{q.passage}</RichText></blockquote>}
-                  <p className="mt-2 font-display font-semibold"><RichText>{q.text}</RichText></p>
-                  {q.code && (
-                    <CodeBlock code={q.code} lang={q.codeLang} className="mt-2" />
-                  )}
-                  <ul className="mt-2 space-y-1 text-sm">
-                    {q.options.map((o, oi) => (
-                      <li
-                        key={oi}
-                        className={oi === q.answer ? 'font-semibold text-emerald-600 dark:text-emerald-400' : oi === given ? 'text-red-500' : ''}
-                      >
-                        <b className="mr-1">{LETTERS[oi]})</b>
-                        <RichText>{o}</RichText>
-                        {oi === q.answer && ' ✓'}
-                        {oi === given && oi !== q.answer && ' ✗ (tu respuesta)'}
-                      </li>
-                    ))}
-                  </ul>
-                  {given === undefined && <p className="mt-1 text-xs text-red-500">Sin contestar</p>}
-                  <p className="mt-2 rounded-lg bg-[color:var(--line)]/40 p-3 text-sm"><RichText>{q.explanation}</RichText></p>
-                </li>
-              );
-            })}
-            {shown.length === 0 && <li className="panel p-4 text-sm">¡Sin errores en este simulacro!</li>}
-          </ol>
-        </section>
-      </div>
+        }
+      />
     );
   }
 
@@ -498,7 +444,109 @@ function TimePanel({ stats, byId, answers }: { stats: TimeStats; byId: Map<strin
   );
 }
 
-function History({ sims }: { sims: SimRecord[] }) {
+function Results({
+  sim,
+  byId,
+  actions,
+  date,
+}: {
+  sim: SimState;
+  byId: Map<string, BankQuestion>;
+  actions: ReactNode;
+  /** fecha del simulacro, solo al revisar uno del historial */
+  date?: number;
+}) {
+  const [showAll, setShowAll] = useState(false);
+  const res = scoreSim(sim, byId);
+  const disc = ['hardware', 'redes', 'software'].reduce(
+    (acc, a) => ({
+      correct: acc.correct + (res.byArea[a]?.correct ?? 0),
+      total: acc.total + (res.byArea[a]?.total ?? 0),
+    }),
+    { correct: 0, total: 0 },
+  );
+  const times = timeStats(sim, byId);
+  const wrong = res.wrongIds.map((id) => byId.get(id)).filter((q): q is BankQuestion => !!q);
+  const shown = showAll ? sim.phases.flatMap((ph) => ph.ids).map((id) => byId.get(id)).filter((q): q is BankQuestion => !!q) : wrong;
+
+  return (
+    <div className="space-y-6">
+      <div className="panel p-5">
+        <p className="text-xs font-bold uppercase tracking-widest text-accent">
+          {SIM_INFO[sim.mode].label} · resultados{date !== undefined && ` · ${new Date(date).toLocaleDateString('es-MX')}`}
+        </p>
+        <p className="mt-1 font-display text-4xl font-extrabold">
+          {res.correct}/{res.total} <span className="text-xl text-[color:var(--muted)]">({percent(res.total ? res.correct / res.total : 0)})</span>
+        </p>
+        {res.unanswered > 0 && <p className="mt-1 text-sm text-[color:var(--muted)]">{res.unanswered} sin contestar (cuentan como incorrectas)</p>}
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        {sim.mode === 'completo' && disc.total > 0 && <ScoreCard title="Disciplinar (global)" correct={disc.correct} total={disc.total} />}
+        {Object.entries(res.byArea).map(([area, s]) => (
+          <ScoreCard key={area} title={areaTitle(area)} correct={s.correct} total={s.total} />
+        ))}
+      </div>
+      <p className="text-xs text-[color:var(--muted)]">
+        Meta del plan: ≥ 70 % por área. El modelo del examen es compensatorio: un área fuerte puede cubrir una débil. Tus fallos ya están en la Tabla de errores.
+      </p>
+
+      {times.avg > 0 && <TimePanel stats={times} byId={byId} answers={sim.answers} />}
+
+      <div className="flex flex-wrap gap-3">
+        {actions}
+        <a href="/errores" className="rounded-lg border border-[color:var(--line)] px-5 py-2 text-sm font-bold hover:border-accent">
+          Ver Tabla de errores
+        </a>
+        <a href="/practica" className="rounded-lg border border-[color:var(--line)] px-5 py-2 text-sm font-bold hover:border-accent">
+          Practicar mis errores
+        </a>
+      </div>
+
+      <section>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-2xl font-extrabold">Revisión</h2>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} className="accent-accent" />
+            Mostrar también las correctas
+          </label>
+        </div>
+        <ol className="mt-4 space-y-4">
+          {shown.map((q, i) => {
+            const given = sim.answers[q.id];
+            const ok = given === q.answer;
+            return (
+              <li key={q.id} className={`panel p-4 ${ok ? 'border-emerald-500/50' : 'border-red-500/60'}`}>
+                <p className="text-xs uppercase tracking-widest text-[color:var(--muted)]">
+                  {i + 1} · {areaTitle(q.area)}
+                  {sim.times?.[q.id] !== undefined && ` · ⏱ ${formatShort(sim.times[q.id]!)}`}
+                </p>
+                {q.passage && <blockquote className="mt-2 whitespace-pre-line border-l-4 border-accent pl-3 text-sm text-[color:var(--muted)]"><RichText>{q.passage}</RichText></blockquote>}
+                <p className="mt-2 font-display font-semibold"><RichText>{q.text}</RichText></p>
+                {q.code && <CodeBlock code={q.code} lang={q.codeLang} className="mt-2" />}
+                <ul className="mt-2 space-y-1 text-sm">
+                  {q.options.map((o, oi) => (
+                    <li key={oi} className={oi === q.answer ? 'font-semibold text-emerald-600 dark:text-emerald-400' : oi === given ? 'text-red-500' : ''}>
+                      <b className="mr-1">{LETTERS[oi]})</b>
+                      <RichText>{o}</RichText>
+                      {oi === q.answer && ' ✓'}
+                      {oi === given && oi !== q.answer && ' ✗ (tu respuesta)'}
+                    </li>
+                  ))}
+                </ul>
+                {given === undefined && <p className="mt-1 text-xs text-red-500">Sin contestar</p>}
+                <p className="mt-2 rounded-lg bg-[color:var(--line)]/40 p-3 text-sm"><RichText>{q.explanation}</RichText></p>
+              </li>
+            );
+          })}
+          {shown.length === 0 && <li className="panel p-4 text-sm">¡Sin errores en este simulacro!</li>}
+        </ol>
+      </section>
+    </div>
+  );
+}
+
+function History({ sims, onView }: { sims: SimRecord[]; onView: (id: string) => void }) {
   return (
     <section className="mt-8">
       <h2 className="font-display text-xl font-extrabold">Historial de simulacros</h2>
@@ -510,6 +558,7 @@ function History({ sims }: { sims: SimRecord[] }) {
               <th className="p-3">Modo</th>
               <th className="p-3">Resultado por área</th>
               <th className="p-3">Ritmo</th>
+              <th className="p-3"><span className="sr-only">Revisión</span></th>
             </tr>
           </thead>
           <tbody>
@@ -531,6 +580,15 @@ function History({ sims }: { sims: SimRecord[] }) {
                     </span>
                   ) : (
                     <span className="text-[color:var(--muted)]">—</span>
+                  )}
+                </td>
+                <td className="p-3 whitespace-nowrap text-right">
+                  {s.review ? (
+                    <button onClick={() => onView(s.id)} className="text-xs font-bold text-accent hover:underline">
+                      Ver revisión →
+                    </button>
+                  ) : (
+                    <span className="text-xs text-[color:var(--muted)]" title="Este simulacro se hizo antes de guardar el detalle">Sin detalle</span>
                   )}
                 </td>
               </tr>
